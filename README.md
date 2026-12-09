@@ -1,60 +1,287 @@
-# Ley Chilena en Lean 4 (`ley-chilena-lean` — v1.0.0)
+# Ley Chilena en Lean 4 (`ley-chilena-lean`)
 
-Proyecto de código abierto para la **formalización, verificación y auditoría de la legislación chilena en Lean 4**, inspirado en [Lexifina](https://github.com/lexifina) y [Catala](https://catala-lang.org). Combina ingesta oficial de BCN / Ley Chile y [`lexifina/chile-law`](https://github.com/lexifina/chile-law) con demostraciones formales en Lean 4, especificaciones en Catala, calculadoras web 100% client-side, un servidor MCP para agentes de IA y un benchmark jurisprudencial ciego.
+Infraestructura abierta para la **formalización, verificación deductiva, higiene legislativa (*bill-linting*) y explicación hermenéutica del Derecho Chileno** en **Lean 4** y **Catala**.
 
-## Estado Actual (v1.0.0)
+`ley-chilena-lean` une la certeza matemática de los demostradores interactivos de teoremas (`0 sorry`, `0 axiom`) con la teoría contemporánea de la argumentación jurídica: audita proyectos de ley del Congreso Nacional antes de su votación (**CBO Lógico Legislativo**) y provee motores ejecutables (CLI, Servidor MCP para agentes de IA y Calculadoras Web 100% *client-side*) que separan explícitamente la **justificación interna** verificada en Lean 4, la **elección hermenéutica** adoptada y las **cuestiones críticas derrotantes** en litigación real.
 
-- **151 módulos `.lean`** bajo `LeyChilena/` (más `LeyChilena.lean` y `Main.lean` = **153 archivos `.lean`**) compilando sin errores ni `sorry`/`axiom` (`lake build` + `lake build leychilena`).
-- **Cobertura Nivel A + Nivel B:** Constitución Política (`CPR_Completa`), **14 Códigos** (`CodigoCivil`, `CodigoPenal`, `CodigoTrabajo`, `CodigoTributario`, `CPC`, `CPP`, `CodigoComercio`, `COT`, `CodigoAguas`, `CodigoSanitario`, `CodigoMineria`, `CodigoAeronautico`, `CodigoJusticiaMilitar`, `CodigoProcedimientoPenal`), leyes clave (`Ley19880`, `Ley18575`, `Ley19496`, `Ley18092`, `DL824_LIR`, `DL825_IVA`, `Ley20720_Insolvencia`, `Ley19886_ComprasPublicas`, `Ley20285_Transparencia`, `Ley19628_21719_Datos`, `Ley21325_Migracion`), **90 leyes citadas** (`LeyesCitadas/`) y manifiesto Nivel A de **22.811** normas legislativas en shards Lake (`lakefile.sharded.toml`).
-- **Sellado anti-deriva y Radar Diario Oficial:** `data/bcn_hashes.json` (**313 artículos Nivel B** sellados con SHA-256 y **6.623 `idNormas`** versionados en Git), `scripts/audit_drift.py --ci` (**15 reglas** BCN vs. Lean, cero `SKIP`) y `scripts/radar_diario_oficial.py` (ejecución nocturna en `.github/workflows/sync-bcn-nightly.yml`).
-- **Motor de Calendario Real y Temporalidad *Point-in-Time*:** `215` feriados oficiales de Chile 2020–2030 (`data/feriados_chile.json`, incluyendo Art. 35 ter CT, Ley 20.983, regionales Arica/Ñuble y bancario 31-Dic) y evolución histórica (`--fecha-hecho`, `data/vigencias_historicas.json`).
-- **Catala + Verificación Diferencial + Web Client-Side:** 3 especificaciones en `catala/*.catala_en`, calculadoras estáticas sin backend en `web/` (`node web/tests/test_web_engine.mjs`, `8/8` PASS) y verificación diferencial `scripts/test_differential.py` (**1.000/1.000** vectores Lean 4 ↔ JS/Catala con `0` discrepancias).
-- **Linter de Boletines del Congreso (`LintBoletines/`):** detección formal de `referenciaColgante`, `designacionDuplicada`, `saltoNumeracion`, `contradiccion` y `condicionVacua` sobre indicaciones parlamentarias.
-- **Servidor MCP (`mcp/`):** paquete `ley-chilena-mcp` (`v1.0.0`) por `stdio` JSON-RPC 2.0 (`17/17` tests) con citas canónicas a BCN.
-- **Benchmark Ciego Jurisprudencial (`benchmarks/casos_ciegos_v1.json`):** **110 casos reales** documentados de CS (`35`), TC (`20`), CGR (`25`) y SII (`30`), con **100%** de precisión (`110/110`) y **100%** de explicitud en precondiciones abiertas (`29/29`).
+---
 
-## Estructura del Proyecto
+## Estado y Métricas Verificadas (`v1.0.0` / Arquitectura Epistémica `v1.1`)
 
-- `lean-toolchain` y `lakefile.toml` — Lean 4 (`v4.14.0`), biblioteca `LeyChilena` y ejecutable `leychilena` (`Main.lean`, `v1.0.0`).
-- `LeyChilena/Kernel/` — `TiposBasicos.lean` (`DiasCorridos`, `DiasHabilesJudiciales`, `DiasHabilesAdmin`), `FeriadosChileData.lean`, `Calendario.lean`, `Vigencia.lean`, `Jerarquia.lean`, `Reglas.lean`, `NormaCompleta.lean` y `Lint.lean`.
-- `LeyChilena/Constitucion/`, `LeyChilena/Codigos/`, `LeyChilena/Leyes/`, `LeyChilena/LeyesCitadas/` — Formalizaciones Nivel A y Nivel B.
-- `LeyChilena/Analisis/` — `Discordancias.lean`, `AuditoriaCompleta.lean`, `CasosPracticos.lean`, `PruebasCiegas.lean`, `PruebasCalendario.lean`, `Temporalidad.lean` y `NuevasDiscordancias.lean`.
-- `LeyChilena/LintBoletines/` — `AstIndicacion.lean`, `SimuladorBoletin.lean` y `CasosBoletines.lean`.
-- `catala/`, `web/`, `mcp/`, `benchmarks/`, `scripts/`, `docs/` — Especificaciones Catala, UI web estática, servidor MCP, benchmark ciego, scripts de ingesta/auditoría y documentación ([Guía para Juristas](docs/guia-juristas.md), [Filosofía y Utilidad Práctica — CBO Lógico + Alexy/Müller/Walton](docs/filosofia-y-utilidad-practica.md), [Explicación Jurídica de Casos](docs/explicacion-casos-abogado.md)).
+| Indicador | Resultado Verificado | Comando / Fuente de Verificación |
+|---|---|---|
+| **Módulos Lean 4 compilados** | **`151` módulos** bajo `LeyChilena/` (`153` archivos `.lean` con `LeyChilena.lean` y `Main.lean`), **`0 sorry` y `0 axiom`** | `lake build && lake build leychilena` |
+| **Cobertura Nivel B sellada (SHA-256)** | **`313` artículos críticos** sellados criptográficamente contra XML oficial BCN + **`6.623` `idNormas`** indexados (`15` reglas anti-deriva, `0` deriva) | `python scripts/audit_drift.py --ci` |
+| **Cobertura Nivel A (Catálogo Nacional)** | Constitución, **14 Códigos de la República**, **90 leyes citadas** (`8.768` arts. en 12 cuerpos nucleares) y manifiesto sharded de **`22.811` normas** | `lake --file lakefile.sharded.toml build LeyChilena_Shard_000` |
+| **Benchmark Ciego Jurisprudencial** | **`110 / 110` (`100,0%`)** sobre criterios reales de **CS (`35`), SII (`30`), CGR (`25`) y TC (`20`)** + **`29 / 29` (`100,0%`)** en precondiciones abiertas | `python scripts/run_blind_benchmark.py` |
+| **Paridad Diferencial Lean 4 ↔ Catala/JS** | **`1.000 / 1.000` vectores** idénticos (`0` discrepancias entre binario Lean 4 y motor Web/Catala) | `python scripts/test_differential.py` |
+| **Calendario Oficial y Vigencia *Point-in-Time*** | **`215` feriados oficiales de Chile (2020–2030)** (nacionales, Art. 35 ter CT, Ley 20.983, regionales Arica/Ñuble, bancario 31-Dic) y **`54 / 54` tests CLI** | `python scripts/test_cli_plazos.py` |
+| **Servidor MCP (`ley-chilena-mcp`) y Web** | **`17 / 17` tests MCP** JSON-RPC 2.0 (`stdio`) y **`8 / 8` tests Web** estáticos en verde | `python -m unittest discover -s mcp/tests` / `node web/tests/test_web_engine.mjs` |
 
-## CLI Ejecutable (`lake exe leychilena`)
+---
+
+## Fundamentos Intelectuales, Jurídicos y Técnicos
+
+El diseño de `ley-chilena-lean` articula cinco tradiciones complementarias de ingeniería formal, técnica legislativa y metodología del derecho (desarrolladas en profundidad en **[`docs/filosofia-y-utilidad-practica.md`](docs/filosofia-y-utilidad-practica.md)**):
+
+### 1. Alan Yahya y Lexifina: Las Leyes como Sistemas Formales Auditables
+Inspirado directamente en la investigación de **Alan Yahya y [Lexifina](https://lexifina.com/blog/logical-errors-in-us-law)** sobre detección formal de errores lógicos en legislación real (como el análisis de referencias rotas y colisiones estructurales en proyectos del Congreso de EE. UU.) y en el corpus histórico **[`lexifina/chile-law`](https://github.com/lexifina/chile-law)** (que modela `382` cuerpos legales chilenos y `4.622` versiones históricas como una historia verificable en Git). Aplicar verificación formal al derecho positivo chileno expone asimetrías matemáticas, *cliff effects* (efectos acantilado) y fracturas de plazos invisibles a la lectura manual aislada.
+
+### 2. Michael Bommarito: Un *"CBO Score for Logic"* (CBO Lógico Legislativo)
+Siguiendo la propuesta institucional de **Michael Bommarito** en [*"Compiling the Law"* (`michaelbommarito.com/blog/compiling-the-law/`)](https://michaelbommarito.com/blog/compiling-the-law/): así como la *Congressional Budget Office* (o en Chile los informes financieros de DIPRES y asesorías de la BCN) evalúa la consistencia presupuestaria de un proyecto de ley antes de votarlo **sin reemplazar la decisión política del Parlamento**, el Congreso necesita un **"CBO Lógico"**. Publicado **72 horas antes de la votación**, nuestro linter formal (`auditar-boletin`) detecta referencias colgantes a incisos derogados, numerales duplicados, condiciones vacuas y mezclas accidentales de días hábiles con días corridos en indicaciones parlamentarias, saneando el texto legal sin invadir jamás el mérito político.
+
+### 3. Raphael Pizani (`@pizaniadv`), Friedrich Müller, Robert Alexy y Douglas Walton: Hermenéutica Explícita y Derrotabilidad
+Un sistema serio de *Law as Code* no puede caer en el deductivismo ingenuo de fingir que "el Diario Oficial se compila solo" hacia una única verdad matemática oculta. Recogiendo la crítica metodológica de **Raphael Pizani (`@pizaniadv`)** fundada en tres pilares de la teoría del derecho:
+- **Friedrich Müller (*Teoría Estructurante del Derecho — Normtext ≠ Rechtsnorm*):** Lo que publica el Diario Oficial o almacena la BCN es solo el ***Normtext*** (texto normativo). La ***Rechtsnorm*** (norma jurídica aplicable al caso) es siempre el resultado de un proceso estructurado de concretización interpretativa. Todo archivo `.lean` codifica una elección hermenéutica que debe declararse a plena luz.
+- **Robert Alexy (*Teoría de la Argumentación Jurídica — Justificación Interna vs. Externa*):** Lean 4 garantiza con rigor absoluto la **justificación interna** (que la conclusión se deduce sin error lógico ni aritmético de las premisas dadas), pero **no sustituye la justificación externa** (la fundamentación dogmática, jurisprudencial o constitucional de por qué se eligió una premisa interpretativa sobre otra). Esconder una decisión interpretativa dentro del compilador disfraza contingencia hermenéutica como necesidad matemática.
+- **Douglas Walton (*Esquemas Argumentativos y Cuestiones Críticas*):** El razonamiento jurídico es estructuralmente **derrotable (*defeasible*)**. Toda conclusión deductiva *prima facie* puede revertirse en litigio si concurre una excepción de *lex specialis*, una cláusula antielusiva (como la NGA tributaria), una causal fáctica de suspensión/interrupción o una inaplicabilidad constitucional (**Cuestiones Críticas de Walton**).
+
+Por ello, **cada salida de `ley-chilena-lean` en la CLI, en el servidor MCP y en los Certificados Web separa explícitamente tres capas**:
+1. **`justificacion_interna`:** El cálculo y teorema verificado en Lean 4 / Catala (`0 sorry`, cero alucinación aritmética o de calendario).
+2. **`eleccion_hermeneutica`:** Qué premisa interpretativa construyó la regla aplicada (p. ej., tesis de Unificación de la Cuarta Sala de la Corte Suprema en el Art. 510 inc. 1° CT vs. regla contractual de 6 meses del inc. 2°).
+3. **`cuestiones_criticas_walton`:** Lista accionable de preguntas fácticas, probatorias, constitucionales o de especialidad capaces de derrotar el cálculo en un juicio real.
+
+### 4. Catala / Inria (Denis Merigoux et al. y Sarah Lawsky): *Literate Programming* y *Default Logic*
+Adoptamos la metodología del lenguaje **[Catala](https://catala-lang.org)** —desarrollado en **Inria** por **Denis Merigoux**, Nicolas Chataing, Jonathan Protzenko y **Sarah Lawsky**— en nuestras especificaciones ejecutables (`catala/*.catala_en`):
+- **Programación literaria (*literate programming*):** El código lógico se escribe intercalado inciso por inciso debajo del texto literal de la ley chilena, permitiendo que abogados y desarrolladores auditen exactamente el mismo documento.
+- **Lógica por defecto (*default logic*):** Modela fielmente la estructura de **regla general → excepción → contraexcepción** característica del derecho tributario, laboral y procesal (en espejo con `ReglaDerrotable` en `LeyChilena/Kernel/Reglas.lean`), validada mediante **1.000 vectores de verificación diferencial** contra Lean 4 (`0` discrepancias).
+
+### 5. Fuentes Normativas Oficiales: BCN / Ley Chile y Contraste Histórico con `legalize-cl`
+- **Fuente primaria oficial en vivo — [Biblioteca del Congreso Nacional de Chile (BCN / Ley Chile)](https://www.bcn.cl/leychile):** Toda referencia normativa utiliza el identificador canónico `idNorma` de Ley Chile y su servicio XML oficial. Los `313` artículos Nivel B están sellados con hashes SHA-256 en `data/bcn_hashes.json` y monitoreados frente a reformas del Diario Oficial mediante `scripts/radar_diario_oficial.py` y `scripts/audit_drift.py --ci`.
+- **Contraste histórico en Git — [`legalize-cl`](https://github.com/legalize-dev/legalize-cl) y [`lexifina/chile-law`](https://github.com/lexifina/chile-law):** Utilizados para validación cruzada de textos consolidados (`CL-{idNorma}.md`, `6.401` normas en `legalize-cl`) y trazabilidad histórica de vigencias *point-in-time*. *(Nota de transparencia documental: ni `data/legalize-cl` ni `data/chile-law` incluyen carpetas o archivos de jurisprudencia judicial/administrativa; los `110` casos jurisprudenciales evaluados en el proyecto provienen del dataset curado [`benchmarks/casos_ciegos_v1.json`](benchmarks/casos_ciegos_v1.json)).*
+
+---
+
+## Arquitectura del Sistema
+
+```mermaid
+flowchart TD
+    subgraph Fuentes["1. Fuentes Normativas y Sellado Anti-Deriva"]
+        BCN["BCN / Ley Chile XML Oficial (Fuente Primaria en Vivo)"]
+        HIST["lexifina/chile-law & legalize-cl (Contraste Histórico Git)"]
+        HASH["data/bcn_hashes.json (313 arts. Nivel B SHA-256) + vigencias_historicas.json + 215 Feriados"]
+        BCN --> HASH
+        HIST --> HASH
+    end
+
+    subgraph Nucleo["2. Núcleo Formal Verificado"]
+        LEAN["Kernel & Módulos Lean 4 (151 módulos .lean, 0 sorry, 0 axiom)"]
+        CAT["Especificaciones Catala (Literate Programming + Default Logic)"]
+        HASH --> LEAN
+        HASH --> CAT
+        LEAN <-->|"1.000/1.000 Vectores Diferenciales"| CAT
+    end
+
+    subgraph ViaA["3A. Vía Legislativa: CBO Lógico (Bommarito)"]
+        LINT["LintBoletines (auditar-boletin --json)"]
+        CBO["Reporte Público 72h Pre-Votación (Higiene del Normtext sin invadir mérito político)"]
+        LEAN --> LINT --> CBO
+    end
+
+    subgraph ViaB["3B. Vía Forense y Ciudadana: Hermenéutica Explícita (Müller / Alexy / Walton)"]
+        CLI["CLI Ejecutable: lake exe leychilena (8 subcomandos)"]
+        MCP["Servidor MCP: ley-chilena-mcp (stdio JSON-RPC 2.0 para Agentes IA)"]
+        WEB["Calculadoras Web 100% Client-Side (Certificados de Explicabilidad)"]
+        CAPAS["Salida Tripartita: justificacion_interna + eleccion_hermeneutica + cuestiones_criticas_walton"]
+        LEAN --> CLI --> CAPAS
+        CLI --> MCP --> CAPAS
+        CAT --> WEB --> CAPAS
+    end
+```
+
+### Cobertura Normativa en Dos Niveles
+- **Nivel B (Semántica Profunda, Reglas Ejecutables y Teoremas):** Constitución Política (`CPR`), Código Civil (`CC`), Código del Trabajo y Finiquito (`CT`), Código Tributario (`DL 830`), Código de Procedimiento Civil (`CPC`), Código Procesal Penal (`CPP`), Código Penal (`CP`), Código de Comercio (`CCom`), Código Orgánico de Tribunales (`COT`), Procedimiento Administrativo (`Ley 19.880`), Bases de la Administración (`LOC 18.575`), Protección al Consumidor (`Ley 19.496`), Letra de Cambio y Pagaré (`Ley 18.092`), Impuesto a la Renta (`DL 824 LIR`), IVA (`DL 825`), Insolvencia y Reemprendimiento (`Ley 20.720`), Compras Públicas (`Ley 19.886` / `Ley 21.634`), Transparencia (`Ley 20.285`), Datos Personales (`Ley 19.628` y `Ley 21.719` / `Ley 21.855`) y Migración (`Ley 21.325`).
+- **Nivel A (Integridad Estructural, Vigencia y Grafo de Citas):** Los **14 Códigos de la República** completos (incluyendo Aguas, Sanitario, Minería, Aeronáutico, Justicia Militar y Procedimiento Penal), **90 leyes citadas** (`LeyChilena/LeyesCitadas/`), auditoría aritmética sobre **8.768 artículos** nucleares (`vigentes + derogados + transitorios = total`) y manifiesto sharded de **22.811 normas** (`lakefile.sharded.toml`).
+
+---
+
+## 11 Casos de Uso, Asimetrías y Trampas Reales del Derecho Chileno Detectadas
+
+Todos estos casos están demostrados formalmente en `LeyChilena/Analisis/*.lean` y explicados con profundidad práctica para abogados y ciudadanos en **[`docs/explicacion-casos-abogado.md`](docs/explicacion-casos-abogado.md)**:
+
+1. **El "Sábado Mágico" en Fiestas Patrias 2026 (`2026-09-14 + 15 días`):** Un mismo plazo de 15 días vence el **sábado `2026-10-03`** en juicio tributario ante el **TTA** o sede civil (`CPC Art. 66`, aplicable al TTA por `CT Arts. 131 y 148`: **el sábado es hábil**), pero recién el **martes `2026-10-06`** en etapa administrativa ante el **SII** o la Administración (`CT Art. 10` y `Ley 19.880 Art. 25`: **el sábado es inhábil**), y el **`2026-09-29`** en días corridos (`CC Art. 50`). Confundir sede SII con sede TTA cuesta perder el juicio por 3 días de extemporaneidad.
+2. **Temporalidad *Point-in-Time* y Vacancia Legal (`--fecha-hecho`):**
+   - El **Art. 53 de la Ley N° 19.880** (invalidación administrativa) fue reducido de **2 años a 1 año** por el `Art. 4 de la Ley N° 21.850` (`DO 2026-10-17`), acentuando la asimetría frente a los **3 y 6 años** del SII (`CT Art. 200`) y al silencio negativo fiscal (`Art. 65 Ley 19.880`).
+   - La nueva **Ley N° 21.719 de Datos Personales** se encuentra en **vacancia legal hasta el `2027-10-15`** (prorrogada por la `Ley N° 21.855`), manteniéndose hoy plenamente vigente el *habeas data* civil de **2 días hábiles** del **Art. 16 de la Ley N° 19.628** (en superposición práctica con el amparo de transparencia de `20 + 15 días hábiles` de la `Ley N° 20.285` ante órganos públicos).
+3. **Arbitraje de Tramos en Global Complementario (*Income Splitting* en `120 UTA`):** Bajo el `Art. 52 DL 824 (LIR)`, `120 UTA` en 1 persona pagan **`18,68 UTA`** (marginal `30,4%`), mientras divididas entre 4 socios reales de `30 UTA` pagan **`2,64 UTA`** (marginal `4,0%`, ahorro de `16,04 UTA` / `85,9%`). El modelo formaliza a la vez los **4 muros legales reales** que sancionan el fraccionamiento artificial: **Norma General Antielusión (`NGA, Arts. 4 bis–quinquies CT`)**, **retiros desproporcionados gravados con impuesto único del `40%` (`Art. 14 A N° 9 / Art. 21 LIR`)**, ejercicio efectivo de todos los socios en **sociedades de profesionales (`Art. 42 N° 2 LIR`)** y reglas de **cónyuges (`Art. 53 LIR`)**.
+4. **Finiquito Laboral, Efectos Acantilado y Topes Legales (`1.377,00 UF`):** Para un sueldo de `120 UF`, `14 años` de servicio, despido improcedente por `Art. 161` y `sin aviso previo`, el doble recorte legal de **`90,00 UF` (`Art. 172 CT`)** y **`11 años / 330 días` (`Art. 163 CT`, salvo contratos previos al `14-ago-1981`)** más mes de aviso (`90 UF`) y recargo del `30%` (`297 UF`, `Art. 168 a)`) arroja exactamente **`1.377,00 UF`** (`137.700 CentUF`). Modela también el piso mínimo de `>= 1 año`, la fracción estricta `> 6 meses` (`3a 6m → 3a` vs. `3a 7m → 4a`), recargos del `30%` al `100%`, el salto de caducidad `60 → 90 días hábiles` con reclamo en la Inspección y la nulidad por cotizaciones impagas (*Ley Bustos*, `Art. 162 CT`).
+5. ***Linting* Legislativo de Boletines del Congreso (`Boletín 16999-07`):** Simulación formal de indicaciones parlamentarias y del Ejecutivo que atrapa antes de votar `referenciaColgante` (citar un inciso derogado por una indicación previa o un `idNorma` inexistente), `contradiccion` (mezclar `diasHabilesAdmin` y `diasCorridos` en el mismo artículo) y `designacionDuplicada` (dos indicaciones insertando el numeral `"1°"` en el Art. 53).
+6. **La Trampa Tributaria del Pago sin Reclamo (`CT Art. 126 N° 2` vs. `Art. 124 inc. 3°`):** Pagar una liquidación o giro cierra la vía administrativa de devolución de 3 años del `Art. 126` (salvo *error manifiesto* aritmético/ostensible), pero si el pago se realiza **dentro de los 90 días hábiles** (`Art. 24 inc. 3°`), el **`Art. 124 inc. 3° CT` amplía a `1 año` el reclamo judicial ante el TTA**, deteniendo además el nuevo **interés penal diario CMF + 3,5%** instaurado por la **`Ley N° 21.713`** desde el `2025-01-01`.
+7. **Fractura Interna en Migración (`Ley N° 21.325`):** Dentro de la misma ley, las sanciones migratorias menores admiten recursos administrativos en **días hábiles administrativos** (`Arts. 139 y 179` → `Ley 19.880 Art. 25`), pero la **expulsión** queda excluida de la vía administrativa y encerrada en un reclamo judicial de apenas **`10 días corridos`** ante la Corte de Apelaciones (`Art. 141`, con efecto suspensivo y deber de ponderar arraigo familiar `Art. 129`, sin perjuicio del Amparo Constitucional del `Art. 21 CPR`).
+8. **Menores e Incapaces Desprotegidos en lo Comercial y la *Lex Specialis* del Pagaré:** Un crédito civil ordinario (`5 años`, `Art. 2515 CC`) **se suspende** a favor de menores e incapaces hasta por **`10 años` (`Arts. 2509 y 2520 CC`)**; un crédito mercantil ordinario (`Art. 822 inc. 2° CCom`) dura **`4 años` y corre contra incapaces sin suspensión alguna**; y si el crédito consta en un **pagaré o letra de cambio**, la *lex specialis* de la **`Ley N° 18.092 (Arts. 98, 100 y 107)`** reduce la prescripción a **`1 año`** con interrupción estrictamente personal.
+9. **Brecha Etaria Sexuada en el Código Civil (`Art. 26 CC`: 12 vs. 14 años):** El texto vigente del `Art. 26 CC` mantiene la salida de la impubertad (y el paso de incapacidad absoluta a relativa, `Art. 1447 CC`) a los **12 años para la mujer** y a los **14 años para el varón** (con efectos opuestos a los 13 años en nulidad absoluta vs. relativa, obligaciones naturales y cauciones), chocando frontalmente con la igualdad constitucional (`CPR Art. 19 N° 2`) y la neutralidad laboral (`CT Art. 13`).
+10. **Insolvencia vs. Prelación Civil (`Ley N° 20.720 Art. 244` vs. `CC Art. 2472 N° 4, 5 y 8`):** Aunque los gastos concursales y honorarios del Veedor/Liquidador gozan de preferencia `N° 4` sobre las indemnizaciones generales del `N° 8`, el sistema consagra un escudo protector intermedio en el **`Art. 2472 N° 5 CC` (`Art. 163 bis CT` y `Art. 244 N° 2 Ley 20.720`, reforzado por `Ley N° 21.563`)** que permite pagar administrativamente y sin verificación previa las remuneraciones, cotizaciones e indemnizaciones de liquidación **hasta `90 UF`**.
+11. **Unificación Laboral (`Art. 510 CT`) y Suspensión Civil (`Art. 2520 CC`) como Flags Hermenéuticos Explícitos:** Siguiendo a la Cuarta Sala de la Corte Suprema, `--derecho-minimo-legal` distingue la prescripción de **`24 meses`** para derechos legales irrenunciables (`Art. 510 inc. 1° CT`) frente a los **`6 meses`** post-término de estipulaciones contractuales (`inc. 2°`), mientras `--acreedor-incapaz` activa la suspensión civil de **`120 meses`** (`Art. 2520 CC`) y confirma la no-suspensión comercial de **`48 meses`** (`Art. 822 inc. 2° CCom`).
+
+---
+
+## Benchmark Ciego Jurisprudencial y Administrativo (`110 / 110 = 100,0%`)
+
+El dataset [`benchmarks/casos_ciegos_v1.json`](benchmarks/casos_ciegos_v1.json) evalúa en vivo el binario compilado de Lean 4 y el motor Catala/JS contra **110 casos documentados** de las cuatro principales instituciones jurídicas del país (ver reporte completo en **[`docs/reporte-benchmark-v1.md`](docs/reporte-benchmark-v1.md)**):
+
+| Institución | Casos | Precisión | Materias Evaluadas |
+|---|---|---|---|
+| **Corte Suprema (CS)** | `35` | **`35 / 35` (`100,0%`)** | Unificación Art. 510 CT (24m vs. 6m), Finiquitos Arts. 162/163/168/172 y pre-1981, TTA sábado hábil (Art. 66 CPC), Pagaré Ley 18.092 vs. CCom Art. 822 vs. CC Art. 2520, Prórroga CPP Art. 14 y Expulsión Art. 141 Ley 21.325 |
+| **Servicio de Impuestos Internos (SII)** | `30` | **`30 / 30` (`100,0%`)** | Escala IGC Art. 52 (8 tramos) y autoridades Art. 52 bis b), *Income splitting* + NGA / Art. 14 A N° 9 / Soc. Profesionales / Art. 53 LIR, Plazos Art. 10 y Carta Art. 11 CT, Interés diario Ley 21.713, RAV Art. 123 bis, Reclamo 1 año Art. 124 inc. 3°, Art. 126 N° 2 y Art. 200 CT |
+| **Contraloría General de la República (CGR)** | `25` | **`25 / 25` (`100,0%`)** | Ley 19.880 (cómputo Art. 25, carta certificada Art. 46, invalidación 1 año post-Ley 21.850 Art. 53, silencio Arts. 64–65), Transparencia Ley 20.285, Compras Públicas Ley 21.634, Feriados regionales (Arica/Ñuble), bancario Art. 38 LGB, Art. 35 ter CT y Ley 20.983 |
+| **Tribunal Constitucional (TC)** | `20` | **`20 / 20` (`100,0%`)** | Vigencias *point-in-time* y vacancias legales (Leyes 21.850, 21.719/21.855, gradualidad 40h Ley 21.561, Ley 21.634, Ley 21.713, Ley 21.398) y parámetros objetivos con precondiciones abiertas en requerimientos de inaplicabilidad (Art. 93 N° 6 CPR) |
+| **Total Global** | **`110`** | **`110 / 110` (`100,0%`)** | **Explicitud de Precondiciones Abiertas: `29 / 29` (`100,0%`)** |
+
+---
+
+## Interfaces de Uso: CLI (8 Subcomandos), Servidor MCP y Web
+
+### 1. CLI Ejecutable (`lake exe leychilena`)
 
 ```bash
-lake build leychilena
+# 1. Cómputo de plazos reales (regímenes: corridos | cpp | judicial | admin | tributario | migracion)
+lake exe leychilena plazo --regimen judicial --dias 15 --desde 2026-09-14 --json
+lake exe leychilena plazo --regimen admin --dias 15 --desde 2026-09-14 --notificacion carta-admin --region arica --json
+
+# 2. Impuesto Global Complementario y simulación de splitting con alertas NGA (DL 824 Art. 52)
 lake exe leychilena igc --uta 120 --socios 4 --json
-lake exe leychilena prescripcion --materia cambiaria --meses 18 --json
-lake exe leychilena plazo --regimen admin --dias 15 --desde 2026-09-14 --json
-lake exe leychilena silencio-admin --patrimonio-fiscal --json
-lake exe leychilena vigencia --regla ley19880-art53 --fecha-hecho 2026-11-01 --json
+
+# 3. Prescripción comparada con flags hermenéuticos explícitos (--derecho-minimo-legal, --acreedor-incapaz)
+lake exe leychilena prescripcion --materia laboral --meses 18 --derecho-minimo-legal --json
+lake exe leychilena prescripcion --materia civil --meses 72 --acreedor-incapaz --json
+lake exe leychilena prescripcion --materia cambiaria --meses 12 --json
+
+# 4. Finiquito laboral exacto en CentUF (Arts. 162, 163, 168 y 172 CT)
 lake exe leychilena finiquito --causal art161 --sueldo-uf 120 --anios 14 --sin-aviso --json
+
+# 5. Vigencia normativa Point-in-Time y vacancia legal (--fecha-hecho YYYY-MM-DD)
+lake exe leychilena vigencia --regla ley19880-art53 --fecha-hecho 2026-11-01 --json
+lake exe leychilena vigencia --regla ley21719-datos --fecha-hecho 2026-12-08 --json
+
+# 6. Silencio administrativo positivo vs. negativo fiscal (Ley 19.880 Arts. 64–65)
+lake exe leychilena silencio-admin --patrimonio-fiscal --json
+
+# 7. CBO Lógico Legislativo: Linter formal de Boletines del Congreso (72h pre-votación)
 lake exe leychilena auditar-boletin --demo --json
+lake exe leychilena auditar-boletin --corregido --json
+
+# 8. Auditoría estructural completa de los 12 cuerpos normativos nucleares (8.768 artículos)
 lake exe leychilena auditar --json
 ```
 
-## Requisitos, Compilación y Verificación
+#### Ejemplo de Salida Real — Hermenéutica Explícita + Cuestiones Críticas de Walton (`prescripcion`):
+```json
+{
+  "materia": "laboral",
+  "meses": 18,
+  "plazo_base_meses": 24,
+  "prescrito": false,
+  "derecho_minimo_legal": true,
+  "acreedor_incapaz": false,
+  "cita": "CT Art. 510 inc. 1° / Cuarta Sala CS (24 meses derechos mínimos legales)",
+  "eleccion_hermeneutica": "Tesis Cuarta Sala CS: derechos mínimos legales irrenunciables prescriben en 2 años (Art. 510 inc. 1° CT).",
+  "cuestiones_criticas_walton": [
+    "¿Hubo interrupción civil o natural, o suspensión administrativa (ej. reclamo ante Inspección del Trabajo)?",
+    "¿La pretensión versa sobre un derecho mínimo legal irrenunciable o un beneficio contractual?",
+    "¿Existen hechos que amplíen el plazo (ej. declaración maliciosamente falsa Art. 200 inc. 2° CT)?"
+  ]
+}
+```
 
-1. Instalar [`elan`](https://github.com/leanprover/elan) (Lean `v4.14.0`).
-2. Compilar y ejecutar la suite completa:
-   ```bash
-   lake build
-   lake build leychilena
-   python scripts/audit_drift.py --ci
-   python scripts/test_cli_plazos.py
-   python -m unittest discover -s mcp/tests
-   node web/tests/test_web_engine.mjs
-   python scripts/test_differential.py
-   python scripts/run_blind_benchmark.py
-   ```
+#### Ejemplo de Salida Real — CBO Lógico Legislativo (`auditar-boletin --demo --json`):
+```json
+{
+  "boletin": "16999-07",
+  "corregido": false,
+  "total_hallazgos": 4,
+  "cbo_logico": {
+    "estado_aprobacion_borrador": "RECHAZADO_TECNICA_LEGISLATIVA",
+    "requiere_correccion_antes_de_votacion": true,
+    "publicacion_previa_horas": 72,
+    "nota_alcance": "Audita técnica legislativa (Normtext), no mérito político"
+  },
+  "hallazgos": [
+    {"tipo": "referenciaColgante", "articulo": "26", "detalle": "[Ind-2] Cita a subdivisión derogada 'inciso 2°' (idNorma 210676)."},
+    {"tipo": "referenciaColgante", "articulo": "26", "detalle": "[Ind-3] Cita a idNorma 9999999 inexistente en catálogo BCN."},
+    {"tipo": "contradiccion", "articulo": "25", "detalle": "[Ind-5] Contradicción de cómputo en artículo '25': mezcla regímenes incompatibles."},
+    {"tipo": "designacionDuplicada", "articulo": "53", "detalle": "[Ind-7] Numeral duplicado '1°' en artículo '53'."}
+  ]
+}
+```
 
-## Contribuir (Incluye Ruta Zero-Lean para Juristas)
+### 2. Servidor MCP para Agentes de IA (`mcp/` — `ley-chilena-mcp`)
+Conecta asistentes como Claude Desktop, Cursor o Antigravity por `stdio` (JSON-RPC 2.0) para eliminar alucinaciones normativas y aritméticas mediante 5 herramientas verificadas (`calcular_plazo`, `simular_igc`, `auditar_prescripcion`, `verificar_vigencia` y `consultar_norma_bcn`), devolviendo citas canónicas a BCN, hashes SHA-256, `justificacion_interna`, `eleccion_hermeneutica` y `cuestiones_criticas_walton`. Ver **[`mcp/README.md`](mcp/README.md)**.
 
-¡Las contribuciones de juristas, programadores y entusiastas de los métodos formales son bienvenidas! Si eres abogado/a y no programas en Lean 4, revisa la **[Guía para Juristas (`docs/guia-juristas.md`)](docs/guia-juristas.md)** y nuestros formularios estructurados de GitHub Issues; si envías código o PRs, consulta [CONTRIBUTING.md](CONTRIBUTING.md).
+### 3. Calculadoras Web 100% Client-Side (`web/index.html`)
+Interfaz estática sin backend ni envío de datos sensibles de clientes a terceros: calcula Plazos Chilenos (2020–2030), IGC (Art. 52 y Art. 52 bis) y Finiquito Laboral emitiendo **Certificados de Explicabilidad** con enlaces directos a Ley Chile y separación visual entre Justificación Interna, Elección Hermenéutica y Cuestiones Críticas de Walton.
+
+---
+
+## Estructura del Repositorio y Documentación
+
+```text
+ley-chilena-lean/
+├── LeyChilena/
+│   ├── Kernel/            # TiposBasicos (días tipados), Calendario, FeriadosChileData, Vigencia, Jerarquia, Reglas, Lint
+│   ├── Constitucion/      # CPR semántica y CPR_Completa
+│   ├── Codigos/           # 14 Códigos de la República + CodigoTrabajoFiniquito
+│   ├── Leyes/             # Leyes Nivel B (19.880, 18.575, 19.496, 18.092, DL 824, DL 825, 20.720, 19.886, 20.285, Datos, Migración)
+│   ├── LeyesCitadas/      # 90 leyes citadas formalizadas a Nivel A
+│   ├── Analisis/          # CasosPracticos, Discordancias, NuevasDiscordancias, Temporalidad, PruebasCalendario, PruebasCiegas, AuditoriaCompleta
+│   └── LintBoletines/     # AstIndicacion, SimuladorBoletin y CasosBoletines (CBO Lógico)
+├── catala/                # Especificaciones literarias en Catala (IGC, Finiquito, Plazos)
+├── web/                   # Calculadoras web estáticas client-side y tests (test_web_engine.mjs)
+├── mcp/                   # Paquete Python ley-chilena-mcp (JSON-RPC 2.0 stdio) y 17 tests unitarios
+├── benchmarks/            # Dataset casos_ciegos_v1.json (110 casos CS, TC, CGR, SII)
+├── data/                  # bcn_hashes.json (313 arts. SHA-256), feriados_chile.json, vigencias_historicas.json, ejemplos_boletines/
+├── scripts/               # audit_drift.py, radar_diario_oficial.py, test_differential.py, run_blind_benchmark.py, parse_boletin.py
+├── docs/                  # Tratados jurídicos, filosofía del sistema, auditorías y guía Zero-Lean
+├── Main.lean              # Ejecutable CLI `leychilena`
+└── lakefile.toml          # Configuración Lean 4 (v4.14.0) + lakefile.sharded.toml (22.811 normas)
+```
+
+### Mapa de Documentación Jurídica y Metodológica (`docs/`)
+- **[`docs/filosofia-y-utilidad-practica.md`](docs/filosofia-y-utilidad-practica.md):** Síntesis teórico-práctica sobre el *CBO Lógico* de Bommarito y la arquitectura hermenéutica explícita (Müller, Alexy y Walton / Pizani).
+- **[`docs/explicacion-casos-abogado.md`](docs/explicacion-casos-abogado.md):** Guía jurídica exhaustiva de los 11 casos, asimetrías y trampas legales en Chile (qué ocurre en la práctica, fundamento legal/jurisprudencial y qué debe hacer el abogado o ciudadano).
+- **[`docs/guia-juristas.md`](docs/guia-juristas.md):** Ruta **Zero-Lean** para que abogados, jueces, académicos y estudiantes auditen reglas o aporten casos sin programar en Lean 4.
+- **[`docs/reporte-benchmark-v1.md`](docs/reporte-benchmark-v1.md):** Resultados detallados del Benchmark Ciego (`110/110 = 100,0%`).
+- **[`docs/discrepancias-practicas.md`](docs/discrepancias-practicas.md), [`docs/validacion-abogado-experto.md`](docs/validacion-abogado-experto.md) y [`docs/validacion-nuevas-discordancias.md`](docs/validacion-nuevas-discordancias.md):** Auditorías adversariales contra doctrina, reformas recientes y jurisprudencia chilena.
+
+---
+
+## Inicio Rápido (*Quickstart*) y Verificación Completa
+
+1. Instalar **[`elan`](https://github.com/leanprover/elan)** (gestor de toolchains de Lean 4; el proyecto fija automáticamente `leanprover/lean4:v4.14.0` vía `lean-toolchain`), **Python 3.10+** y **Node.js 18+**.
+2. Compilar el kernel formal, el ejecutable CLI y ejecutar toda la batería de verificación:
+
+```bash
+# 1. Compilación formal completa en Lean 4 (0 sorry, 0 axiom)
+lake build
+lake build leychilena
+
+# 2. Auditoría anti-deriva SHA-256 BCN vs. Lean 4 (313 artículos Nivel B, 15 reglas)
+python scripts/audit_drift.py --ci
+
+# 3. Suite de calendario real (215 feriados 2020–2030), vigencias y validación fail-closed (54/54)
+python scripts/test_cli_plazos.py
+
+# 4. Pruebas unitarias e integración del Servidor MCP (17/17)
+python -m unittest discover -s mcp/tests -v
+
+# 5. Motor Web estático Catala-JS (8/8) y Verificación Diferencial Lean 4 ↔ JS (1.000/1.000)
+node web/tests/test_web_engine.mjs
+python scripts/test_differential.py
+
+# 6. Benchmark Ciego Jurisprudencial CS / SII / CGR / TC (110/110 = 100%)
+python scripts/run_blind_benchmark.py
+```
+
+---
+
+## Cómo Contribuir (Incluye Ruta *Zero-Lean* para Juristas)
+
+¡Las contribuciones de abogados/as, jueces/as, asesores legislativos, académicos/as e ingenieros/as en métodos formales son bienvenidas!
+
+- **Si eres jurista y no programas en Lean 4:** Revisa la **[Guía para Juristas (`docs/guia-juristas.md`)](docs/guia-juristas.md)** y utiliza nuestros 3 formularios guiados de GitHub Issues (*Reforma o Deriva BCN*, *Discordancia Jurídica / Lex Specialis* y *Nuevo Caso para el Benchmark Ciego*).
+- **Si envías código o Pull Requests:** Consulta **[`CONTRIBUTING.md`](CONTRIBUTING.md)**. Todo cambio normativo está sujeto a nuestra política de **revisión dual (*dual sign-off*)** en `.github/CODEOWNERS`: validación técnica (`0 sorry`, `0` deriva, paridad diferencial) + validación jurídica (fidelidad al *Normtext* BCN y explicitación hermenéutica).
+
+---
 
 ## Licencia
 
-Este proyecto se distribuye bajo la licencia [MIT](LICENSE). Los textos legales citados pertenecen al dominio público conforme a la legislación chilena vigente.
+El código fuente, las formalizaciones en Lean 4 / Catala, las herramientas y la documentación original de este repositorio se distribuyen bajo la licencia **[MIT](LICENSE)**. Los textos normativos oficiales de la República de Chile reproducidos o referenciados desde la Biblioteca del Congreso Nacional (BCN — Ley Chile) pertenecen al dominio público conforme a la legislación chilena vigente.
