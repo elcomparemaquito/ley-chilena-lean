@@ -1,0 +1,194 @@
+# Regímenes de Cómputo de Plazos en el Derecho Chileno
+
+> **Fuentes BCN (`LeyChilena/Kernel/Calendario.lean`):**
+> - **Código Civil Art. 50** (`idNorma: 172986`): Todos los plazos de días serán completos y correrán hasta la medianoche del último día (días corridos, sin prórroga por feriado final).
+> - **Código Procesal Penal Art. 14** (`idNorma: 176595`): Días corridos, pero si el vencimiento recae en día feriado se prorroga hasta el día siguiente hábil.
+> - **CPC Art. 66** (`idNorma: 22740`): Los términos de días se entienden suspendidos durante los feriados (sábado es hábil; excluye domingos y feriados legales).
+> - **Ley N° 19.880 Art. 25 / CT Art. 10 inc. 3°** (`idNorma: 210676` / `6374`): Días hábiles administrativos y tributarios (inhábiles los sábados, domingos y festivos), con prórroga al día hábil siguiente y presunción de notificación por carta certificada (+3 días hábiles administrativos, Art. 46 inc. 2°).
+> - **Ley N° 21.325 Art. 141** (`idNorma: 1158549`): Recurso de reclamación contra medida de expulsión en **10 días corridos**, excluyendo la vía de la Ley N° 19.880.
+
+---
+
+## 1. Tipos de datos y regímenes
+
+```catala
+declaration enumeration RegimenPlazo:
+  -- CorridosCivilArt50
+  -- CorridosPenalCPPArt14
+  -- HabilesJudicialesCPCArt66
+  -- HabilesAdminLey19880Art25
+  -- MigracionExpulsionArt141
+
+declaration structure ConsultaDiaPlazo:
+  data regimen content RegimenPlazo
+  data es_sabado content boolean
+  data es_domingo content boolean
+  data es_feriado content boolean
+  data notificacion_carta_certificada content boolean
+```
+
+---
+
+## 2. Declaración del ámbito de evaluación de reglas (Scope)
+
+```catala
+declaration scope ReglasPlazoChileno:
+  input consulta content ConsultaDiaPlazo
+
+  output excluye_sabados content boolean
+  output excluye_domingos_y_feriados content boolean
+  output prorroga_vencimiento_inhabil content boolean
+  output es_dia_habil_computable content boolean
+  output dias_adicionales_notificacion content integer
+```
+
+---
+
+## 3. Reglas por defecto y excepciones normativas
+
+```catala
+scope ReglasPlazoChileno:
+  # 1. Exclusión de sábados: regla general NO excluye (CC Art. 50 / CPC Art. 66);
+  #    excepción expresa en Ley 19.880 Art. 25 / CT Art. 10 (SII).
+  label regla_sabados definition excluye_sabados equals false
+
+  exception regla_sabados
+  definition excluye_sabados
+    under condition consulta.regimen = HabilesAdminLey19880Art25
+    consequence equals true
+
+  # 2. Exclusión de domingos y feriados: regla general NO excluye (días corridos);
+  #    excepción en plazos hábiles judiciales (CPC Art. 66) y administrativos/SII.
+  label regla_feriados definition excluye_domingos_y_feriados equals false
+
+  exception regla_feriados
+  definition excluye_domingos_y_feriados
+    under condition
+      consulta.regimen = HabilesJudicialesCPCArt66 or
+      consulta.regimen = HabilesAdminLey19880Art25
+    consequence equals true
+
+  # 3. Prórroga si el último día vence en inhábil/feriado:
+  #    NO prorroga en CC Art. 50 ni Migración Art. 141;
+  #    SÍ prorroga en CPP Art. 14 inc. 3°, CPC Art. 66 y Ley 19.880 Art. 25.
+  label regla_prorroga definition prorroga_vencimiento_inhabil equals false
+
+  exception regla_prorroga
+  definition prorroga_vencimiento_inhabil
+    under condition
+      consulta.regimen = CorridosPenalCPPArt14 or
+      consulta.regimen = HabilesJudicialesCPCArt66 or
+      consulta.regimen = HabilesAdminLey19880Art25
+    consequence equals true
+
+  # 4. ¿El día consultado se computa como hábil para avanzar el plazo?
+  #    Regla unificada para evitar ConflictError en sábados feriados (ej. Sábado Santo / 19-sep-2026).
+  label regla_dia_habil definition es_dia_habil_computable equals true
+
+  exception regla_dia_habil
+  definition es_dia_habil_computable
+    under condition
+      (excluye_sabados and consulta.es_sabado) or
+      (excluye_domingos_y_feriados and (consulta.es_domingo or consulta.es_feriado))
+    consequence equals false
+
+  # 5. Carta certificada administrativa (Ley 19.880 Art. 46 inc. 2°): +3 días hábiles
+  label regla_carta_certificada definition dias_adicionales_notificacion equals 0
+
+  exception regla_carta_certificada
+  definition dias_adicionales_notificacion
+    under condition
+      consulta.regimen = HabilesAdminLey19880Art25 and
+      consulta.notificacion_carta_certificada
+    consequence equals 3
+```
+
+---
+
+## 4. Casos de prueba unitarios (`#[test]` / `clerk test`)
+
+```catala
+#[test]
+declaration scope TestSabadoJudicialVsAdmin:
+  output res_cpc content ReglasPlazoChileno
+  output res_admin content ReglasPlazoChileno
+
+scope TestSabadoJudicialVsAdmin:
+  definition res_cpc equals output of ReglasPlazoChileno with {
+    -- consulta: ConsultaDiaPlazo {
+      -- regimen: HabilesJudicialesCPCArt66
+      -- es_sabado: true
+      -- es_domingo: false
+      -- es_feriado: false
+      -- notificacion_carta_certificada: false
+    }
+  }
+  definition res_admin equals output of ReglasPlazoChileno with {
+    -- consulta: ConsultaDiaPlazo {
+      -- regimen: HabilesAdminLey19880Art25
+      -- es_sabado: true
+      -- es_domingo: false
+      -- es_feriado: false
+      -- notificacion_carta_certificada: true
+    }
+  }
+  # En CPC Art. 66 el sábado es hábil; en Ley 19.880 Art. 25 es inhábil
+  assertion res_cpc.es_dia_habil_computable = true
+  assertion res_admin.es_dia_habil_computable = false
+  assertion res_admin.dias_adicionales_notificacion = 3
+
+#[test]
+declaration scope TestCPPVsCivilVsMigracion:
+  output res_civil content ReglasPlazoChileno
+  output res_cpp content ReglasPlazoChileno
+  output res_migracion content ReglasPlazoChileno
+
+scope TestCPPVsCivilVsMigracion:
+  definition res_civil equals output of ReglasPlazoChileno with {
+    -- consulta: ConsultaDiaPlazo {
+      -- regimen: CorridosCivilArt50
+      -- es_sabado: false
+      -- es_domingo: true
+      -- es_feriado: false
+      -- notificacion_carta_certificada: false
+    }
+  }
+  definition res_cpp equals output of ReglasPlazoChileno with {
+    -- consulta: ConsultaDiaPlazo {
+      -- regimen: CorridosPenalCPPArt14
+      -- es_sabado: false
+      -- es_domingo: true
+      -- es_feriado: false
+      -- notificacion_carta_certificada: false
+    }
+  }
+  definition res_migracion equals output of ReglasPlazoChileno with {
+    -- consulta: ConsultaDiaPlazo {
+      -- regimen: MigracionExpulsionArt141
+      -- es_sabado: false
+      -- es_domingo: true
+      -- es_feriado: false
+      -- notificacion_carta_certificada: false
+    }
+  }
+  assertion res_civil.prorroga_vencimiento_inhabil = false
+  assertion res_cpp.prorroga_vencimiento_inhabil = true
+  assertion res_migracion.prorroga_vencimiento_inhabil = false
+
+#[test]
+declaration scope TestSabadoFeriadoAdmin:
+  output res content ReglasPlazoChileno
+
+scope TestSabadoFeriadoAdmin:
+  definition res equals output of ReglasPlazoChileno with {
+    -- consulta: ConsultaDiaPlazo {
+      -- regimen: HabilesAdminLey19880Art25
+      -- es_sabado: true
+      -- es_domingo: false
+      -- es_feriado: true
+      -- notificacion_carta_certificada: false
+    }
+  }
+  # Verifica ausencia de ConflictError en sábado feriado (ej. 19-sep-2026)
+  assertion res.es_dia_habil_computable = false
+```

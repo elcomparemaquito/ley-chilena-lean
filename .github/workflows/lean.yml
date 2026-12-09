@@ -1,0 +1,56 @@
+name: Lean CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Lean 4 project
+        uses: leanprover/lean-action@v1
+
+      - name: Verify zero sorry or axiom in Lean 4 modules
+        run: |
+          if grep -rnE '\b(sorry|axiom)\b' LeyChilena/; then
+            echo "ERROR: Se detectó 'sorry' o 'axiom' en módulos Lean."
+            exit 1
+          fi
+          echo "OK: 0 sorry/axiom detectados."
+
+      - name: Run BCN drift & sorry/axiom audit
+        run: python3 scripts/audit_drift.py --ci
+
+      - name: Run leychilena CLI audit
+        run: lake exe leychilena auditar --json
+
+      - name: Run E2E plazos CLI test suite
+        run: python3 scripts/test_cli_plazos.py
+
+      - name: Run MCP server unit & integration tests
+        run: python3 -m unittest discover -s mcp/tests -v
+
+      - name: Run Web engine & Lean <-> JS/Catala differential tests (1,000 vectors)
+        run: |
+          node web/tests/test_web_engine.mjs
+          python3 scripts/test_differential.py
+
+      - name: Run Sprint 4 bill-linting, radar & sharded Lake gates
+        run: |
+          lake exe leychilena auditar-boletin --demo --json
+          lake exe leychilena auditar-boletin --corregido --json
+          python3 scripts/parse_boletin.py --input data/ejemplos_boletines/boletin_prueba.json --json
+          python3 scripts/radar_diario_oficial.py --offline-test
+          lake --file lakefile.sharded.toml build LeyChilena_Shard_000
+
+      - name: Run Sprint 5 blind jurisprudential benchmark (v1.0.0)
+        run: |
+          python3 scripts/run_blind_benchmark.py --validate-schema
+          python3 scripts/run_blind_benchmark.py

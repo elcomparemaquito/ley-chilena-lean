@@ -1,0 +1,44 @@
+name: Reforma Legal o Deriva BCN
+description: Reporta una nueva ley, reforma publicada en el Diario Oficial, vacancia legal vencida o diferencia frente a BCN LeyChile.
+title: "[Reforma / Deriva]: "
+labels: ["reforma-legal", "bcn-sync"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No necesitas saber Lean 4 para reportar una reforma. Completa los datos oficiales de la Biblioteca del Congreso Nacional (BCN).
+  - type: input
+    id: norma_afectada
+    attributes:
+      label: Norma afectada y artículo(s)
+      placeholder: "Ej. Ley N° 19.880 Art. 53"
+    validations:
+      required: true
+  - type: input
+    id: id_norma
+    attributes:
+      label: idNorma en BCN LeyChile
+      placeholder: "Ej. 210676 (de https://www.bcn.cl/leychile/navegar?idNorma=210676)"
+    validations:
+      required: true
+  - type: input
+    id: ley_modificatoria
+    attributes:
+      label: Ley modificatoria y fecha de publicación / vigencia
+      placeholder: "Ej. Ley N° 21.850 Art. 4, publicada el 17-10-2026"
+    validations:
+      required: true
+  - type: textarea
+    id: descripcion_cambio
+    attributes:
+      label: Cambio normativo exacto (texto anterior vs. texto vigente)
+      placeholder: "Describe el plazo, monto, porcentaje o regla modificada y si existe gradualidad o vacancia legal."
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmacion
+    attributes:
+      label: Verificación
+      options:
+        - label: Verifiqué el texto directamente en bcn.cl/leychile
+          required: true

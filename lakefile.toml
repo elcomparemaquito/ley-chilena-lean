@@ -1,0 +1,10 @@
+name = "ley-chilena-lean"
+version = "1.0.0"
+defaultTargets = ["LeyChilena"]
+
+[[lean_lib]]
+name = "LeyChilena"
+
+[[lean_exe]]
+name = "leychilena"
+root = "Main"

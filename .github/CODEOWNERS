@@ -1,0 +1,25 @@
+# Dual Sign-off CODEOWNERS for ley-chilena-lean
+# Normative, Catala, benchmark, and historical-validity files require both
+# technical Lean maintainers and Chilean legal reviewers.
+
+*                                   @ley-chilena-lean/maintainers
+
+# Core Lean 4 formalizations (technical + legal dual review)
+/LeyChilena/                        @ley-chilena-lean/lean-maintainers @ley-chilena-lean/juristas-chile
+/Main.lean                          @ley-chilena-lean/lean-maintainers
+/LeyChilena.lean                    @ley-chilena-lean/lean-maintainers
+
+# Catala literate specs & Web calculators
+/catala/                            @ley-chilena-lean/lean-maintainers @ley-chilena-lean/juristas-chile
+/web/                               @ley-chilena-lean/lean-maintainers @ley-chilena-lean/juristas-chile
+/scripts/compile_catala_web.py      @ley-chilena-lean/lean-maintainers
+
+# BCN integrity, historical timelines & blind benchmarks
+/data/bcn_hashes.json               @ley-chilena-lean/lean-maintainers @ley-chilena-lean/juristas-chile
+/data/vigencias_historicas.json     @ley-chilena-lean/lean-maintainers @ley-chilena-lean/juristas-chile
+/data/feriados_chile.json           @ley-chilena-lean/lean-maintainers @ley-chilena-lean/juristas-chile
+/benchmarks/                        @ley-chilena-lean/juristas-chile @ley-chilena-lean/lean-maintainers
+
+# MCP Server & CI/CD
+/mcp/                               @ley-chilena-lean/lean-maintainers
+/.github/                           @ley-chilena-lean/lean-maintainers

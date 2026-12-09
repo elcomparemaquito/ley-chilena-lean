@@ -1,0 +1,34 @@
+name: Discordancia Jurídica o Lex Specialis
+description: Reporta una antinomia, laguna normativa, conflicto de ley especial o error interpretativo en los modelos formales.
+title: "[Discordancia]: "
+labels: ["discordancia-juridica", "revision-juridica"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ayúdanos a detectar conflictos entre normas generales y especiales (*lex specialis*), lagunas o errores en los cálculos.
+  - type: dropdown
+    id: tipo_discordancia
+    attributes:
+      label: Tipo de hallazgo
+      options:
+        - Conflicto lex specialis vs. regla general
+        - Antinomia o contradicción normativa
+        - Laguna o vacío reglamentario
+        - Error en calculadora web / CLI / MCP
+    validations:
+      required: true
+  - type: input
+    id: normas_involucradas
+    attributes:
+      label: Normas y artículos involucrados (con idNorma BCN)
+      placeholder: "Ej. CCom Art. 822 (idNorma 1974) vs. Ley N° 18.092 Art. 98 (idNorma 29517)"
+    validations:
+      required: true
+  - type: textarea
+    id: detalle
+    attributes:
+      label: Análisis jurídico del problema y resultado esperado
+      placeholder: "Explica cuál regla debe prevalecer, bajo qué precondiciones, y cita doctrina o jurisprudencia si corresponde."
+    validations:
+      required: true

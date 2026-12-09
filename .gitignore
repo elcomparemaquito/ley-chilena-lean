@@ -1,0 +1,35 @@
+# Lean 4 / Lake
+.lake/
+build/
+*.olean
+*.ilean
+*.trace
+*.hash
+*.c
+*.o
+*.setup.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Editors & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Downloaded legal corpora (except tracked BCN drift hashes, holiday table, historical validity, manifest & bill examples)
+data/*
+!data/bcn_hashes.json
+!data/feriados_chile.json
+!data/vigencias_historicas.json
+!data/manifiesto_nivel_a.json
+!data/ejemplos_boletines/
+!data/ejemplos_boletines/**

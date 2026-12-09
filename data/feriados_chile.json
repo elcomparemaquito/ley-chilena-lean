@@ -1,0 +1,2159 @@
+{
+  "rangoAnios": [
+    2020,
+    2030
+  ],
+  "totalFeriados": 215,
+  "feriados": [
+    {
+      "fecha": "2020-01-01",
+      "anio": 2020,
+      "mes": 1,
+      "dia": 1,
+      "nombre": "Año Nuevo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2020-04-10",
+      "anio": 2020,
+      "mes": 4,
+      "dia": 10,
+      "nombre": "Viernes Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2020-04-11",
+      "anio": 2020,
+      "mes": 4,
+      "dia": 11,
+      "nombre": "Sábado Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2020-05-01",
+      "anio": 2020,
+      "mes": 5,
+      "dia": 1,
+      "nombre": "Día Nacional del Trabajo",
+      "ambito": "nacional",
+      "ley": "Código del Trabajo Art. 35",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2020-05-21",
+      "anio": 2020,
+      "mes": 5,
+      "dia": 21,
+      "nombre": "Día de las Glorias Navales",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2020-06-07",
+      "anio": 2020,
+      "mes": 6,
+      "dia": 7,
+      "nombre": "Asalto y Toma del Morro de Arica (Arica y Parinacota)",
+      "ambito": "regionalArica",
+      "ley": "Ley 20.663",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2020-06-29",
+      "anio": 2020,
+      "mes": 6,
+      "dia": 29,
+      "nombre": "San Pedro y San Pablo",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2020-07-16",
+      "anio": 2020,
+      "mes": 7,
+      "dia": 16,
+      "nombre": "Día de la Virgen del Carmen",
+      "ambito": "nacional",
+      "ley": "Ley 20.148",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2020-08-15",
+      "anio": 2020,
+      "mes": 8,
+      "dia": 15,
+      "nombre": "Asunción de la Virgen",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2020-08-20",
+      "anio": 2020,
+      "mes": 8,
+      "dia": 20,
+      "nombre": "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)",
+      "ambito": "regionalNuble",
+      "ley": "Ley 20.678",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2020-09-18",
+      "anio": 2020,
+      "mes": 9,
+      "dia": 18,
+      "nombre": "Independencia Nacional",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2020-09-19",
+      "anio": 2020,
+      "mes": 9,
+      "dia": 19,
+      "nombre": "Día de las Glorias del Ejército",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2020-10-12",
+      "anio": 2020,
+      "mes": 10,
+      "dia": 12,
+      "nombre": "Encuentro de Dos Mundos",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2020-10-31",
+      "anio": 2020,
+      "mes": 10,
+      "dia": 31,
+      "nombre": "Día Nacional de las Iglesias Evangélicas y Protestantes",
+      "ambito": "nacional",
+      "ley": "Ley 20.299",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2020-11-01",
+      "anio": 2020,
+      "mes": 11,
+      "dia": 1,
+      "nombre": "Día de Todos los Santos",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2020-12-08",
+      "anio": 2020,
+      "mes": 12,
+      "dia": 8,
+      "nombre": "Inmaculada Concepción",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2020-12-25",
+      "anio": 2020,
+      "mes": 12,
+      "dia": 25,
+      "nombre": "Navidad",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2020-12-31",
+      "anio": 2020,
+      "mes": 12,
+      "dia": 31,
+      "nombre": "Feriado Bancario",
+      "ambito": "bancario",
+      "ley": "DFL 3 Art. 38 LGB",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2021-01-01",
+      "anio": 2021,
+      "mes": 1,
+      "dia": 1,
+      "nombre": "Año Nuevo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2021-04-02",
+      "anio": 2021,
+      "mes": 4,
+      "dia": 2,
+      "nombre": "Viernes Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2021-04-03",
+      "anio": 2021,
+      "mes": 4,
+      "dia": 3,
+      "nombre": "Sábado Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2021-05-01",
+      "anio": 2021,
+      "mes": 5,
+      "dia": 1,
+      "nombre": "Día Nacional del Trabajo",
+      "ambito": "nacional",
+      "ley": "Código del Trabajo Art. 35",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2021-05-21",
+      "anio": 2021,
+      "mes": 5,
+      "dia": 21,
+      "nombre": "Día de las Glorias Navales",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2021-06-07",
+      "anio": 2021,
+      "mes": 6,
+      "dia": 7,
+      "nombre": "Asalto y Toma del Morro de Arica (Arica y Parinacota)",
+      "ambito": "regionalArica",
+      "ley": "Ley 20.663",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2021-06-21",
+      "anio": 2021,
+      "mes": 6,
+      "dia": 21,
+      "nombre": "Día Nacional de los Pueblos Indígenas",
+      "ambito": "nacional",
+      "ley": "Ley 21.357",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2021-06-28",
+      "anio": 2021,
+      "mes": 6,
+      "dia": 28,
+      "nombre": "San Pedro y San Pablo",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2021-07-16",
+      "anio": 2021,
+      "mes": 7,
+      "dia": 16,
+      "nombre": "Día de la Virgen del Carmen",
+      "ambito": "nacional",
+      "ley": "Ley 20.148",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2021-08-15",
+      "anio": 2021,
+      "mes": 8,
+      "dia": 15,
+      "nombre": "Asunción de la Virgen",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2021-08-20",
+      "anio": 2021,
+      "mes": 8,
+      "dia": 20,
+      "nombre": "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)",
+      "ambito": "regionalNuble",
+      "ley": "Ley 20.678",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2021-09-17",
+      "anio": 2021,
+      "mes": 9,
+      "dia": 17,
+      "nombre": "Fiestas Patrias (feriado adicional)",
+      "ambito": "nacional",
+      "ley": "Ley 20.983",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2021-09-18",
+      "anio": 2021,
+      "mes": 9,
+      "dia": 18,
+      "nombre": "Independencia Nacional",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2021-09-19",
+      "anio": 2021,
+      "mes": 9,
+      "dia": 19,
+      "nombre": "Día de las Glorias del Ejército",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2021-10-11",
+      "anio": 2021,
+      "mes": 10,
+      "dia": 11,
+      "nombre": "Encuentro de Dos Mundos",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2021-10-31",
+      "anio": 2021,
+      "mes": 10,
+      "dia": 31,
+      "nombre": "Día Nacional de las Iglesias Evangélicas y Protestantes",
+      "ambito": "nacional",
+      "ley": "Ley 20.299",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2021-11-01",
+      "anio": 2021,
+      "mes": 11,
+      "dia": 1,
+      "nombre": "Día de Todos los Santos",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2021-12-08",
+      "anio": 2021,
+      "mes": 12,
+      "dia": 8,
+      "nombre": "Inmaculada Concepción",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2021-12-25",
+      "anio": 2021,
+      "mes": 12,
+      "dia": 25,
+      "nombre": "Navidad",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2021-12-31",
+      "anio": 2021,
+      "mes": 12,
+      "dia": 31,
+      "nombre": "Feriado Bancario",
+      "ambito": "bancario",
+      "ley": "DFL 3 Art. 38 LGB",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2022-01-01",
+      "anio": 2022,
+      "mes": 1,
+      "dia": 1,
+      "nombre": "Año Nuevo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2022-04-15",
+      "anio": 2022,
+      "mes": 4,
+      "dia": 15,
+      "nombre": "Viernes Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2022-04-16",
+      "anio": 2022,
+      "mes": 4,
+      "dia": 16,
+      "nombre": "Sábado Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2022-05-01",
+      "anio": 2022,
+      "mes": 5,
+      "dia": 1,
+      "nombre": "Día Nacional del Trabajo",
+      "ambito": "nacional",
+      "ley": "Código del Trabajo Art. 35",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2022-05-21",
+      "anio": 2022,
+      "mes": 5,
+      "dia": 21,
+      "nombre": "Día de las Glorias Navales",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2022-06-07",
+      "anio": 2022,
+      "mes": 6,
+      "dia": 7,
+      "nombre": "Asalto y Toma del Morro de Arica (Arica y Parinacota)",
+      "ambito": "regionalArica",
+      "ley": "Ley 20.663",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2022-06-21",
+      "anio": 2022,
+      "mes": 6,
+      "dia": 21,
+      "nombre": "Día Nacional de los Pueblos Indígenas",
+      "ambito": "nacional",
+      "ley": "Ley 21.357",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2022-06-27",
+      "anio": 2022,
+      "mes": 6,
+      "dia": 27,
+      "nombre": "San Pedro y San Pablo",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2022-07-16",
+      "anio": 2022,
+      "mes": 7,
+      "dia": 16,
+      "nombre": "Día de la Virgen del Carmen",
+      "ambito": "nacional",
+      "ley": "Ley 20.148",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2022-08-15",
+      "anio": 2022,
+      "mes": 8,
+      "dia": 15,
+      "nombre": "Asunción de la Virgen",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2022-08-20",
+      "anio": 2022,
+      "mes": 8,
+      "dia": 20,
+      "nombre": "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)",
+      "ambito": "regionalNuble",
+      "ley": "Ley 20.678",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2022-09-16",
+      "anio": 2022,
+      "mes": 9,
+      "dia": 16,
+      "nombre": "Fiestas Patrias 2022",
+      "ambito": "nacional",
+      "ley": "Ley 21.482",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2022-09-18",
+      "anio": 2022,
+      "mes": 9,
+      "dia": 18,
+      "nombre": "Independencia Nacional",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2022-09-19",
+      "anio": 2022,
+      "mes": 9,
+      "dia": 19,
+      "nombre": "Día de las Glorias del Ejército",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2022-10-10",
+      "anio": 2022,
+      "mes": 10,
+      "dia": 10,
+      "nombre": "Encuentro de Dos Mundos",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2022-10-31",
+      "anio": 2022,
+      "mes": 10,
+      "dia": 31,
+      "nombre": "Día Nacional de las Iglesias Evangélicas y Protestantes",
+      "ambito": "nacional",
+      "ley": "Ley 20.299",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2022-11-01",
+      "anio": 2022,
+      "mes": 11,
+      "dia": 1,
+      "nombre": "Día de Todos los Santos",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2022-12-08",
+      "anio": 2022,
+      "mes": 12,
+      "dia": 8,
+      "nombre": "Inmaculada Concepción",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2022-12-25",
+      "anio": 2022,
+      "mes": 12,
+      "dia": 25,
+      "nombre": "Navidad",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2022-12-31",
+      "anio": 2022,
+      "mes": 12,
+      "dia": 31,
+      "nombre": "Feriado Bancario",
+      "ambito": "bancario",
+      "ley": "DFL 3 Art. 38 LGB",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2023-01-01",
+      "anio": 2023,
+      "mes": 1,
+      "dia": 1,
+      "nombre": "Año Nuevo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2023-01-02",
+      "anio": 2023,
+      "mes": 1,
+      "dia": 2,
+      "nombre": "Año Nuevo (feriado adicional lunes)",
+      "ambito": "nacional",
+      "ley": "Ley 20.983",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2023-04-07",
+      "anio": 2023,
+      "mes": 4,
+      "dia": 7,
+      "nombre": "Viernes Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2023-04-08",
+      "anio": 2023,
+      "mes": 4,
+      "dia": 8,
+      "nombre": "Sábado Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2023-05-01",
+      "anio": 2023,
+      "mes": 5,
+      "dia": 1,
+      "nombre": "Día Nacional del Trabajo",
+      "ambito": "nacional",
+      "ley": "Código del Trabajo Art. 35",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2023-05-21",
+      "anio": 2023,
+      "mes": 5,
+      "dia": 21,
+      "nombre": "Día de las Glorias Navales",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2023-06-07",
+      "anio": 2023,
+      "mes": 6,
+      "dia": 7,
+      "nombre": "Asalto y Toma del Morro de Arica (Arica y Parinacota)",
+      "ambito": "regionalArica",
+      "ley": "Ley 20.663",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2023-06-21",
+      "anio": 2023,
+      "mes": 6,
+      "dia": 21,
+      "nombre": "Día Nacional de los Pueblos Indígenas",
+      "ambito": "nacional",
+      "ley": "Ley 21.357",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2023-06-26",
+      "anio": 2023,
+      "mes": 6,
+      "dia": 26,
+      "nombre": "San Pedro y San Pablo",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2023-07-16",
+      "anio": 2023,
+      "mes": 7,
+      "dia": 16,
+      "nombre": "Día de la Virgen del Carmen",
+      "ambito": "nacional",
+      "ley": "Ley 20.148",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2023-08-15",
+      "anio": 2023,
+      "mes": 8,
+      "dia": 15,
+      "nombre": "Asunción de la Virgen",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2023-08-20",
+      "anio": 2023,
+      "mes": 8,
+      "dia": 20,
+      "nombre": "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)",
+      "ambito": "regionalNuble",
+      "ley": "Ley 20.678",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2023-09-18",
+      "anio": 2023,
+      "mes": 9,
+      "dia": 18,
+      "nombre": "Independencia Nacional",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2023-09-19",
+      "anio": 2023,
+      "mes": 9,
+      "dia": 19,
+      "nombre": "Día de las Glorias del Ejército",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2023-10-09",
+      "anio": 2023,
+      "mes": 10,
+      "dia": 9,
+      "nombre": "Encuentro de Dos Mundos",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2023-10-27",
+      "anio": 2023,
+      "mes": 10,
+      "dia": 27,
+      "nombre": "Día Nacional de las Iglesias Evangélicas y Protestantes",
+      "ambito": "nacional",
+      "ley": "Ley 20.299",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2023-11-01",
+      "anio": 2023,
+      "mes": 11,
+      "dia": 1,
+      "nombre": "Día de Todos los Santos",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2023-12-08",
+      "anio": 2023,
+      "mes": 12,
+      "dia": 8,
+      "nombre": "Inmaculada Concepción",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2023-12-25",
+      "anio": 2023,
+      "mes": 12,
+      "dia": 25,
+      "nombre": "Navidad",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2023-12-31",
+      "anio": 2023,
+      "mes": 12,
+      "dia": 31,
+      "nombre": "Feriado Bancario",
+      "ambito": "bancario",
+      "ley": "DFL 3 Art. 38 LGB",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2024-01-01",
+      "anio": 2024,
+      "mes": 1,
+      "dia": 1,
+      "nombre": "Año Nuevo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2024-03-29",
+      "anio": 2024,
+      "mes": 3,
+      "dia": 29,
+      "nombre": "Viernes Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2024-03-30",
+      "anio": 2024,
+      "mes": 3,
+      "dia": 30,
+      "nombre": "Sábado Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2024-05-01",
+      "anio": 2024,
+      "mes": 5,
+      "dia": 1,
+      "nombre": "Día Nacional del Trabajo",
+      "ambito": "nacional",
+      "ley": "Código del Trabajo Art. 35",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2024-05-21",
+      "anio": 2024,
+      "mes": 5,
+      "dia": 21,
+      "nombre": "Día de las Glorias Navales",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2024-06-07",
+      "anio": 2024,
+      "mes": 6,
+      "dia": 7,
+      "nombre": "Asalto y Toma del Morro de Arica (Arica y Parinacota)",
+      "ambito": "regionalArica",
+      "ley": "Ley 20.663",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2024-06-20",
+      "anio": 2024,
+      "mes": 6,
+      "dia": 20,
+      "nombre": "Día Nacional de los Pueblos Indígenas",
+      "ambito": "nacional",
+      "ley": "Ley 21.357",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2024-06-29",
+      "anio": 2024,
+      "mes": 6,
+      "dia": 29,
+      "nombre": "San Pedro y San Pablo",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2024-07-16",
+      "anio": 2024,
+      "mes": 7,
+      "dia": 16,
+      "nombre": "Día de la Virgen del Carmen",
+      "ambito": "nacional",
+      "ley": "Ley 20.148",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2024-08-15",
+      "anio": 2024,
+      "mes": 8,
+      "dia": 15,
+      "nombre": "Asunción de la Virgen",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2024-08-20",
+      "anio": 2024,
+      "mes": 8,
+      "dia": 20,
+      "nombre": "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)",
+      "ambito": "regionalNuble",
+      "ley": "Ley 20.678",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2024-09-18",
+      "anio": 2024,
+      "mes": 9,
+      "dia": 18,
+      "nombre": "Independencia Nacional",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2024-09-19",
+      "anio": 2024,
+      "mes": 9,
+      "dia": 19,
+      "nombre": "Día de las Glorias del Ejército",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2024-09-20",
+      "anio": 2024,
+      "mes": 9,
+      "dia": 20,
+      "nombre": "Fiestas Patrias (feriado adicional)",
+      "ambito": "nacional",
+      "ley": "Ley 20.215 / Art. 35 ter CT",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2024-10-12",
+      "anio": 2024,
+      "mes": 10,
+      "dia": 12,
+      "nombre": "Encuentro de Dos Mundos",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2024-10-31",
+      "anio": 2024,
+      "mes": 10,
+      "dia": 31,
+      "nombre": "Día Nacional de las Iglesias Evangélicas y Protestantes",
+      "ambito": "nacional",
+      "ley": "Ley 20.299",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2024-11-01",
+      "anio": 2024,
+      "mes": 11,
+      "dia": 1,
+      "nombre": "Día de Todos los Santos",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2024-12-08",
+      "anio": 2024,
+      "mes": 12,
+      "dia": 8,
+      "nombre": "Inmaculada Concepción",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2024-12-25",
+      "anio": 2024,
+      "mes": 12,
+      "dia": 25,
+      "nombre": "Navidad",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2024-12-31",
+      "anio": 2024,
+      "mes": 12,
+      "dia": 31,
+      "nombre": "Feriado Bancario",
+      "ambito": "bancario",
+      "ley": "DFL 3 Art. 38 LGB",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2025-01-01",
+      "anio": 2025,
+      "mes": 1,
+      "dia": 1,
+      "nombre": "Año Nuevo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2025-04-18",
+      "anio": 2025,
+      "mes": 4,
+      "dia": 18,
+      "nombre": "Viernes Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2025-04-19",
+      "anio": 2025,
+      "mes": 4,
+      "dia": 19,
+      "nombre": "Sábado Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2025-05-01",
+      "anio": 2025,
+      "mes": 5,
+      "dia": 1,
+      "nombre": "Día Nacional del Trabajo",
+      "ambito": "nacional",
+      "ley": "Código del Trabajo Art. 35",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2025-05-21",
+      "anio": 2025,
+      "mes": 5,
+      "dia": 21,
+      "nombre": "Día de las Glorias Navales",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2025-06-07",
+      "anio": 2025,
+      "mes": 6,
+      "dia": 7,
+      "nombre": "Asalto y Toma del Morro de Arica (Arica y Parinacota)",
+      "ambito": "regionalArica",
+      "ley": "Ley 20.663",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2025-06-20",
+      "anio": 2025,
+      "mes": 6,
+      "dia": 20,
+      "nombre": "Día Nacional de los Pueblos Indígenas",
+      "ambito": "nacional",
+      "ley": "Ley 21.357",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2025-06-29",
+      "anio": 2025,
+      "mes": 6,
+      "dia": 29,
+      "nombre": "San Pedro y San Pablo",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2025-07-16",
+      "anio": 2025,
+      "mes": 7,
+      "dia": 16,
+      "nombre": "Día de la Virgen del Carmen",
+      "ambito": "nacional",
+      "ley": "Ley 20.148",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2025-08-15",
+      "anio": 2025,
+      "mes": 8,
+      "dia": 15,
+      "nombre": "Asunción de la Virgen",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2025-08-20",
+      "anio": 2025,
+      "mes": 8,
+      "dia": 20,
+      "nombre": "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)",
+      "ambito": "regionalNuble",
+      "ley": "Ley 20.678",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2025-09-18",
+      "anio": 2025,
+      "mes": 9,
+      "dia": 18,
+      "nombre": "Independencia Nacional",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2025-09-19",
+      "anio": 2025,
+      "mes": 9,
+      "dia": 19,
+      "nombre": "Día de las Glorias del Ejército",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2025-10-12",
+      "anio": 2025,
+      "mes": 10,
+      "dia": 12,
+      "nombre": "Encuentro de Dos Mundos",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2025-10-31",
+      "anio": 2025,
+      "mes": 10,
+      "dia": 31,
+      "nombre": "Día Nacional de las Iglesias Evangélicas y Protestantes",
+      "ambito": "nacional",
+      "ley": "Ley 20.299",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2025-11-01",
+      "anio": 2025,
+      "mes": 11,
+      "dia": 1,
+      "nombre": "Día de Todos los Santos",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2025-12-08",
+      "anio": 2025,
+      "mes": 12,
+      "dia": 8,
+      "nombre": "Inmaculada Concepción",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2025-12-25",
+      "anio": 2025,
+      "mes": 12,
+      "dia": 25,
+      "nombre": "Navidad",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2025-12-31",
+      "anio": 2025,
+      "mes": 12,
+      "dia": 31,
+      "nombre": "Feriado Bancario",
+      "ambito": "bancario",
+      "ley": "DFL 3 Art. 38 LGB",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2026-01-01",
+      "anio": 2026,
+      "mes": 1,
+      "dia": 1,
+      "nombre": "Año Nuevo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2026-04-03",
+      "anio": 2026,
+      "mes": 4,
+      "dia": 3,
+      "nombre": "Viernes Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2026-04-04",
+      "anio": 2026,
+      "mes": 4,
+      "dia": 4,
+      "nombre": "Sábado Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2026-05-01",
+      "anio": 2026,
+      "mes": 5,
+      "dia": 1,
+      "nombre": "Día Nacional del Trabajo",
+      "ambito": "nacional",
+      "ley": "Código del Trabajo Art. 35",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2026-05-21",
+      "anio": 2026,
+      "mes": 5,
+      "dia": 21,
+      "nombre": "Día de las Glorias Navales",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2026-06-07",
+      "anio": 2026,
+      "mes": 6,
+      "dia": 7,
+      "nombre": "Asalto y Toma del Morro de Arica (Arica y Parinacota)",
+      "ambito": "regionalArica",
+      "ley": "Ley 20.663",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2026-06-21",
+      "anio": 2026,
+      "mes": 6,
+      "dia": 21,
+      "nombre": "Día Nacional de los Pueblos Indígenas",
+      "ambito": "nacional",
+      "ley": "Ley 21.357",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2026-06-29",
+      "anio": 2026,
+      "mes": 6,
+      "dia": 29,
+      "nombre": "San Pedro y San Pablo",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2026-07-16",
+      "anio": 2026,
+      "mes": 7,
+      "dia": 16,
+      "nombre": "Día de la Virgen del Carmen",
+      "ambito": "nacional",
+      "ley": "Ley 20.148",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2026-08-15",
+      "anio": 2026,
+      "mes": 8,
+      "dia": 15,
+      "nombre": "Asunción de la Virgen",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2026-08-20",
+      "anio": 2026,
+      "mes": 8,
+      "dia": 20,
+      "nombre": "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)",
+      "ambito": "regionalNuble",
+      "ley": "Ley 20.678",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2026-09-18",
+      "anio": 2026,
+      "mes": 9,
+      "dia": 18,
+      "nombre": "Independencia Nacional",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2026-09-19",
+      "anio": 2026,
+      "mes": 9,
+      "dia": 19,
+      "nombre": "Día de las Glorias del Ejército",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2026-10-12",
+      "anio": 2026,
+      "mes": 10,
+      "dia": 12,
+      "nombre": "Encuentro de Dos Mundos",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2026-10-31",
+      "anio": 2026,
+      "mes": 10,
+      "dia": 31,
+      "nombre": "Día Nacional de las Iglesias Evangélicas y Protestantes",
+      "ambito": "nacional",
+      "ley": "Ley 20.299",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2026-11-01",
+      "anio": 2026,
+      "mes": 11,
+      "dia": 1,
+      "nombre": "Día de Todos los Santos",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2026-12-08",
+      "anio": 2026,
+      "mes": 12,
+      "dia": 8,
+      "nombre": "Inmaculada Concepción",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2026-12-25",
+      "anio": 2026,
+      "mes": 12,
+      "dia": 25,
+      "nombre": "Navidad",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2026-12-31",
+      "anio": 2026,
+      "mes": 12,
+      "dia": 31,
+      "nombre": "Feriado Bancario",
+      "ambito": "bancario",
+      "ley": "DFL 3 Art. 38 LGB",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2027-01-01",
+      "anio": 2027,
+      "mes": 1,
+      "dia": 1,
+      "nombre": "Año Nuevo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2027-03-26",
+      "anio": 2027,
+      "mes": 3,
+      "dia": 26,
+      "nombre": "Viernes Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2027-03-27",
+      "anio": 2027,
+      "mes": 3,
+      "dia": 27,
+      "nombre": "Sábado Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2027-05-01",
+      "anio": 2027,
+      "mes": 5,
+      "dia": 1,
+      "nombre": "Día Nacional del Trabajo",
+      "ambito": "nacional",
+      "ley": "Código del Trabajo Art. 35",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2027-05-21",
+      "anio": 2027,
+      "mes": 5,
+      "dia": 21,
+      "nombre": "Día de las Glorias Navales",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2027-06-07",
+      "anio": 2027,
+      "mes": 6,
+      "dia": 7,
+      "nombre": "Asalto y Toma del Morro de Arica (Arica y Parinacota)",
+      "ambito": "regionalArica",
+      "ley": "Ley 20.663",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2027-06-21",
+      "anio": 2027,
+      "mes": 6,
+      "dia": 21,
+      "nombre": "Día Nacional de los Pueblos Indígenas",
+      "ambito": "nacional",
+      "ley": "Ley 21.357",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2027-06-28",
+      "anio": 2027,
+      "mes": 6,
+      "dia": 28,
+      "nombre": "San Pedro y San Pablo",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2027-07-16",
+      "anio": 2027,
+      "mes": 7,
+      "dia": 16,
+      "nombre": "Día de la Virgen del Carmen",
+      "ambito": "nacional",
+      "ley": "Ley 20.148",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2027-08-15",
+      "anio": 2027,
+      "mes": 8,
+      "dia": 15,
+      "nombre": "Asunción de la Virgen",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2027-08-20",
+      "anio": 2027,
+      "mes": 8,
+      "dia": 20,
+      "nombre": "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)",
+      "ambito": "regionalNuble",
+      "ley": "Ley 20.678",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2027-09-17",
+      "anio": 2027,
+      "mes": 9,
+      "dia": 17,
+      "nombre": "Fiestas Patrias (feriado adicional)",
+      "ambito": "nacional",
+      "ley": "Ley 20.983",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2027-09-18",
+      "anio": 2027,
+      "mes": 9,
+      "dia": 18,
+      "nombre": "Independencia Nacional",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2027-09-19",
+      "anio": 2027,
+      "mes": 9,
+      "dia": 19,
+      "nombre": "Día de las Glorias del Ejército",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2027-10-11",
+      "anio": 2027,
+      "mes": 10,
+      "dia": 11,
+      "nombre": "Encuentro de Dos Mundos",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2027-10-31",
+      "anio": 2027,
+      "mes": 10,
+      "dia": 31,
+      "nombre": "Día Nacional de las Iglesias Evangélicas y Protestantes",
+      "ambito": "nacional",
+      "ley": "Ley 20.299",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2027-11-01",
+      "anio": 2027,
+      "mes": 11,
+      "dia": 1,
+      "nombre": "Día de Todos los Santos",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2027-12-08",
+      "anio": 2027,
+      "mes": 12,
+      "dia": 8,
+      "nombre": "Inmaculada Concepción",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2027-12-25",
+      "anio": 2027,
+      "mes": 12,
+      "dia": 25,
+      "nombre": "Navidad",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2027-12-31",
+      "anio": 2027,
+      "mes": 12,
+      "dia": 31,
+      "nombre": "Feriado Bancario",
+      "ambito": "bancario",
+      "ley": "DFL 3 Art. 38 LGB",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2028-01-01",
+      "anio": 2028,
+      "mes": 1,
+      "dia": 1,
+      "nombre": "Año Nuevo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2028-04-14",
+      "anio": 2028,
+      "mes": 4,
+      "dia": 14,
+      "nombre": "Viernes Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2028-04-15",
+      "anio": 2028,
+      "mes": 4,
+      "dia": 15,
+      "nombre": "Sábado Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2028-05-01",
+      "anio": 2028,
+      "mes": 5,
+      "dia": 1,
+      "nombre": "Día Nacional del Trabajo",
+      "ambito": "nacional",
+      "ley": "Código del Trabajo Art. 35",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2028-05-21",
+      "anio": 2028,
+      "mes": 5,
+      "dia": 21,
+      "nombre": "Día de las Glorias Navales",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2028-06-07",
+      "anio": 2028,
+      "mes": 6,
+      "dia": 7,
+      "nombre": "Asalto y Toma del Morro de Arica (Arica y Parinacota)",
+      "ambito": "regionalArica",
+      "ley": "Ley 20.663",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2028-06-20",
+      "anio": 2028,
+      "mes": 6,
+      "dia": 20,
+      "nombre": "Día Nacional de los Pueblos Indígenas",
+      "ambito": "nacional",
+      "ley": "Ley 21.357",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2028-06-26",
+      "anio": 2028,
+      "mes": 6,
+      "dia": 26,
+      "nombre": "San Pedro y San Pablo",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2028-07-16",
+      "anio": 2028,
+      "mes": 7,
+      "dia": 16,
+      "nombre": "Día de la Virgen del Carmen",
+      "ambito": "nacional",
+      "ley": "Ley 20.148",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2028-08-15",
+      "anio": 2028,
+      "mes": 8,
+      "dia": 15,
+      "nombre": "Asunción de la Virgen",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2028-08-20",
+      "anio": 2028,
+      "mes": 8,
+      "dia": 20,
+      "nombre": "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)",
+      "ambito": "regionalNuble",
+      "ley": "Ley 20.678",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2028-09-18",
+      "anio": 2028,
+      "mes": 9,
+      "dia": 18,
+      "nombre": "Independencia Nacional",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2028-09-19",
+      "anio": 2028,
+      "mes": 9,
+      "dia": 19,
+      "nombre": "Día de las Glorias del Ejército",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2028-10-09",
+      "anio": 2028,
+      "mes": 10,
+      "dia": 9,
+      "nombre": "Encuentro de Dos Mundos",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2028-10-27",
+      "anio": 2028,
+      "mes": 10,
+      "dia": 27,
+      "nombre": "Día Nacional de las Iglesias Evangélicas y Protestantes",
+      "ambito": "nacional",
+      "ley": "Ley 20.299",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2028-11-01",
+      "anio": 2028,
+      "mes": 11,
+      "dia": 1,
+      "nombre": "Día de Todos los Santos",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2028-12-08",
+      "anio": 2028,
+      "mes": 12,
+      "dia": 8,
+      "nombre": "Inmaculada Concepción",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2028-12-25",
+      "anio": 2028,
+      "mes": 12,
+      "dia": 25,
+      "nombre": "Navidad",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2028-12-31",
+      "anio": 2028,
+      "mes": 12,
+      "dia": 31,
+      "nombre": "Feriado Bancario",
+      "ambito": "bancario",
+      "ley": "DFL 3 Art. 38 LGB",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2029-01-01",
+      "anio": 2029,
+      "mes": 1,
+      "dia": 1,
+      "nombre": "Año Nuevo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2029-03-30",
+      "anio": 2029,
+      "mes": 3,
+      "dia": 30,
+      "nombre": "Viernes Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2029-03-31",
+      "anio": 2029,
+      "mes": 3,
+      "dia": 31,
+      "nombre": "Sábado Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2029-05-01",
+      "anio": 2029,
+      "mes": 5,
+      "dia": 1,
+      "nombre": "Día Nacional del Trabajo",
+      "ambito": "nacional",
+      "ley": "Código del Trabajo Art. 35",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2029-05-21",
+      "anio": 2029,
+      "mes": 5,
+      "dia": 21,
+      "nombre": "Día de las Glorias Navales",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2029-06-07",
+      "anio": 2029,
+      "mes": 6,
+      "dia": 7,
+      "nombre": "Asalto y Toma del Morro de Arica (Arica y Parinacota)",
+      "ambito": "regionalArica",
+      "ley": "Ley 20.663",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2029-06-20",
+      "anio": 2029,
+      "mes": 6,
+      "dia": 20,
+      "nombre": "Día Nacional de los Pueblos Indígenas",
+      "ambito": "nacional",
+      "ley": "Ley 21.357",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2029-07-02",
+      "anio": 2029,
+      "mes": 7,
+      "dia": 2,
+      "nombre": "San Pedro y San Pablo",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2029-07-16",
+      "anio": 2029,
+      "mes": 7,
+      "dia": 16,
+      "nombre": "Día de la Virgen del Carmen",
+      "ambito": "nacional",
+      "ley": "Ley 20.148",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2029-08-15",
+      "anio": 2029,
+      "mes": 8,
+      "dia": 15,
+      "nombre": "Asunción de la Virgen",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2029-08-20",
+      "anio": 2029,
+      "mes": 8,
+      "dia": 20,
+      "nombre": "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)",
+      "ambito": "regionalNuble",
+      "ley": "Ley 20.678",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2029-09-17",
+      "anio": 2029,
+      "mes": 9,
+      "dia": 17,
+      "nombre": "Fiestas Patrias (feriado adicional)",
+      "ambito": "nacional",
+      "ley": "Ley 20.215 / Art. 35 ter CT",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2029-09-18",
+      "anio": 2029,
+      "mes": 9,
+      "dia": 18,
+      "nombre": "Independencia Nacional",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2029-09-19",
+      "anio": 2029,
+      "mes": 9,
+      "dia": 19,
+      "nombre": "Día de las Glorias del Ejército",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2029-10-15",
+      "anio": 2029,
+      "mes": 10,
+      "dia": 15,
+      "nombre": "Encuentro de Dos Mundos",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2029-11-01",
+      "anio": 2029,
+      "mes": 11,
+      "dia": 1,
+      "nombre": "Día de Todos los Santos",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2029-11-02",
+      "anio": 2029,
+      "mes": 11,
+      "dia": 2,
+      "nombre": "Día Nacional de las Iglesias Evangélicas y Protestantes",
+      "ambito": "nacional",
+      "ley": "Ley 20.299",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2029-12-08",
+      "anio": 2029,
+      "mes": 12,
+      "dia": 8,
+      "nombre": "Inmaculada Concepción",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2029-12-25",
+      "anio": 2029,
+      "mes": 12,
+      "dia": 25,
+      "nombre": "Navidad",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2029-12-31",
+      "anio": 2029,
+      "mes": 12,
+      "dia": 31,
+      "nombre": "Feriado Bancario",
+      "ambito": "bancario",
+      "ley": "DFL 3 Art. 38 LGB",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2030-01-01",
+      "anio": 2030,
+      "mes": 1,
+      "dia": 1,
+      "nombre": "Año Nuevo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2030-04-19",
+      "anio": 2030,
+      "mes": 4,
+      "dia": 19,
+      "nombre": "Viernes Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2030-04-20",
+      "anio": 2030,
+      "mes": 4,
+      "dia": 20,
+      "nombre": "Sábado Santo",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2030-05-01",
+      "anio": 2030,
+      "mes": 5,
+      "dia": 1,
+      "nombre": "Día Nacional del Trabajo",
+      "ambito": "nacional",
+      "ley": "Código del Trabajo Art. 35",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2030-05-21",
+      "anio": 2030,
+      "mes": 5,
+      "dia": 21,
+      "nombre": "Día de las Glorias Navales",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2030-06-07",
+      "anio": 2030,
+      "mes": 6,
+      "dia": 7,
+      "nombre": "Asalto y Toma del Morro de Arica (Arica y Parinacota)",
+      "ambito": "regionalArica",
+      "ley": "Ley 20.663",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2030-06-21",
+      "anio": 2030,
+      "mes": 6,
+      "dia": 21,
+      "nombre": "Día Nacional de los Pueblos Indígenas",
+      "ambito": "nacional",
+      "ley": "Ley 21.357",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2030-06-29",
+      "anio": 2030,
+      "mes": 6,
+      "dia": 29,
+      "nombre": "San Pedro y San Pablo",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2030-07-16",
+      "anio": 2030,
+      "mes": 7,
+      "dia": 16,
+      "nombre": "Día de la Virgen del Carmen",
+      "ambito": "nacional",
+      "ley": "Ley 20.148",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2030-08-15",
+      "anio": 2030,
+      "mes": 8,
+      "dia": 15,
+      "nombre": "Asunción de la Virgen",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2030-08-20",
+      "anio": 2030,
+      "mes": 8,
+      "dia": 20,
+      "nombre": "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)",
+      "ambito": "regionalNuble",
+      "ley": "Ley 20.678",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2030-09-18",
+      "anio": 2030,
+      "mes": 9,
+      "dia": 18,
+      "nombre": "Independencia Nacional",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2030-09-19",
+      "anio": 2030,
+      "mes": 9,
+      "dia": 19,
+      "nombre": "Día de las Glorias del Ejército",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2030-09-20",
+      "anio": 2030,
+      "mes": 9,
+      "dia": 20,
+      "nombre": "Fiestas Patrias (feriado adicional)",
+      "ambito": "nacional",
+      "ley": "Ley 20.215 / Art. 35 ter CT",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2030-10-12",
+      "anio": 2030,
+      "mes": 10,
+      "dia": 12,
+      "nombre": "Encuentro de Dos Mundos",
+      "ambito": "nacional",
+      "ley": "Ley 19.668",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2030-10-31",
+      "anio": 2030,
+      "mes": 10,
+      "dia": 31,
+      "nombre": "Día Nacional de las Iglesias Evangélicas y Protestantes",
+      "ambito": "nacional",
+      "ley": "Ley 20.299",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2030-11-01",
+      "anio": 2030,
+      "mes": 11,
+      "dia": 1,
+      "nombre": "Día de Todos los Santos",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2030-12-08",
+      "anio": 2030,
+      "mes": 12,
+      "dia": 8,
+      "nombre": "Inmaculada Concepción",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": false
+    },
+    {
+      "fecha": "2030-12-25",
+      "anio": 2030,
+      "mes": 12,
+      "dia": 25,
+      "nombre": "Navidad",
+      "ambito": "nacional",
+      "ley": "Ley 2.977",
+      "irrenunciable": true
+    },
+    {
+      "fecha": "2030-12-31",
+      "anio": 2030,
+      "mes": 12,
+      "dia": 31,
+      "nombre": "Feriado Bancario",
+      "ambito": "bancario",
+      "ley": "DFL 3 Art. 38 LGB",
+      "irrenunciable": false
+    }
+  ]
+}

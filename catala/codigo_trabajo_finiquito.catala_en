@@ -1,0 +1,243 @@
+# Código del Trabajo (DFL N° 1 / 2002) — Indemnizaciones por Término de Contrato (Arts. 162, 163, 168 y 172)
+
+> **Fuente BCN (`idNorma: 207436`, `data/corpus/207436.json`):**
+> - **Art. 163 inc. 2°**: «el empleador deberá pagar al trabajador una indemnización equivalente a treinta días de la última remuneración mensual devengada por cada año de servicio y fracción superior a seis meses, prestados continuamente a dicho empleador. Esta indemnización tendrá un límite máximo de trescientos treinta días de remuneración.» (11 años).
+> - **Art. 172 inc. final**: Tope mensual de **90 Unidades de Fomento (UF)** para el cálculo de las indemnizaciones de los Arts. 162 inc. 4°, 163 y 168.
+> - **Art. 168**: Recargos sobre la indemnización por años de servicio (`30%` Art. 161 improcedente, `50%` Art. 159 o sin causal, `80%` Art. 160 injustificado, `100%` Art. 160 N° 1, 5 ó 6 sin motivo plausible).
+
+---
+
+## 1. Tipos de datos y causales de término
+
+```catala
+declaration enumeration CausalTermino:
+  -- Art159Vencimiento
+  -- Art161Necesidades
+  -- Art160Injustificado
+  -- Art160GraveSinMotivo
+  -- SinCausal
+  -- RenunciaVoluntaria
+
+declaration structure TrabajadorFiniquito:
+  data sueldo_mensual_uf content decimal
+  data valor_uf_clp content money
+  data anios_completos content integer
+  data meses_fraccion content integer
+  data causal content CausalTermino
+  data con_tope_11_anios content boolean
+  data sin_aviso_previo content boolean
+```
+
+---
+
+## 2. Declaración del ámbito de cálculo (Scope)
+
+```catala
+declaration scope CalculoFiniquito:
+  input trabajador content TrabajadorFiniquito
+
+  internal anios_brutos content integer
+  output sueldo_base_uf content decimal
+  output anios_computables content integer
+  output indemnizacion_anios_uf content decimal
+  output indemnizacion_aviso_previo_uf content decimal
+  output recargo_porcentaje content decimal
+  output recargo_art168_uf content decimal
+  output total_finiquito_uf content decimal
+  output total_finiquito_clp content money
+```
+
+---
+
+## 3. Reglas de cálculo con Default Logic y Excepciones
+
+### 3.1 Tope de 90 UF (Art. 172 inc. final)
+
+```catala
+scope CalculoFiniquito:
+  label regla_sueldo_base definition sueldo_base_uf equals trabajador.sueldo_mensual_uf
+
+  exception regla_sueldo_base
+  definition sueldo_base_uf
+    under condition trabajador.sueldo_mensual_uf > 90.0
+    consequence equals 90.0
+```
+
+### 3.2 Años de servicio y tope de 11 años / 330 días (Art. 163)
+
+```catala
+scope CalculoFiniquito:
+  # Fracción superior a 6 meses suma 1 año si ya existe al menos 1 año completo
+  label regla_anios_brutos definition anios_brutos equals trabajador.anios_completos
+
+  exception regla_anios_brutos
+  definition anios_brutos
+    under condition
+      trabajador.anios_completos >= 1 and
+      trabajador.meses_fraccion > 6
+    consequence equals trabajador.anios_completos + 1
+
+  # Regla general: años brutos, con excepción de tope de 11 años (330 días)
+  # y excepción prioritaria (encadenada sobre `exc_tope_11`) de 0 años en
+  # renuncia voluntaria o < 1 año de servicio (evita ConflictError en Dcalc).
+  label regla_anios_computables definition anios_computables equals anios_brutos
+
+  exception regla_anios_computables
+  label exc_tope_11
+  definition anios_computables
+    under condition
+      trabajador.con_tope_11_anios and
+      anios_brutos > 11
+    consequence equals 11
+
+  exception exc_tope_11
+  definition anios_computables
+    under condition
+      trabajador.anios_completos < 1 or
+      trabajador.causal = RenunciaVoluntaria
+    consequence equals 0
+
+  definition indemnizacion_anios_uf equals
+    (decimal of anios_computables) * sueldo_base_uf
+```
+
+### 3.3 Indemnización sustitutiva del aviso previo (Art. 162 inc. 4° / Art. 163)
+
+```catala
+scope CalculoFiniquito:
+  label regla_aviso_previo definition indemnizacion_aviso_previo_uf equals 0.0
+
+  exception regla_aviso_previo
+  definition indemnizacion_aviso_previo_uf
+    under condition
+      trabajador.sin_aviso_previo and
+      trabajador.causal != RenunciaVoluntaria
+    consequence equals sueldo_base_uf
+```
+
+### 3.4 Recargos legales por despido injustificado (Art. 168)
+
+```catala
+scope CalculoFiniquito:
+  label regla_recargo definition recargo_porcentaje equals 0%
+
+  exception regla_recargo
+  definition recargo_porcentaje
+    under condition trabajador.causal = Art161Necesidades
+    consequence equals 30%
+
+  exception regla_recargo
+  definition recargo_porcentaje
+    under condition
+      trabajador.causal = Art159Vencimiento or
+      trabajador.causal = SinCausal
+    consequence equals 50%
+
+  exception regla_recargo
+  definition recargo_porcentaje
+    under condition trabajador.causal = Art160Injustificado
+    consequence equals 80%
+
+  exception regla_recargo
+  definition recargo_porcentaje
+    under condition trabajador.causal = Art160GraveSinMotivo
+    consequence equals 100%
+
+  definition recargo_art168_uf equals indemnizacion_anios_uf * recargo_porcentaje
+
+  definition total_finiquito_uf equals
+    indemnizacion_anios_uf + indemnizacion_aviso_previo_uf + recargo_art168_uf
+
+  definition total_finiquito_clp equals trabajador.valor_uf_clp * total_finiquito_uf
+```
+
+---
+
+## 4. Casos de prueba unitarios (`#[test]` / `clerk test`)
+
+```catala
+#[test]
+declaration scope TestTope90UFy11AniosArt161:
+  output res content CalculoFiniquito
+
+scope TestTope90UFy11AniosArt161:
+  definition res equals output of CalculoFiniquito with {
+    -- trabajador: TrabajadorFiniquito {
+      -- sueldo_mensual_uf: 120.0
+      -- valor_uf_clp: $38000
+      -- anios_completos: 14
+      -- meses_fraccion: 0
+      -- causal: Art161Necesidades
+      -- con_tope_11_anios: true
+      -- sin_aviso_previo: true
+    }
+  }
+  # 90.0 * 11 = 990.0 UF (años) + 90.0 UF (aviso) + 297.0 UF (30% recargo) = 1377.0 UF
+  assertion res.sueldo_base_uf = 90.0
+  assertion res.anios_computables = 11
+  assertion res.indemnizacion_anios_uf = 990.0
+  assertion res.indemnizacion_aviso_previo_uf = 90.0
+  assertion res.recargo_art168_uf = 297.0
+  assertion res.total_finiquito_uf = 1377.0
+
+#[test]
+declaration scope TestFraccionMayor6MesesYRecargo100:
+  output res content CalculoFiniquito
+
+scope TestFraccionMayor6MesesYRecargo100:
+  definition res equals output of CalculoFiniquito with {
+    -- trabajador: TrabajadorFiniquito {
+      -- sueldo_mensual_uf: 50.0
+      -- valor_uf_clp: $38000
+      -- anios_completos: 3
+      -- meses_fraccion: 7
+      -- causal: Art160GraveSinMotivo
+      -- con_tope_11_anios: true
+      -- sin_aviso_previo: false
+    }
+  }
+  # 3 años + 7 meses -> 4 años; 4 * 50 = 200 UF + 100% recargo (200 UF) = 400.0 UF
+  assertion res.anios_computables = 4
+  assertion res.indemnizacion_anios_uf = 200.0
+  assertion res.recargo_art168_uf = 200.0
+  assertion res.total_finiquito_uf = 400.0
+
+#[test]
+declaration scope TestRenunciaVoluntaria:
+  output res content CalculoFiniquito
+
+scope TestRenunciaVoluntaria:
+  definition res equals output of CalculoFiniquito with {
+    -- trabajador: TrabajadorFiniquito {
+      -- sueldo_mensual_uf: 80.0
+      -- valor_uf_clp: $38000
+      -- anios_completos: 5
+      -- meses_fraccion: 8
+      -- causal: RenunciaVoluntaria
+      -- con_tope_11_anios: true
+      -- sin_aviso_previo: true
+    }
+  }
+  assertion res.anios_computables = 0
+  assertion res.total_finiquito_uf = 0.0
+
+#[test]
+declaration scope TestRenunciaCon15Anios:
+  output res content CalculoFiniquito
+
+scope TestRenunciaCon15Anios:
+  definition res equals output of CalculoFiniquito with {
+    -- trabajador: TrabajadorFiniquito {
+      -- sueldo_mensual_uf: 100.0
+      -- valor_uf_clp: $38000
+      -- anios_completos: 15
+      -- meses_fraccion: 0
+      -- causal: RenunciaVoluntaria
+      -- con_tope_11_anios: true
+      -- sin_aviso_previo: false
+    }
+  }
+  # Verifica ausencia de ConflictError entre `exc_tope_11` (> 11) y renuncia (0)
+  assertion res.anios_computables = 0
+  assertion res.total_finiquito_uf = 0.0
+```

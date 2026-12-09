@@ -1,0 +1,106 @@
+name: Sync BCN Nightly & Radar Diario Oficial
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+    inputs:
+      batch_limit:
+        description: "Cantidad máxima de normas nuevas a sincronizar en este lote"
+        required: false
+        default: "200"
+      rate_limit:
+        description: "Pausa entre peticiones HTTP a BCN (segundos)"
+        required: false
+        default: "0.3"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Radar Diario Oficial (BCN SHA-256 reform detection)
+        run: |
+          python3 scripts/radar_diario_oficial.py \
+            --out-report /tmp/radar_report.json \
+            --rate-limit "${{ github.event.inputs.rate_limit || '0.3' }}"
+
+      - name: Upload Radar report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: radar-diario-oficial-report
+          path: /tmp/radar_report.json
+
+      - name: Sync incremental BCN norms (--resume)
+        run: |
+          python3 scripts/sync_bcn_completo.py \
+            --fetch-cited \
+            --resume \
+            --rate-limit "${{ github.event.inputs.rate_limit || '0.3' }}"
+
+      - name: Compile newly downloaded or reformed norms to Lean 4 & update shards
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          CORE_12_IDS = {
+              "242302", "172986", "1984", "207436", "6374", "22740",
+              "176595", "1974", "25563", "210676", "191865", "1160403",
+          }
+          limit = int(os.environ.get("BATCH_LIMIT", "200"))
+          reformed_ids = set()
+          radar_path = Path("/tmp/radar_report.json")
+          if radar_path.is_file():
+              rdata = json.loads(radar_path.read_text(encoding="utf-8"))
+              for r in rdata.get("reformasDetectadas", []):
+                  reformed_ids.add(str(r["idNorma"]))
+
+          out_dir = Path("LeyChilena/LeyesCitadas")
+          out_dir.mkdir(parents=True, exist_ok=True)
+          compiled = 0
+          for f in sorted(Path("data/corpus").glob("*.json")):
+              nid = f.stem
+              if nid in CORE_12_IDS or not nid.isdigit():
+                  continue
+              out = out_dir / f"Ley_{nid}.lean"
+              if not out.exists() or nid in reformed_ids:
+                  subprocess.run(
+                      ["python3", "scripts/compile_to_lean.py", "--chunk-size", "40", "--input-json", str(f), "--out-lean", str(out)],
+                      check=True,
+                  )
+                  compiled += 1
+                  if compiled >= limit:
+                      break
+          PY
+          python3 scripts/generate_sharded_lake.py \
+            --input-dir LeyChilena/LeyesCitadas \
+            --manifest data/manifiesto_nivel_a.json \
+            --shard-size 200
+        env:
+          BATCH_LIMIT: ${{ github.event.inputs.batch_limit || '200' }}
+
+      - name: Build Lean 4 project
+        uses: leanprover/lean-action@v1
+
+      - name: Run BCN drift & sorry/axiom audit
+        run: python3 scripts/audit_drift.py --ci
+
+      - name: Create Pull Request if reforms or new norms detected
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "chore(bcn): sincronización nocturna y detección de reformas"
+          branch: bot/sync-bcn-nightly
+          title: "Sincronización nocturna BCN / Radar Diario Oficial"
+          body: "Actualización automática generada por `sync-bcn-nightly.yml`."

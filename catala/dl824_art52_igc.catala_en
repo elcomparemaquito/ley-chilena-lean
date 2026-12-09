@@ -1,0 +1,397 @@
+# Decreto Ley N° 824 — Ley sobre Impuesto a la Renta (Art. 52 y Art. 52 bis)
+
+> **Nota técnica de dialecto Catala:** El compilador oficial de Catala (`CatalaLang/catala`) soporta actualmente los lexers de palabras clave en inglés (`.catala_en`), francés (`.catala_fr`) y polaco (`.catala_pl`), sin un `lexer_es.cppo.ml` en *upstream*. Por ello, este PoC usa la extensión y palabras clave oficiales `.catala_en` intercaladas con el texto legal chileno auténtico en español (lo cual es 100% válido en *literate programming* de Catala).
+>
+> **Estado de ejecución:** `catala` y `clerk` no están instalados en este entorno local; la sintaxis sigue la especificación oficial de Catala 1.x (`declaration scope`, `label`, `exception`, `under condition ... consequence equals`, `#[test]`, `assertion`).
+
+---
+
+## 1. Tipos de datos y regímenes tributarios
+
+> **Fuente BCN (`idNorma: 6368`, `data/corpus/6368.json`):**
+> «ARTICULO 52°.- Se aplicará, cobrará y pagará anualmente un impuesto global complementario sobre la renta imponible determinada en conformidad al párrafo 2 de este Título, de toda persona natural, residente o que tenga domicilio o residencia en el país, y de las personas o patrimonios a que se refieren los artículo 5°, 7° y 8°...»
+
+```catala
+declaration enumeration RegimenIGC:
+  -- RegimenGeneralArt52
+  -- RegimenExentoArt52
+  -- RegimenAutoridadArt52Bis
+
+declaration structure ContribuyenteIGC:
+  data renta_imponible_uta content decimal
+  data valor_uta_clp content money
+  data es_autoridad_art52_bis content boolean
+  data renta_funcion_publica_uta content decimal
+  data otras_rentas_uta content decimal
+```
+
+---
+
+## 2. Declaración del ámbito de cálculo (Scope)
+
+```catala
+declaration scope ImpuestoGlobalComplementario:
+  input contribuyente content ContribuyenteIGC
+
+  internal tramo_1_impuesto_uta content decimal
+  internal tramo_2_impuesto_uta content decimal
+  internal tramo_3_impuesto_uta content decimal
+  internal tramo_4_impuesto_uta content decimal
+  internal tramo_5_impuesto_uta content decimal
+  internal tramo_6_impuesto_uta content decimal
+  internal tramo_7_impuesto_uta content decimal
+  internal tramo_8_impuesto_uta content decimal
+  internal suma_tramos_art52_uta content decimal
+  internal tramo_7_art52_bis_uta content decimal
+  internal tramo_8_art52_bis_uta content decimal
+  internal credito_art52_bis_uta content decimal
+  internal impuesto_art52_bis_uta content decimal
+
+  output regimen_aplicado content RegimenIGC
+  output tasa_marginal content decimal
+  output impuesto_uta content decimal
+  output impuesto_clp content money
+```
+
+---
+
+## 3. Regla general: Escala progresiva por tramos (Art. 52 LIR)
+
+> «con arreglo a las siguientes tasas:
+> - Las rentas que no excedan de 13,5 unidades tributarias anuales, estarán exentas de este impuesto;
+> - Sobre la parte que exceda de 13,5 y no sobrepase las 30 unidades tributarias anuales, 4%;
+> - Sobre la parte que exceda de 30 y no sobrepase las 50 unidades tributarias anuales, 8%;
+> - Sobre la parte que exceda de 50 y no sobrepase las 70 unidades tributarias anuales, 13,5%;
+> - Sobre la parte que exceda de 70 y no sobrepase las 90 unidades tributarias anuales, 23%;
+> - Sobre la parte que exceda de 90 y no sobrepase las 120 unidades tributarias anuales, 30,4%;
+> - Sobre la parte que exceda de 120 y no sobrepase las 310 unidades tributarias anuales, 35%; y
+> - Sobre la parte que exceda de 310 unidades tributarias anuales, 40%.»
+
+```catala
+scope ImpuestoGlobalComplementario:
+  # Tramo 1: <= 13,5 UTA (0%)
+  definition tramo_1_impuesto_uta equals 0.0
+
+  # Tramo 2: (13,5 ; 30] UTA al 4%
+  definition tramo_2_impuesto_uta
+    under condition contribuyente.renta_imponible_uta <= 13.5
+    consequence equals 0.0
+  definition tramo_2_impuesto_uta
+    under condition
+      contribuyente.renta_imponible_uta > 13.5 and
+      contribuyente.renta_imponible_uta <= 30.0
+    consequence equals (contribuyente.renta_imponible_uta - 13.5) * 4%
+  definition tramo_2_impuesto_uta
+    under condition contribuyente.renta_imponible_uta > 30.0
+    consequence equals (30.0 - 13.5) * 4%
+
+  # Tramo 3: (30 ; 50] UTA al 8%
+  definition tramo_3_impuesto_uta
+    under condition contribuyente.renta_imponible_uta <= 30.0
+    consequence equals 0.0
+  definition tramo_3_impuesto_uta
+    under condition
+      contribuyente.renta_imponible_uta > 30.0 and
+      contribuyente.renta_imponible_uta <= 50.0
+    consequence equals (contribuyente.renta_imponible_uta - 30.0) * 8%
+  definition tramo_3_impuesto_uta
+    under condition contribuyente.renta_imponible_uta > 50.0
+    consequence equals (50.0 - 30.0) * 8%
+
+  # Tramo 4: (50 ; 70] UTA al 13,5%
+  definition tramo_4_impuesto_uta
+    under condition contribuyente.renta_imponible_uta <= 50.0
+    consequence equals 0.0
+  definition tramo_4_impuesto_uta
+    under condition
+      contribuyente.renta_imponible_uta > 50.0 and
+      contribuyente.renta_imponible_uta <= 70.0
+    consequence equals (contribuyente.renta_imponible_uta - 50.0) * 13.5%
+  definition tramo_4_impuesto_uta
+    under condition contribuyente.renta_imponible_uta > 70.0
+    consequence equals (70.0 - 50.0) * 13.5%
+
+  # Tramo 5: (70 ; 90] UTA al 23%
+  definition tramo_5_impuesto_uta
+    under condition contribuyente.renta_imponible_uta <= 70.0
+    consequence equals 0.0
+  definition tramo_5_impuesto_uta
+    under condition
+      contribuyente.renta_imponible_uta > 70.0 and
+      contribuyente.renta_imponible_uta <= 90.0
+    consequence equals (contribuyente.renta_imponible_uta - 70.0) * 23%
+  definition tramo_5_impuesto_uta
+    under condition contribuyente.renta_imponible_uta > 90.0
+    consequence equals (90.0 - 70.0) * 23%
+
+  # Tramo 6: (90 ; 120] UTA al 30,4%
+  definition tramo_6_impuesto_uta
+    under condition contribuyente.renta_imponible_uta <= 90.0
+    consequence equals 0.0
+  definition tramo_6_impuesto_uta
+    under condition
+      contribuyente.renta_imponible_uta > 90.0 and
+      contribuyente.renta_imponible_uta <= 120.0
+    consequence equals (contribuyente.renta_imponible_uta - 90.0) * 30.4%
+  definition tramo_6_impuesto_uta
+    under condition contribuyente.renta_imponible_uta > 120.0
+    consequence equals (120.0 - 90.0) * 30.4%
+
+  # Tramo 7: (120 ; 310] UTA al 35%
+  definition tramo_7_impuesto_uta
+    under condition contribuyente.renta_imponible_uta <= 120.0
+    consequence equals 0.0
+  definition tramo_7_impuesto_uta
+    under condition
+      contribuyente.renta_imponible_uta > 120.0 and
+      contribuyente.renta_imponible_uta <= 310.0
+    consequence equals (contribuyente.renta_imponible_uta - 120.0) * 35%
+  definition tramo_7_impuesto_uta
+    under condition contribuyente.renta_imponible_uta > 310.0
+    consequence equals (310.0 - 120.0) * 35%
+
+  # Tramo 8: > 310 UTA al 40%
+  definition tramo_8_impuesto_uta
+    under condition contribuyente.renta_imponible_uta <= 310.0
+    consequence equals 0.0
+  definition tramo_8_impuesto_uta
+    under condition contribuyente.renta_imponible_uta > 310.0
+    consequence equals (contribuyente.renta_imponible_uta - 310.0) * 40%
+
+  definition suma_tramos_art52_uta equals
+    tramo_1_impuesto_uta + tramo_2_impuesto_uta + tramo_3_impuesto_uta +
+    tramo_4_impuesto_uta + tramo_5_impuesto_uta + tramo_6_impuesto_uta +
+    tramo_7_impuesto_uta + tramo_8_impuesto_uta
+```
+
+### Tasa marginal y lógica por defecto (Default Logic)
+
+```catala
+scope ImpuestoGlobalComplementario:
+  label regla_general_tasa definition tasa_marginal
+    under condition contribuyente.renta_imponible_uta <= 13.5
+    consequence equals 0%
+  label regla_general_tasa definition tasa_marginal
+    under condition contribuyente.renta_imponible_uta > 13.5 and contribuyente.renta_imponible_uta <= 30.0
+    consequence equals 4%
+  label regla_general_tasa definition tasa_marginal
+    under condition contribuyente.renta_imponible_uta > 30.0 and contribuyente.renta_imponible_uta <= 50.0
+    consequence equals 8%
+  label regla_general_tasa definition tasa_marginal
+    under condition contribuyente.renta_imponible_uta > 50.0 and contribuyente.renta_imponible_uta <= 70.0
+    consequence equals 13.5%
+  label regla_general_tasa definition tasa_marginal
+    under condition contribuyente.renta_imponible_uta > 70.0 and contribuyente.renta_imponible_uta <= 90.0
+    consequence equals 23%
+  label regla_general_tasa definition tasa_marginal
+    under condition contribuyente.renta_imponible_uta > 90.0 and contribuyente.renta_imponible_uta <= 120.0
+    consequence equals 30.4%
+  label regla_general_tasa definition tasa_marginal
+    under condition contribuyente.renta_imponible_uta > 120.0 and contribuyente.renta_imponible_uta <= 310.0
+    consequence equals 35%
+  label regla_general_tasa definition tasa_marginal
+    under condition contribuyente.renta_imponible_uta > 310.0
+    consequence equals 40%
+
+  # Regla base (default) para régimen e impuesto
+  label regla_general_art52 definition regimen_aplicado equals RegimenGeneralArt52
+  label regla_general_art52 definition impuesto_uta equals suma_tramos_art52_uta
+
+  # Excepción 1: Tramo exento explícito (<= 13,5 UTA)
+  exception regla_general_art52
+  definition regimen_aplicado
+    under condition contribuyente.renta_imponible_uta <= 13.5
+    consequence equals RegimenExentoArt52
+
+  exception regla_general_art52
+  definition impuesto_uta
+    under condition contribuyente.renta_imponible_uta <= 13.5
+    consequence equals 0.0
+```
+
+---
+
+## 4. Excepción especial: Altas autoridades (Art. 52 bis LIR)
+
+> **Fuente BCN (`idNorma: 6368`, Art. 52 bis):**
+> «ARTICULO 52° BIS.- El Presidente de la República, los ministros de Estado, los subsecretarios, los senadores y los diputados, que obtengan mensualmente rentas del artículo 42, número 1 de la presente ley, provenientes de dicha función, y que superen el equivalente a 150 unidades tributarias mensuales... Las autoridades a que se refiere el inciso anterior que obtengan rentas provenientes de las funciones señaladas y deban gravarse respecto de ellas con el Impuesto Global Complementario, cuando superen el equivalente a 150 unidades tributarias anuales, se gravarán con dicho tributo, aplicando al efecto la escala de tasas que se indica en la letra b) siguiente, en reemplazo de la contenida en el artículo 52 de la presente ley...
+> No obstante ello, cuando la suma de las otras rentas, no señaladas en este artículo, exceda de la suma de 150 unidades tributarias anuales, se dará de crédito contra el impuesto que resulte de aplicar la escala mencionada al conjunto de rentas, la cantidad que resulte de multiplicar el referido exceso por una tasa de 5%.
+> b) Las rentas gravadas con el impuesto global complementario quedarán gravadas de la siguiente manera: ... Sobre la parte que exceda de 120 y no sobrepase las 150 unidades tributarias anuales, 35%. Sobre la parte que exceda las 150 unidades tributarias anuales, 40%.»
+
+Esta estructura de *regla general (Art. 52) desplazada por excepción legal expresa (Art. 52 bis)* ilustra la ventaja nativa de `exception ... under condition ... consequence equals` en Catala frente a cadenas `if/else` planas.
+
+```catala
+scope ImpuestoGlobalComplementario:
+  # Escala Art. 52 bis letra b): tramos 1-6 idénticos al Art. 52;
+  # tramo 7 es (120 ; 150] al 35% y tramo 8 es > 150 al 40%.
+  definition tramo_7_art52_bis_uta
+    under condition contribuyente.renta_imponible_uta <= 120.0
+    consequence equals 0.0
+  definition tramo_7_art52_bis_uta
+    under condition
+      contribuyente.renta_imponible_uta > 120.0 and
+      contribuyente.renta_imponible_uta <= 150.0
+    consequence equals (contribuyente.renta_imponible_uta - 120.0) * 35%
+  definition tramo_7_art52_bis_uta
+    under condition contribuyente.renta_imponible_uta > 150.0
+    consequence equals (150.0 - 120.0) * 35%
+
+  definition tramo_8_art52_bis_uta
+    under condition contribuyente.renta_imponible_uta <= 150.0
+    consequence equals 0.0
+  definition tramo_8_art52_bis_uta
+    under condition contribuyente.renta_imponible_uta > 150.0
+    consequence equals (contribuyente.renta_imponible_uta - 150.0) * 40%
+
+  # Crédito de 5% sobre el exceso de 150 UTA de otras rentas (Art. 52 bis inc. 3°)
+  definition credito_art52_bis_uta
+    under condition contribuyente.otras_rentas_uta <= 150.0
+    consequence equals 0.0
+  definition credito_art52_bis_uta
+    under condition contribuyente.otras_rentas_uta > 150.0
+    consequence equals (contribuyente.otras_rentas_uta - 150.0) * 5%
+
+  definition impuesto_art52_bis_uta equals
+    tramo_1_impuesto_uta + tramo_2_impuesto_uta + tramo_3_impuesto_uta +
+    tramo_4_impuesto_uta + tramo_5_impuesto_uta + tramo_6_impuesto_uta +
+    tramo_7_art52_bis_uta + tramo_8_art52_bis_uta - credito_art52_bis_uta
+
+  # Excepción 2: Reemplazo de escala y tasa marginal para autoridades Art. 52 bis (> 150 UTA función pública)
+  exception regla_general_art52
+  definition regimen_aplicado
+    under condition
+      contribuyente.es_autoridad_art52_bis and
+      contribuyente.renta_funcion_publica_uta > 150.0 and
+      contribuyente.renta_imponible_uta > 13.5
+    consequence equals RegimenAutoridadArt52Bis
+
+  exception regla_general_art52
+  definition impuesto_uta
+    under condition
+      contribuyente.es_autoridad_art52_bis and
+      contribuyente.renta_funcion_publica_uta > 150.0 and
+      contribuyente.renta_imponible_uta > 13.5
+    consequence equals impuesto_art52_bis_uta
+
+  exception regla_general_tasa
+  definition tasa_marginal
+    under condition
+      contribuyente.es_autoridad_art52_bis and
+      contribuyente.renta_funcion_publica_uta > 150.0 and
+      contribuyente.renta_imponible_uta > 150.0
+    consequence equals 40%
+
+  # Conversión monetaria final en CLP usando el tipo primitivo `money`
+  definition impuesto_clp equals contribuyente.valor_uta_clp * impuesto_uta
+```
+
+---
+
+## 5. Casos de prueba unitarios (`#[test]` / `clerk test`)
+
+Los siguientes tests replican exactamente los casos verificados en `LeyChilena/Leyes/DL824_LIR.lean` (con `1 UTA = $800.000` referencial para verificar el cálculo monetario):
+
+```catala
+#[test]
+declaration scope TestTramoExento:
+  output res content ImpuestoGlobalComplementario
+
+scope TestTramoExento:
+  definition res equals output of ImpuestoGlobalComplementario with {
+    -- contribuyente: ContribuyenteIGC {
+      -- renta_imponible_uta: 13.5
+      -- valor_uta_clp: $800000
+      -- es_autoridad_art52_bis: false
+      -- renta_funcion_publica_uta: 0.0
+      -- otras_rentas_uta: 0.0
+    }
+  }
+  assertion res.impuesto_uta = 0.0
+  assertion res.tasa_marginal = 0%
+  assertion res.impuesto_clp = $0
+
+#[test]
+declaration scope TestTramo30UTA:
+  output res content ImpuestoGlobalComplementario
+
+scope TestTramo30UTA:
+  definition res equals output of ImpuestoGlobalComplementario with {
+    -- contribuyente: ContribuyenteIGC {
+      -- renta_imponible_uta: 30.0
+      -- valor_uta_clp: $800000
+      -- es_autoridad_art52_bis: false
+      -- renta_funcion_publica_uta: 0.0
+      -- otras_rentas_uta: 0.0
+    }
+  }
+  # (30 - 13.5) * 4% = 16.5 * 0.04 = 0.66 UTA
+  assertion res.impuesto_uta = 0.66
+  assertion res.tasa_marginal = 4%
+
+#[test]
+declaration scope TestSplitting120vs4x30:
+  output res_120 content ImpuestoGlobalComplementario
+  output res_30 content ImpuestoGlobalComplementario
+
+scope TestSplitting120vs4x30:
+  definition res_120 equals output of ImpuestoGlobalComplementario with {
+    -- contribuyente: ContribuyenteIGC {
+      -- renta_imponible_uta: 120.0
+      -- valor_uta_clp: $800000
+      -- es_autoridad_art52_bis: false
+      -- renta_funcion_publica_uta: 0.0
+      -- otras_rentas_uta: 0.0
+    }
+  }
+  definition res_30 equals output of ImpuestoGlobalComplementario with {
+    -- contribuyente: ContribuyenteIGC {
+      -- renta_imponible_uta: 30.0
+      -- valor_uta_clp: $800000
+      -- es_autoridad_art52_bis: false
+      -- renta_funcion_publica_uta: 0.0
+      -- otras_rentas_uta: 0.0
+    }
+  }
+  # 0.66 + 1.60 + 2.70 + 4.60 + 9.12 = 18.68 UTA
+  assertion res_120.impuesto_uta = 18.68
+  # Equivalente al teorema `splitting_120_uta_vs_4_de_30_uta` en Lean 4:
+  # 4 * 0.66 = 2.64 UTA < 18.68 UTA
+  assertion (4.0 * res_30.impuesto_uta) < res_120.impuesto_uta
+
+#[test]
+declaration scope TestExcepcionArt52Bis:
+  output res content ImpuestoGlobalComplementario
+
+scope TestExcepcionArt52Bis:
+  definition res equals output of ImpuestoGlobalComplementario with {
+    -- contribuyente: ContribuyenteIGC {
+      -- renta_imponible_uta: 180.0
+      -- valor_uta_clp: $800000
+      -- es_autoridad_art52_bis: true
+      -- renta_funcion_publica_uta: 180.0
+      -- otras_rentas_uta: 0.0
+    }
+  }
+  # Tramos 1-6 (18.68) + (150-120)*35% (10.50) + (180-150)*40% (12.00) = 41.18 UTA
+  assertion res.regimen_aplicado = RegimenAutoridadArt52Bis
+  assertion res.tasa_marginal = 40%
+  assertion res.impuesto_uta = 41.18
+
+#[test]
+declaration scope TestArt52BisConCreditoOtrasRentas:
+  output res content ImpuestoGlobalComplementario
+
+scope TestArt52BisConCreditoOtrasRentas:
+  definition res equals output of ImpuestoGlobalComplementario with {
+    -- contribuyente: ContribuyenteIGC {
+      -- renta_imponible_uta: 330.0
+      -- valor_uta_clp: $800000
+      -- es_autoridad_art52_bis: true
+      -- renta_funcion_publica_uta: 160.0
+      -- otras_rentas_uta: 170.0
+    }
+  }
+  # 18.68 + 10.50 + (330-150)*40% (72.00) - (170-150)*5% (1.00) = 100.18 UTA
+  assertion res.regimen_aplicado = RegimenAutoridadArt52Bis
+  assertion res.impuesto_uta = 100.18
+```

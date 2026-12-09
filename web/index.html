@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ley Chilena Formal — Calculadoras Jurídicas Verificadas</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">Lean 4 + Catala</span>
+        <div>
+          <h1>Ley Chilena Formal</h1>
+          <p class="subtitle">Calculadoras jurídicas 100% deterministas con trazabilidad BCN</p>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Calculadoras">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="plazos">Plazos Chilenos</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="igc">IGC (DL 824)</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="finiquito">Finiquito Laboral</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="panel form-panel">
+      <!-- Plazos -->
+      <form id="form-plazos" class="calc-form active" data-panel="plazos">
+        <h2>Cómputo de Plazos Legales</h2>
+        <p class="hint">Calendario real gregoriano y feriados oficiales de Chile (2020–2030).</p>
+        <div class="field-grid">
+          <label>
+            Fecha del acto / envío
+            <input type="date" id="plazo-desde" value="2026-12-08" required />
+          </label>
+          <label>
+            Días del plazo
+            <input type="number" id="plazo-dias" min="0" max="3650" value="15" required />
+          </label>
+          <label>
+            Régimen legal
+            <select id="plazo-regimen">
+              <option value="admin" selected>Hábiles Administrativos (Ley 19.880 Art. 25)</option>
+              <option value="judicial">Hábiles Judiciales (CPC Art. 66 — sábado hábil)</option>
+              <option value="tributario">Hábiles Tributarios SII (CT Art. 10 inc. 3°)</option>
+              <option value="corridos">Días Corridos (Código Civil Art. 50)</option>
+              <option value="cpp">Penal Corridos c/ Prórroga (CPP Art. 14)</option>
+              <option value="migracion">Migración Expulsión (Ley 21.325 Art. 141)</option>
+            </select>
+          </label>
+          <label>
+            Notificación
+            <select id="plazo-notif">
+              <option value="directa" selected>Directa / Estado Diario</option>
+              <option value="carta-admin">Carta Certificada Admin (Art. 46 Ley 19.880)</option>
+              <option value="carta-sii">Carta Certificada SII (Art. 11 CT)</option>
+            </select>
+          </label>
+          <label>
+            Ámbito / Región
+            <select id="plazo-region">
+              <option value="nacional" selected>Nacional</option>
+              <option value="arica">Región de Arica y Parinacota</option>
+              <option value="nuble">Región de Ñuble</option>
+              <option value="bancario">Feriado Bancario (31 dic)</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit" class="btn-primary">Calcular Vencimiento</button>
+      </form>
+
+      <!-- IGC -->
+      <form id="form-igc" class="calc-form" data-panel="igc">
+        <h2>Impuesto Global Complementario (DL 824)</h2>
+        <p class="hint">Escala progresiva Art. 52, régimen Art. 52 bis letra b) y simulación de splitting.</p>
+        <div class="field-grid">
+          <label>
+            Renta imponible anual (UTA)
+            <input type="number" id="igc-uta" min="0" step="0.5" value="100" required />
+          </label>
+          <label>
+            Número de socios (splitting)
+            <input type="number" id="igc-socios" min="1" max="50" value="2" required />
+          </label>
+          <label>
+            Valor UTA referencial (CLP)
+            <input type="number" id="igc-valor-uta" min="1" step="1000" value="800000" required />
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="igc-art52bis" />
+            Autoridad pública (DL 824 Art. 52 bis letra b)
+          </label>
+          <label id="igc-func-pub-wrap" class="hidden">
+            Renta función pública (UTA)
+            <input type="number" id="igc-func-pub" min="0" step="1" value="160" />
+          </label>
+        </div>
+        <button type="submit" class="btn-primary">Simular IGC</button>
+      </form>
+
+      <!-- Finiquito -->
+      <form id="form-finiquito" class="calc-form" data-panel="finiquito">
+        <h2>Finiquito Laboral (Código del Trabajo)</h2>
+        <p class="hint">Arts. 162, 163 (tope 11 años), 168 (recargos) y 172 (tope 90 UF).</p>
+        <div class="field-grid">
+          <label>
+            Última remuneración (UF)
+            <input type="number" id="fin-sueldo" min="0" step="0.01" value="120" required />
+          </label>
+          <label>
+            Años completos
+            <input type="number" id="fin-anios" min="0" max="60" value="14" required />
+          </label>
+          <label>
+            Meses fracción (0–11)
+            <input type="number" id="fin-meses" min="0" max="11" value="0" required />
+          </label>
+          <label>
+            Causal de término
+            <select id="fin-causal">
+              <option value="art161Necesidades" selected>Art. 161 — Necesidades de la empresa (30%)</option>
+              <option value="art159">Art. 159 — Causal objetiva injustificada (50%)</option>
+              <option value="sinCausal">Sin invocación de causal (50%)</option>
+              <option value="art160Injustificado">Art. 160 — Despido indebido (80%)</option>
+              <option value="art160GraveSinMotivo">Art. 160 N° 1, 5 o 6 sin motivo plausible (100%)</option>
+              <option value="renuncia">Renuncia voluntaria / Mutuo acuerdo (0%)</option>
+            </select>
+          </label>
+          <label>
+            Valor UF referencial (CLP)
+            <input type="number" id="fin-valor-uf" min="1" step="100" value="38500" required />
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="fin-aviso" />
+            Se dio aviso previo de 30 días
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="fin-tope11" checked />
+            Aplicar tope legal de 11 años (Art. 163)
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="fin-injustificado" checked />
+            Despido declarado injustificado (aplica recargo Art. 168)
+          </label>
+        </div>
+        <button type="submit" class="btn-primary">Calcular Finiquito</button>
+      </form>
+    </section>
+
+    <section class="panel result-panel" aria-live="polite">
+      <div class="result-header">
+        <h2>Resultado y Certificado de Explicabilidad</h2>
+        <button id="btn-copy-cert" class="btn-secondary" type="button">Copiar Certificado</button>
+      </div>
+      <div id="result-summary" class="summary-cards"></div>
+      <div id="certificado-box" class="certificado"></div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>Motor 100% client-side sin backend · Citas verificadas contra <a href="https://www.bcn.cl/leychile" target="_blank" rel="noopener noreferrer">BCN LeyChile</a></span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

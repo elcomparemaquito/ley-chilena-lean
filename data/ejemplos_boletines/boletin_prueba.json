@@ -1,0 +1,62 @@
+{
+  "boletin": "16999-07",
+  "titulo": "Proyecto de ley que agiliza procedimientos administrativos (ejemplo de linting)",
+  "idNormaObjetivo": 210676,
+  "indicaciones": [
+    {
+      "idIndicacion": "Ind-1",
+      "autor": "Moción",
+      "tipo": "derogarInciso",
+      "articulo": "25",
+      "inciso": "inciso 2°"
+    },
+    {
+      "idIndicacion": "Ind-2",
+      "autor": "Moción",
+      "tipo": "citarNorma",
+      "articulo": "26",
+      "idNormaCitada": 210676,
+      "subdivisionCitada": "inciso 2°"
+    },
+    {
+      "idIndicacion": "Ind-3",
+      "autor": "Moción",
+      "tipo": "citarNorma",
+      "articulo": "26",
+      "idNormaCitada": 9999999,
+      "subdivisionCitada": null
+    },
+    {
+      "idIndicacion": "Ind-4",
+      "autor": "Ejecutivo",
+      "tipo": "modificarPlazo",
+      "articulo": "25",
+      "nuevoPlazoDias": 15,
+      "regimen": "diasHabilesAdmin"
+    },
+    {
+      "idIndicacion": "Ind-5",
+      "autor": "Moción",
+      "tipo": "modificarPlazo",
+      "articulo": "25",
+      "nuevoPlazoDias": 15,
+      "regimen": "diasCorridos"
+    },
+    {
+      "idIndicacion": "Ind-6",
+      "autor": "Moción",
+      "tipo": "agregarNumeral",
+      "articulo": "53",
+      "numeral": "1°",
+      "resumen": "Plazo general de invalidación"
+    },
+    {
+      "idIndicacion": "Ind-7",
+      "autor": "Moción",
+      "tipo": "agregarNumeral",
+      "articulo": "53",
+      "numeral": "1°",
+      "resumen": "Regla especial duplicada"
+    }
+  ]
+}

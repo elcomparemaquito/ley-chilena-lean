@@ -1,0 +1,43 @@
+/-
+  Shard_001.lean — Shard automático #001 (40 módulos, idNorma 135543..1195119).
+-/
+import LeyChilena.LeyesCitadas.Ley_135543
+import LeyChilena.LeyesCitadas.Ley_140084
+import LeyChilena.LeyesCitadas.Ley_141599
+import LeyChilena.LeyesCitadas.Ley_145437
+import LeyChilena.LeyesCitadas.Ley_146611
+import LeyChilena.LeyesCitadas.Ley_149864
+import LeyChilena.LeyesCitadas.Ley_167168
+import LeyChilena.LeyesCitadas.Ley_184979
+import LeyChilena.LeyesCitadas.Ley_186049
+import LeyChilena.LeyesCitadas.Ley_188827
+import LeyChilena.LeyesCitadas.Ley_190282
+import LeyChilena.LeyesCitadas.Ley_196640
+import LeyChilena.LeyesCitadas.Ley_211480
+import LeyChilena.LeyesCitadas.Ley_213004
+import LeyChilena.LeyesCitadas.Ley_213283
+import LeyChilena.LeyesCitadas.Ley_214428
+import LeyChilena.LeyesCitadas.Ley_225128
+import LeyChilena.LeyesCitadas.Ley_230132
+import LeyChilena.LeyesCitadas.Ley_235507
+import LeyChilena.LeyesCitadas.Ley_241331
+import LeyChilena.LeyesCitadas.Ley_264166
+import LeyChilena.LeyesCitadas.Ley_272829
+import LeyChilena.LeyesCitadas.Ley_276363
+import LeyChilena.LeyesCitadas.Ley_286151
+import LeyChilena.LeyesCitadas.Ley_1023143
+import LeyChilena.LeyesCitadas.Ley_1031486
+import LeyChilena.LeyesCitadas.Ley_1046533
+import LeyChilena.LeyesCitadas.Ley_1057087
+import LeyChilena.LeyesCitadas.Ley_1058072
+import LeyChilena.LeyesCitadas.Ley_1060115
+import LeyChilena.LeyesCitadas.Ley_1063104
+import LeyChilena.LeyesCitadas.Ley_1075210
+import LeyChilena.LeyesCitadas.Ley_1082114
+import LeyChilena.LeyesCitadas.Ley_1083613
+import LeyChilena.LeyesCitadas.Ley_1086062
+import LeyChilena.LeyesCitadas.Ley_1124459
+import LeyChilena.LeyesCitadas.Ley_1158549
+import LeyChilena.LeyesCitadas.Ley_1177743
+import LeyChilena.LeyesCitadas.Ley_1186023
+import LeyChilena.LeyesCitadas.Ley_1195119

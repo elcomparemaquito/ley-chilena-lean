@@ -1,0 +1,12 @@
+# Generado automáticamente por scripts/generate_sharded_lake.py
+# Permite compilar por lotes (`lake build LeyChilena_Shard_000`) sin agotar RAM.
+name = "ley-chilena-lean"
+version = "1.0.0"
+defaultTargets = ["LeyChilena"]
+
+[[lean_lib]]
+name = "LeyChilena"
+
+[[lean_lib]]
+name = "LeyChilena_Shard_000"
+roots = ["LeyChilena.Shards.Shard_000"]

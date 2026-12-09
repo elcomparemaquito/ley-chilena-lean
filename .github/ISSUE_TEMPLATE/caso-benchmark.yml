@@ -1,0 +1,38 @@
+name: Caso para Benchmark Jurídico Ciego
+description: Aporta un fallo real (CS, TC) o dictamen/oficio (CGR, SII) para ampliar `benchmarks/casos_ciegos_v1.json`.
+title: "[Benchmark]: "
+labels: ["benchmark-juridico", "jurisprudencia"]
+body:
+  - type: dropdown
+    id: organo
+    attributes:
+      label: Órgano emisor
+      options:
+        - Corte Suprema (CS)
+        - Tribunal Constitucional (TC)
+        - Contraloría General de la República (CGR)
+        - Servicio de Impuestos Internos (SII)
+        - Otro tribunal u órgano administrativo
+    validations:
+      required: true
+  - type: input
+    id: identificador_fallo
+    attributes:
+      label: Rol / N° de Dictamen / N° de Oficio y fecha
+      placeholder: "Ej. CS Rol 12345-2024 (15-05-2024) o Dictamen CGR E123456/2025"
+    validations:
+      required: true
+  - type: input
+    id: normas_aplicadas
+    attributes:
+      label: Normas clave aplicadas
+      placeholder: "Ej. Código del Trabajo Art. 163 inc. 1°, Ley N° 19.880 Art. 53"
+    validations:
+      required: true
+  - type: textarea
+    id: hechos_y_criterio
+    attributes:
+      label: Hechos relevantes (con fecha del hecho) y criterio resuelto
+      placeholder: "Indica los parámetros objetivos (fechas, montos en UTA/UF, causal) y la conclusión jurídica exacta."
+    validations:
+      required: true

@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 1,
+  "project": "ley-chilena-lean",
+  "baseline": {
+    "version": "0.5.0",
+    "lakefileVersion": "0.1.0",
+    "leanToolchain": "leanprover/lean4:v4.14.0",
+    "leanFilesUnderLeyChilena": 136,
+    "leanFilesTotal": 138,
+    "bcnHashesArticles": 59,
+    "knownIdNormas": 6623,
+    "chileLawActs": 382,
+    "legislativeCatalogNorms": 22811,
+    "cliTarget": "leychilena",
+    "cliSubcommands": ["igc", "prescripcion", "plazo", "silencio-admin", "auditar"]
+  },
+  "globalSwarmRules": [
+    "No two workers may edit the same file in the same phase (strict disjoint file ownership).",
+    "Leaf .lean module authors MUST validate with `lake env lean <Module.lean>` and MUST NOT run `lake build` concurrently.",
+    "Only `@lean-architect` edits `LeyChilena.lean`, `Main.lean`, `lakefile.toml`, and `.github/workflows/lean.yml`, and runs `lake build` / `lake build leychilena` during integration.",
+    "Expansions of existing Level B `.lean` modules MUST be strictly additive (preserving all existing public definitions, constructors, and theorem names).",
+    "`@abogado-experto` operates read-only on code, writing exclusively `docs/validacion-sprintN-*.md`; `@verifier` operates strictly read-only."
+  ],
+  "sprints": [
+    {
+      "sprint": 1,
+      "targetVersion": "0.6.0",
+      "roadmapPhase": "P1-A",
+      "title": "Motor de Calendario Real y Feriados Oficiales de Chile (2020-2030)",
+      "workers": [
+        {
+          "name": "feriados-data",
+          "canRunLakeBuild": false,
+          "validationCmd": "lake env lean LeyChilena/Kernel/FeriadosChileData.lean",
+          "ownedFiles": [
+            ".gitignore",
+            "data/feriados_chile.json",
+            "scripts/build_feriados_chile.py",
+            "LeyChilena/Kernel/FeriadosChileData.lean"
+          ],
+          "dependsOn": []
+        },
+        {
+          "name": "calendario-lean",
+          "canRunLakeBuild": false,
+          "validationCmd": "lake env lean LeyChilena/Kernel/Calendario.lean && lake env lean LeyChilena/Analisis/PruebasCalendario.lean",
+          "ownedFiles": [
+            "LeyChilena/Kernel/Calendario.lean",
+            "LeyChilena/Analisis/PruebasCalendario.lean"
+          ],
+          "dependsOn": ["feriados-data"]
+        },
+        {
+          "name": "abogado-experto",
+          "canRunLakeBuild": false,
+          "validationCmd": null,
+          "ownedFiles": [
+            "docs/validacion-sprint1-calendario.md"
+          ],
+          "dependsOn": ["feriados-data", "calendario-lean"]
+        },
+        {
+          "name": "lean-architect",
+          "canRunLakeBuild": true,
+          "validationCmd": "lake build && lake build leychilena && python scripts/test_cli_plazos.py && python scripts/audit_drift.py --ci",
+          "ownedFiles": [
+            "LeyChilena.lean",
+            "Main.lean",
+            "LeyChilena/Analisis/CasosPracticos.lean",
+            "scripts/test_cli_plazos.py"
+          ],
+          "dependsOn": ["feriados-data", "calendario-lean", "abogado-experto"]
+        },
+        {
+          "name": "verifier",
+          "canRunLakeBuild": true,
+          "validationCmd": "lake build && lake build leychilena && python scripts/test_cli_plazos.py && python scripts/audit_drift.py --ci",
+          "ownedFiles": [],
+          "dependsOn": ["lean-architect"]
+        }
+      ],
+      "verificationGates": [
+        "lake build",
+        "lake build leychilena",
+        "lake exe leychilena plazo --regimen judicial --dias 15 --desde 2026-09-14 --json",
+        "lake exe leychilena plazo --regimen admin --dias 15 --desde 2026-09-14 --json",
+        "lake exe leychilena plazo --regimen judicial --dias 90 --desde 2026-03-02 --json",
+        "python scripts/test_cli_plazos.py",
+        "python scripts/audit_drift.py --ci"
+      ]
+    },
+    {
+      "sprint": 2,
+      "targetVersion": "0.7.0",
+      "roadmapPhase": "P1-B",
+      "title": "Servidor MCP (ley-chilena-mcp) + Temporalidad Point-in-Time (--fecha-hecho)",
+      "workers": [
+        {
+          "name": "chile-law-researcher",
+          "canRunLakeBuild": false,
+          "validationCmd": "python scripts/build_vigencias_historicas.py && python scripts/audit_drift.py --ci",
+          "ownedFiles": [
+            ".gitignore",
+            "data/vigencias_historicas.json",
+            "scripts/build_vigencias_historicas.py",
+            "data/bcn_hashes.json",
+            "scripts/audit_drift.py"
+          ],
+          "dependsOn": []
+        },
+        {
+          "name": "temporal-lean",
+          "canRunLakeBuild": false,
+          "validationCmd": "lake env lean LeyChilena/Kernel/Vigencia.lean && lake env lean LeyChilena/Analisis/Temporalidad.lean",
+          "ownedFiles": [
+            "LeyChilena/Kernel/Vigencia.lean",
+            "LeyChilena/Analisis/Temporalidad.lean"
+          ],
+          "dependsOn": []
+        },
+        {
+          "name": "mcp-developer",
+          "canRunLakeBuild": false,
+          "validationCmd": "python -m unittest discover -s mcp/tests",
+          "ownedFiles": [
+            "mcp/pyproject.toml",
+            "mcp/README.md",
+            "mcp/ley_chilena_mcp/__init__.py",
+            "mcp/ley_chilena_mcp/cli_bridge.py",
+            "mcp/ley_chilena_mcp/bcn_citations.py",
+            "mcp/ley_chilena_mcp/server.py",
+            "mcp/tests/test_mcp_server.py"
+          ],
+          "dependsOn": []
+        },
+        {
+          "name": "lean-architect",
+          "canRunLakeBuild": true,
+          "validationCmd": "lake build && lake build leychilena && python -m unittest discover -s mcp/tests && python scripts/audit_drift.py --ci",
+          "ownedFiles": [
+            "LeyChilena.lean",
+            "Main.lean",
+            ".github/workflows/lean.yml"
+          ],
+          "dependsOn": ["chile-law-researcher", "temporal-lean", "mcp-developer"]
+        },
+        {
+          "name": "abogado-experto",
+          "canRunLakeBuild": false,
+          "validationCmd": null,
+          "ownedFiles": [
+            "docs/validacion-sprint2-temporalidad-mcp.md"
+          ],
+          "dependsOn": ["chile-law-researcher", "temporal-lean", "mcp-developer"]
+        },
+        {
+          "name": "verifier",
+          "canRunLakeBuild": true,
+          "validationCmd": "lake build && lake build leychilena && python -m unittest discover -s mcp/tests && python scripts/audit_drift.py --ci",
+          "ownedFiles": [],
+          "dependsOn": ["lean-architect", "abogado-experto"]
+        }
+      ],
+      "verificationGates": [
+        "lake build",
+        "lake build leychilena",
+        "lake exe leychilena vigencia --regla ley19880-art53 --fecha-hecho 2025-06-01 --json",
+        "lake exe leychilena vigencia --regla ley19880-art53 --fecha-hecho 2026-11-01 --json",
+        "lake exe leychilena vigencia --regla ley19628-art16 --fecha-hecho 2026-12-08 --json",
+        "python -m unittest discover -s mcp/tests",
+        "python scripts/audit_drift.py --ci"
+      ]
+    },
+    {
+      "sprint": 3,
+      "targetVersion": "0.8.0-beta",
+      "roadmapPhase": "P1-C",
+      "title": "Catala Productivo + Verificación Diferencial Lean<->Catala + Simulador Web Client-Side",
+      "workers": [
+        {
+          "name": "catala-researcher",
+          "canRunLakeBuild": false,
+          "validationCmd": null,
+          "ownedFiles": [
+            "catala/dl824_art52_igc.catala_en",
+            "catala/codigo_trabajo_finiquito.catala_en",
+            "catala/plazos_chilenos.catala_en"
+          ],
+          "dependsOn": []
+        },
+        {
+          "name": "lean-finiquito",
+          "canRunLakeBuild": false,
+          "validationCmd": "lake env lean LeyChilena/Codigos/CodigoTrabajoFiniquito.lean",
+          "ownedFiles": [
+            "LeyChilena/Codigos/CodigoTrabajoFiniquito.lean"
+          ],
+          "dependsOn": []
+        },
+        {
+          "name": "web-builder",
+          "canRunLakeBuild": false,
+          "validationCmd": "node web/tests/test_web_engine.mjs",
+          "ownedFiles": [
+            "scripts/compile_catala_web.py",
+            "web/index.html",
+            "web/styles.css",
+            "web/app.js",
+            "web/engine/calculadoras.js",
+            "web/tests/test_web_engine.mjs"
+          ],
+          "dependsOn": ["catala-researcher"]
+        },
+        {
+          "name": "abogado-experto",
+          "canRunLakeBuild": false,
+          "validationCmd": null,
+          "ownedFiles": [
+            "docs/validacion-sprint3-catala-finiquito.md"
+          ],
+          "dependsOn": ["catala-researcher", "lean-finiquito"]
+        },
+        {
+          "name": "lean-architect",
+          "canRunLakeBuild": true,
+          "validationCmd": "lake build && lake build leychilena && python scripts/verify_diff_lean_catala.py && python scripts/audit_drift.py --ci",
+          "ownedFiles": [
+            "LeyChilena.lean",
+            "Main.lean",
+            "scripts/verify_diff_lean_catala.py",
+            ".github/workflows/lean.yml"
+          ],
+          "dependsOn": ["lean-finiquito", "web-builder", "abogado-experto"]
+        },
+        {
+          "name": "verifier",
+          "canRunLakeBuild": true,
+          "validationCmd": "lake build && lake build leychilena && node web/tests/test_web_engine.mjs && python scripts/verify_diff_lean_catala.py && python scripts/audit_drift.py --ci",
+          "ownedFiles": [],
+          "dependsOn": ["lean-architect"]
+        }
+      ],
+      "verificationGates": [
+        "lake build",
+        "lake build leychilena",
+        "lake exe leychilena finiquito --sueldo-cent-uf 12000 --anios 14 --causal 161 --sin-aviso --json",
+        "node web/tests/test_web_engine.mjs",
+        "python scripts/verify_diff_lean_catala.py",
+        "python scripts/audit_drift.py --ci"
+      ]
+    },
+    {
+      "sprint": 4,
+      "targetVersion": "0.9.0",
+      "roadmapPhase": "P2-A",
+      "title": "Linting de Boletines del Congreso (estilo H.R. 930) + Radar Diario Oficial + Shards 22.811 Normas",
+      "workers": [
+        {
+          "name": "boletines-lean",
+          "canRunLakeBuild": false,
+          "validationCmd": "lake env lean LeyChilena/LintBoletines/AstIndicacion.lean && lake env lean LeyChilena/LintBoletines/SimuladorBoletin.lean && lake env lean LeyChilena/LintBoletines/CasosBoletines.lean",
+          "ownedFiles": [
+            "LeyChilena/LintBoletines/AstIndicacion.lean",
+            "LeyChilena/LintBoletines/SimuladorBoletin.lean",
+            "LeyChilena/LintBoletines/CasosBoletines.lean",
+            "scripts/parse_boletin.py",
+            "data/ejemplos_boletines/boletin_prueba.json"
+          ],
+          "dependsOn": []
+        },
+        {
+          "name": "bcn-pipeline",
+          "canRunLakeBuild": false,
+          "validationCmd": "python scripts/radar_diario_oficial.py --offline-test && python scripts/generate_sharded_lake.py --dry-run",
+          "ownedFiles": [
+            ".gitignore",
+            "scripts/fetch_bcn.py",
+            "scripts/sync_bcn_completo.py",
+            "scripts/radar_diario_oficial.py",
+            "scripts/generate_sharded_lake.py",
+            "lakefile.sharded.toml",
+            ".github/workflows/sync-bcn-nightly.yml",
+            "data/manifiesto_nivel_a.json"
+          ],
+          "dependsOn": []
+        },
+        {
+          "name": "abogado-experto",
+          "canRunLakeBuild": false,
+          "validationCmd": null,
+          "ownedFiles": [
+            "docs/validacion-sprint4-boletines.md"
+          ],
+          "dependsOn": ["boletines-lean"]
+        },
+        {
+          "name": "lean-architect",
+          "canRunLakeBuild": true,
+          "validationCmd": "lake build && lake build leychilena && lake --file lakefile.sharded.toml build LeyChilena_Shard_000 && python scripts/audit_drift.py --ci",
+          "ownedFiles": [
+            "LeyChilena.lean",
+            "Main.lean",
+            ".github/workflows/lean.yml"
+          ],
+          "dependsOn": ["boletines-lean", "bcn-pipeline", "abogado-experto"]
+        },
+        {
+          "name": "verifier",
+          "canRunLakeBuild": true,
+          "validationCmd": "lake build && lake build leychilena && lake exe leychilena auditar-boletin --demo --json && python scripts/radar_diario_oficial.py --offline-test && python scripts/audit_drift.py --ci",
+          "ownedFiles": [],
+          "dependsOn": ["lean-architect"]
+        }
+      ],
+      "verificationGates": [
+        "lake build",
+        "lake build leychilena",
+        "lake exe leychilena auditar-boletin --demo --json",
+        "python scripts/radar_diario_oficial.py --offline-test",
+        "lake --file lakefile.sharded.toml build LeyChilena_Shard_000",
+        "python scripts/audit_drift.py --ci"
+      ]
+    },
+    {
+      "sprint": 5,
+      "targetVersion": "1.0.0",
+      "roadmapPhase": "P2-B",
+      "title": "Benchmark Ciego Jurisprudencial (>=100 Fallos CS/TC/CGR/SII) + Nivel B (>=300 Artículos) + Gobernanza & Release v1.0.0",
+      "workers": [
+        {
+          "name": "nivel-b-tributario-comercial",
+          "canRunLakeBuild": false,
+          "validationCmd": "lake env lean LeyChilena/Codigos/CodigoTributario.lean && lake env lean LeyChilena/Leyes/DL824_LIR.lean && lake env lean LeyChilena/Leyes/DL825_IVA.lean && lake env lean LeyChilena/Leyes/Ley20720_Insolvencia.lean",
+          "ownedFiles": [
+            "LeyChilena/Codigos/CodigoTributario.lean",
+            "LeyChilena/Codigos/CodigoComercio.lean",
+            "LeyChilena/Leyes/DL824_LIR.lean",
+            "LeyChilena/Leyes/DL825_IVA.lean",
+            "LeyChilena/Leyes/Ley18092.lean",
+            "LeyChilena/Leyes/Ley20720_Insolvencia.lean"
+          ],
+          "dependsOn": []
+        },
+        {
+          "name": "nivel-b-laboral-civil",
+          "canRunLakeBuild": false,
+          "validationCmd": "lake env lean LeyChilena/Codigos/CodigoTrabajo.lean && lake env lean LeyChilena/Codigos/CodigoCivil.lean && lake env lean LeyChilena/Leyes/Ley19496.lean",
+          "ownedFiles": [
+            "LeyChilena/Codigos/CodigoTrabajo.lean",
+            "LeyChilena/Codigos/CodigoCivil.lean",
+            "LeyChilena/Leyes/Ley19496.lean"
+          ],
+          "dependsOn": []
+        },
+        {
+          "name": "nivel-b-publico-procesal",
+          "canRunLakeBuild": false,
+          "validationCmd": "lake env lean LeyChilena/Constitucion/CPR.lean && lake env lean LeyChilena/Leyes/Ley19880.lean && lake env lean LeyChilena/Leyes/Ley19886_ComprasPublicas.lean && lake env lean LeyChilena/Leyes/Ley20285_Transparencia.lean && lake env lean LeyChilena/Leyes/Ley19628_21719_Datos.lean && lake env lean LeyChilena/Leyes/Ley21325_Migracion.lean",
+          "ownedFiles": [
+            "LeyChilena/Constitucion/CPR.lean",
+            "LeyChilena/Leyes/Ley19880.lean",
+            "LeyChilena/Leyes/Ley18575.lean",
+            "LeyChilena/Leyes/Ley19886_ComprasPublicas.lean",
+            "LeyChilena/Leyes/Ley20285_Transparencia.lean",
+            "LeyChilena/Leyes/Ley19628_21719_Datos.lean",
+            "LeyChilena/Leyes/Ley21325_Migracion.lean",
+            "LeyChilena/Codigos/CodigoProcedimientoCivil.lean",
+            "LeyChilena/Codigos/CodigoProcesalPenal.lean",
+            "LeyChilena/Codigos/CodigoPenal.lean",
+            "LeyChilena/Codigos/CodigoOrganicoTribunales.lean"
+          ],
+          "dependsOn": []
+        },
+        {
+          "name": "benchmark-juridico",
+          "canRunLakeBuild": false,
+          "validationCmd": "python scripts/run_blind_benchmark.py --validate-schema",
+          "ownedFiles": [
+            ".gitignore",
+            "benchmarks/casos_ciegos_v1.json",
+            "scripts/run_blind_benchmark.py",
+            "docs/reporte-benchmark-v1.md"
+          ],
+          "dependsOn": []
+        },
+        {
+          "name": "docs-governance",
+          "canRunLakeBuild": false,
+          "validationCmd": null,
+          "ownedFiles": [
+            "CONTRIBUTING.md",
+            "docs/guia-juristas.md",
+            ".github/CODEOWNERS",
+            ".github/PULL_REQUEST_TEMPLATE.md",
+            ".github/ISSUE_TEMPLATE/reforma-o-deriva.yml",
+            ".github/ISSUE_TEMPLATE/discordancia-juridica.yml",
+            ".github/ISSUE_TEMPLATE/caso-benchmark.yml",
+            ".github/workflows/docs-and-release.yml"
+          ],
+          "dependsOn": []
+        },
+        {
+          "name": "lean-architect",
+          "canRunLakeBuild": true,
+          "validationCmd": "lake build && lake build leychilena && python scripts/audit_drift.py --ci && python scripts/run_blind_benchmark.py",
+          "ownedFiles": [
+            "LeyChilena.lean",
+            "Main.lean",
+            "lakefile.toml",
+            "scripts/ingest_chile_law.py",
+            "data/bcn_hashes.json",
+            "scripts/audit_drift.py",
+            "README.md"
+          ],
+          "dependsOn": [
+            "nivel-b-tributario-comercial",
+            "nivel-b-laboral-civil",
+            "nivel-b-publico-procesal",
+            "benchmark-juridico",
+            "docs-governance"
+          ]
+        },
+        {
+          "name": "verifier",
+          "canRunLakeBuild": true,
+          "validationCmd": "lake build && lake build leychilena && python scripts/audit_drift.py --ci && python scripts/run_blind_benchmark.py",
+          "ownedFiles": [],
+          "dependsOn": ["lean-architect"]
+        }
+      ],
+      "verificationGates": [
+        "lake build",
+        "lake build leychilena",
+        "python scripts/audit_drift.py --ci",
+        "python scripts/test_cli_plazos.py",
+        "python -m unittest discover -s mcp/tests",
+        "node web/tests/test_web_engine.mjs",
+        "python scripts/verify_diff_lean_catala.py",
+        "lake exe leychilena auditar-boletin --demo --json",
+        "python scripts/radar_diario_oficial.py --offline-test",
+        "python scripts/run_blind_benchmark.py"
+      ]
+    }
+  ]
+}

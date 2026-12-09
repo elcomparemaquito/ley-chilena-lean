@@ -1,0 +1,85 @@
+name: Docs, Web Calculators & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-web-and-docs:
+    runs-on: ubuntu-latest
+    outputs:
+      version_tag: ${{ github.ref_name }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Lean 4
+        uses: leanprover/lean-action@v1
+
+      - name: Rebuild and test static Web Calculators
+        run: |
+          python3 scripts/compile_catala_web.py
+          node web/tests/test_web_engine.mjs
+
+      - name: Run MCP server tests
+        run: python3 -m unittest discover -s mcp/tests -v
+
+      - name: Assemble GitHub Pages site (Web + Jurist Docs + Lean API)
+        run: |
+          mkdir -p _site/docs _site/api
+          cp -r web/* _site/
+          cp README.md CONTRIBUTING.md _site/docs/
+          cp -r docs/*.md _site/docs/ || true
+          echo "<h1>Ley Chilena Formal — Documentación Lean 4</h1><p>Versión: ${GITHUB_REF_NAME}</p><ul><li><a href='../index.html'>Calculadoras Jurídicas Web</a></li><li><a href='../docs/guia-juristas.md'>Guía para Juristas</a></li></ul>" > _site/api/index.html
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Build release artifacts on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          mkdir -p dist-release
+          lake build leychilena
+          cp .lake/build/bin/leychilena dist-release/leychilena-linux-x64
+          tar -czf dist-release/ley-chilena-web-${GITHUB_REF_NAME}.tar.gz -C web .
+          tar -czf dist-release/ley-chilena-mcp-${GITHUB_REF_NAME}.tar.gz -C mcp .
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: dist-release/*
+
+  deploy-pages:
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    needs: build-web-and-docs
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

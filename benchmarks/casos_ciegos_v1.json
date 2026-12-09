@@ -1,0 +1,2222 @@
+{
+  "version": "1.0.0",
+  "descripcion": "Benchmark ciego jurisprudencial y administrativo chileno (CS, TC, CGR, SII)",
+  "total_casos": 110,
+  "casos": [
+    {
+      "id": "CS-LAB-510-01",
+      "institucion": "CS",
+      "referencia_real": "CS Rol Unif. Art. 510 inc. 2 CT (bono convencional)",
+      "materia": "laboral_prescripcion",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Prescripción laboral contractual_bono a los 7 meses.",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "laboral",
+        "meses": 7
+      },
+      "expected": {
+        "prescrito": true
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-LAB-510-02",
+      "institucion": "CS",
+      "referencia_real": "CS Rol Unif. Art. 510 inc. 2 CT (dentro de 6m)",
+      "materia": "laboral_prescripcion",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Prescripción laboral contractual_bono a los 5 meses.",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "laboral",
+        "meses": 5
+      },
+      "expected": {
+        "prescrito": false
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-LAB-510-03",
+      "institucion": "CS",
+      "referencia_real": "CS Rol Unif. Art. 510 inc. 2 CT (límite exacto 6m)",
+      "materia": "laboral_prescripcion",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Prescripción laboral contractual_bono a los 6 meses.",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "laboral",
+        "meses": 6
+      },
+      "expected": {
+        "prescrito": true
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-LAB-510-04",
+      "institucion": "CS",
+      "referencia_real": "CS Rol Unif. Art. 510 inc. 2 CT (12m post-término)",
+      "materia": "laboral_prescripcion",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Prescripción laboral contractual_bono a los 12 meses.",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "laboral",
+        "meses": 12
+      },
+      "expected": {
+        "prescrito": true
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-LAB-510-05",
+      "institucion": "CS",
+      "referencia_real": "CS Cuarta Sala Unif. Art. 510 inc. 1 CT (feriado legal 24m)",
+      "materia": "laboral_prescripcion",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "Prescripción laboral derecho_minimo_feriado a los 18 meses.",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "laboral",
+        "meses": 18,
+        "derecho_minimo_legal": true
+      },
+      "expected": {
+        "prescrito": false
+      },
+      "precondiciones_abiertas": [
+        "Acreditar naturaleza de derecho mínimo legal irrenunciable (Art. 510 inc. 1° CT)"
+      ]
+    },
+    {
+      "id": "CS-LAB-510-06",
+      "institucion": "CS",
+      "referencia_real": "CS Cuarta Sala Unif. Art. 510 inc. 1 CT (>24m)",
+      "materia": "laboral_prescripcion",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "Prescripción laboral derecho_minimo_feriado a los 25 meses.",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "laboral",
+        "meses": 25,
+        "derecho_minimo_legal": true
+      },
+      "expected": {
+        "prescrito": true
+      },
+      "precondiciones_abiertas": [
+        "Acreditar fecha de exigibilidad al término de servicios"
+      ]
+    },
+    {
+      "id": "CS-LAB-510-07",
+      "institucion": "CS",
+      "referencia_real": "CS Art. 510 inc. 4 CT (horas extraordinarias 6m)",
+      "materia": "laboral_prescripcion",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Prescripción laboral horas_extra a los 7 meses.",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "laboral",
+        "meses": 7
+      },
+      "expected": {
+        "prescrito": true
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-LAB-510-08",
+      "institucion": "CS",
+      "referencia_real": "CS Art. 510 inc. 4 CT (horas extraordinarias <6m)",
+      "materia": "laboral_prescripcion",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Prescripción laboral horas_extra a los 4 meses.",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "laboral",
+        "meses": 4
+      },
+      "expected": {
+        "prescrito": false
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-LAB-FIN-01",
+      "institucion": "CS",
+      "referencia_real": "CS Art. 172 tope 90 UF + Art. 163 tope 11 años + 30% Art. 168",
+      "materia": "laboral_finiquito",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "Finiquito art161Necesidades sueldo=12000 centUF 14a 0m.",
+      "motor": "finiquito",
+      "input": {
+        "causal": "art161Necesidades",
+        "sueldo_cent_uf": 12000,
+        "anios": 14,
+        "meses_fraccion": 0,
+        "con_tope_11": true,
+        "sin_aviso": true
+      },
+      "expected": {
+        "sueldo_base_cent_uf": 9000,
+        "anios_computables": 11,
+        "indemnizacion_anios_cent_uf": 99000,
+        "aviso_previo_cent_uf": 9000,
+        "recargo_cent_uf": 29700,
+        "total_cent_uf": 137700
+      },
+      "precondiciones_abiertas": [
+        "Acreditar declaración judicial de despido improcedente (Art. 168 letra a) CT)"
+      ]
+    },
+    {
+      "id": "CS-LAB-FIN-02",
+      "institucion": "CS",
+      "referencia_real": "CS Art. 163 fracción > 6 meses suma 1 año (3a 7m -> 4a)",
+      "materia": "laboral_finiquito",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "Finiquito art161Necesidades sueldo=5000 centUF 3a 7m.",
+      "motor": "finiquito",
+      "input": {
+        "causal": "art161Necesidades",
+        "sueldo_cent_uf": 5000,
+        "anios": 3,
+        "meses_fraccion": 7,
+        "con_tope_11": true,
+        "sin_aviso": false
+      },
+      "expected": {
+        "sueldo_base_cent_uf": 5000,
+        "anios_computables": 4,
+        "indemnizacion_anios_cent_uf": 20000,
+        "aviso_previo_cent_uf": 0,
+        "recargo_cent_uf": 6000,
+        "total_cent_uf": 26000
+      },
+      "precondiciones_abiertas": [
+        "Acreditar improcedencia de necesidades de la empresa"
+      ]
+    },
+    {
+      "id": "CS-LAB-FIN-03",
+      "institucion": "CS",
+      "referencia_real": "CS Art. 163 fracción exacta de 6 meses NO suma 1 año (3a 6m -> 3a)",
+      "materia": "laboral_finiquito",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "Finiquito art161Necesidades sueldo=5000 centUF 3a 6m.",
+      "motor": "finiquito",
+      "input": {
+        "causal": "art161Necesidades",
+        "sueldo_cent_uf": 5000,
+        "anios": 3,
+        "meses_fraccion": 6,
+        "con_tope_11": true,
+        "sin_aviso": false
+      },
+      "expected": {
+        "sueldo_base_cent_uf": 5000,
+        "anios_computables": 3,
+        "indemnizacion_anios_cent_uf": 15000,
+        "aviso_previo_cent_uf": 0,
+        "recargo_cent_uf": 4500,
+        "total_cent_uf": 19500
+      },
+      "precondiciones_abiertas": [
+        "Acreditar improcedencia de necesidades de la empresa"
+      ]
+    },
+    {
+      "id": "CS-LAB-FIN-04",
+      "institucion": "CS",
+      "referencia_real": "CS Art. 163 inc. 1 CT: < 1 año completo no devenga años de servicio, sí aviso previo",
+      "materia": "laboral_finiquito",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Finiquito art161Necesidades sueldo=5000 centUF 0a 8m.",
+      "motor": "finiquito",
+      "input": {
+        "causal": "art161Necesidades",
+        "sueldo_cent_uf": 5000,
+        "anios": 0,
+        "meses_fraccion": 8,
+        "con_tope_11": true,
+        "sin_aviso": true
+      },
+      "expected": {
+        "sueldo_base_cent_uf": 5000,
+        "anios_computables": 0,
+        "indemnizacion_anios_cent_uf": 0,
+        "aviso_previo_cent_uf": 5000,
+        "recargo_cent_uf": 0,
+        "total_cent_uf": 5000
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-LAB-FIN-05",
+      "institucion": "CS",
+      "referencia_real": "CS Art. 168 letra b) CT: aplicación injustificada Art. 159 (recargo 50%)",
+      "materia": "laboral_finiquito",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "Finiquito art159 sueldo=4000 centUF 5a 0m.",
+      "motor": "finiquito",
+      "input": {
+        "causal": "art159",
+        "sueldo_cent_uf": 4000,
+        "anios": 5,
+        "meses_fraccion": 0,
+        "con_tope_11": true,
+        "sin_aviso": true
+      },
+      "expected": {
+        "sueldo_base_cent_uf": 4000,
+        "anios_computables": 5,
+        "indemnizacion_anios_cent_uf": 20000,
+        "aviso_previo_cent_uf": 4000,
+        "recargo_cent_uf": 10000,
+        "total_cent_uf": 34000
+      },
+      "precondiciones_abiertas": [
+        "Declaración judicial de aplicación injustificada de causal Art. 159"
+      ]
+    },
+    {
+      "id": "CS-LAB-FIN-06",
+      "institucion": "CS",
+      "referencia_real": "CS Art. 168 letra b) CT: despido sin invocación de causal (recargo 50%)",
+      "materia": "laboral_finiquito",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Finiquito sinCausal sueldo=4000 centUF 5a 0m.",
+      "motor": "finiquito",
+      "input": {
+        "causal": "sinCausal",
+        "sueldo_cent_uf": 4000,
+        "anios": 5,
+        "meses_fraccion": 0,
+        "con_tope_11": true,
+        "sin_aviso": true
+      },
+      "expected": {
+        "sueldo_base_cent_uf": 4000,
+        "anios_computables": 5,
+        "indemnizacion_anios_cent_uf": 20000,
+        "aviso_previo_cent_uf": 4000,
+        "recargo_cent_uf": 10000,
+        "total_cent_uf": 34000
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-LAB-FIN-07",
+      "institucion": "CS",
+      "referencia_real": "CS Art. 168 letra c) CT: despido indebido Art. 160 (recargo 80%)",
+      "materia": "laboral_finiquito",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "Finiquito art160Injustificado sueldo=6000 centUF 6a 9m.",
+      "motor": "finiquito",
+      "input": {
+        "causal": "art160Injustificado",
+        "sueldo_cent_uf": 6000,
+        "anios": 6,
+        "meses_fraccion": 9,
+        "con_tope_11": true,
+        "sin_aviso": false
+      },
+      "expected": {
+        "sueldo_base_cent_uf": 6000,
+        "anios_computables": 7,
+        "indemnizacion_anios_cent_uf": 42000,
+        "aviso_previo_cent_uf": 0,
+        "recargo_cent_uf": 33600,
+        "total_cent_uf": 75600
+      },
+      "precondiciones_abiertas": [
+        "Declaración judicial de despido indebido bajo Art. 160"
+      ]
+    },
+    {
+      "id": "CS-LAB-FIN-08",
+      "institucion": "CS",
+      "referencia_real": "CS Art. 168 inc. 2 CT: Art. 160 N° 1/5/6 sin motivo plausible (recargo 100%)",
+      "materia": "laboral_finiquito",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "Finiquito art160GraveSinMotivo sueldo=6000 centUF 10a 0m.",
+      "motor": "finiquito",
+      "input": {
+        "causal": "art160GraveSinMotivo",
+        "sueldo_cent_uf": 6000,
+        "anios": 10,
+        "meses_fraccion": 0,
+        "con_tope_11": true,
+        "sin_aviso": true
+      },
+      "expected": {
+        "sueldo_base_cent_uf": 6000,
+        "anios_computables": 10,
+        "indemnizacion_anios_cent_uf": 60000,
+        "aviso_previo_cent_uf": 6000,
+        "recargo_cent_uf": 60000,
+        "total_cent_uf": 126000
+      },
+      "precondiciones_abiertas": [
+        "Calificación judicial de carencia de motivo plausible"
+      ]
+    },
+    {
+      "id": "CS-LAB-FIN-09",
+      "institucion": "CS",
+      "referencia_real": "CS Art. 159 N° 2 CT: renuncia voluntaria no devenga indemnización Art. 163/168",
+      "materia": "laboral_finiquito",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Finiquito renuncia sueldo=8000 centUF 15a 0m.",
+      "motor": "finiquito",
+      "input": {
+        "causal": "renuncia",
+        "sueldo_cent_uf": 8000,
+        "anios": 15,
+        "meses_fraccion": 0,
+        "con_tope_11": true,
+        "sin_aviso": true
+      },
+      "expected": {
+        "sueldo_base_cent_uf": 8000,
+        "anios_computables": 0,
+        "indemnizacion_anios_cent_uf": 0,
+        "aviso_previo_cent_uf": 0,
+        "recargo_cent_uf": 0,
+        "total_cent_uf": 0
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-LAB-FIN-10",
+      "institucion": "CS",
+      "referencia_real": "CS Art. 7° transitorio CT: contrato previo 14-ago-1981 sin tope de 11 años (tope 90 UF sí aplica)",
+      "materia": "laboral_finiquito",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "Finiquito art161Necesidades sueldo=10000 centUF 14a 0m.",
+      "motor": "finiquito",
+      "input": {
+        "causal": "art161Necesidades",
+        "sueldo_cent_uf": 10000,
+        "anios": 14,
+        "meses_fraccion": 0,
+        "con_tope_11": false,
+        "sin_aviso": false
+      },
+      "expected": {
+        "sueldo_base_cent_uf": 9000,
+        "anios_computables": 14,
+        "indemnizacion_anios_cent_uf": 126000,
+        "aviso_previo_cent_uf": 0,
+        "recargo_cent_uf": 37800,
+        "total_cent_uf": 163800
+      },
+      "precondiciones_abiertas": [
+        "Acreditar fecha de contratación anterior al 14-ago-1981"
+      ]
+    },
+    {
+      "id": "CS-CIV-PRESC-01",
+      "institucion": "CS",
+      "referencia_real": "CS Primera Sala Ley 18.092 Arts. 98 y 107 (pagaré < 12m)",
+      "materia": "prescripcion_comparada",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Prescripción cambiaria a los 11 meses.",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "cambiaria",
+        "meses": 11
+      },
+      "expected": {
+        "prescrito": false
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-CIV-PRESC-02",
+      "institucion": "CS",
+      "referencia_real": "CS Primera Sala Ley 18.092 Arts. 98 y 107 (pagaré = 12m)",
+      "materia": "prescripcion_comparada",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Prescripción cambiaria a los 12 meses.",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "cambiaria",
+        "meses": 12
+      },
+      "expected": {
+        "prescrito": true
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-CIV-PRESC-03",
+      "institucion": "CS",
+      "referencia_real": "CS Primera Sala Ley 18.092 Art. 98 (pagaré 24m prescrito, no rige 4a CCom)",
+      "materia": "prescripcion_comparada",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Prescripción cambiaria a los 24 meses.",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "cambiaria",
+        "meses": 24
+      },
+      "expected": {
+        "prescrito": true
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-CIV-PRESC-04",
+      "institucion": "CS",
+      "referencia_real": "CS CCom Art. 822 inc. 1 (47m < 4 años)",
+      "materia": "prescripcion_comparada",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Prescripción comercial a los 47 meses.",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "comercial",
+        "meses": 47
+      },
+      "expected": {
+        "prescrito": false
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-CIV-PRESC-05",
+      "institucion": "CS",
+      "referencia_real": "CS CCom Art. 822 inc. 2 (48m = 4 años, corre contra incapaces)",
+      "materia": "prescripcion_comparada",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Prescripción comercial a los 48 meses.",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "comercial",
+        "meses": 48
+      },
+      "expected": {
+        "prescrito": true
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-CIV-PRESC-06",
+      "institucion": "CS",
+      "referencia_real": "CS CCom Art. 822 inc. 2 (acreedor menor de edad sin suspensión)",
+      "materia": "prescripcion_comparada",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Prescripción comercial a los 54 meses.",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "comercial",
+        "meses": 54,
+        "acreedor_incapaz": true
+      },
+      "expected": {
+        "prescrito": true
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-CIV-PRESC-07",
+      "institucion": "CS",
+      "referencia_real": "CS CC Art. 2515 (acción ordinaria civil 48m < 5 años)",
+      "materia": "prescripcion_comparada",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Prescripción civil a los 48 meses.",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "civil",
+        "meses": 48
+      },
+      "expected": {
+        "prescrito": false
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-CIV-PRESC-08",
+      "institucion": "CS",
+      "referencia_real": "CS CC Art. 2515 (acción ordinaria civil 60m = 5 años sin suspensión)",
+      "materia": "prescripcion_comparada",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Prescripción civil a los 60 meses.",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "civil",
+        "meses": 60
+      },
+      "expected": {
+        "prescrito": true
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-CIV-PRESC-09",
+      "institucion": "CS",
+      "referencia_real": "CS CC Arts. 2509 y 2520 (acreedor menor con suspensión hasta 10 años)",
+      "materia": "prescripcion_comparada",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "Prescripción civil a los 72 meses.",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "civil",
+        "meses": 72,
+        "acreedor_incapaz": true
+      },
+      "expected": {
+        "prescrito": false
+      },
+      "precondiciones_abiertas": [
+        "Acreditar causal de suspensión Art. 2509 CC (menor o incapaz)"
+      ]
+    },
+    {
+      "id": "CS-CIV-PRESC-10",
+      "institucion": "CS",
+      "referencia_real": "CS Segunda Sala CP Art. 94 (simple delito 59m < 60m)",
+      "materia": "prescripcion_comparada",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Prescripción penal a los 59 meses.",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "penal",
+        "meses": 59
+      },
+      "expected": {
+        "prescrito": false
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-CIV-PRESC-11",
+      "institucion": "CS",
+      "referencia_real": "CS Segunda Sala CP Art. 94 + CPP Art. 250 c) (simple delito 60m)",
+      "materia": "prescripcion_comparada",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Prescripción penal a los 60 meses.",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "penal",
+        "meses": 60
+      },
+      "expected": {
+        "prescrito": true
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-PROC-01",
+      "institucion": "CS",
+      "referencia_real": "CS Tercera Sala (TTA Art. 131/148 CT -> Art. 66 CPC sábado hábil)",
+      "materia": "plazos_procesales",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Cómputo judicial 90d desde 2026-03-02 (directa/nacional).",
+      "motor": "plazo",
+      "input": {
+        "regimen": "judicial",
+        "dias": 90,
+        "desde": "2026-03-02",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-06-19"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-PROC-02",
+      "institucion": "CS",
+      "referencia_real": "CS Tercera Sala (CPC Art. 66 sábado hábil en 15 días desde 2026-09-14)",
+      "materia": "plazos_procesales",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Cómputo judicial 15d desde 2026-09-14 (directa/nacional).",
+      "motor": "plazo",
+      "input": {
+        "regimen": "judicial",
+        "dias": 15,
+        "desde": "2026-09-14",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-10-03"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-PROC-03",
+      "institucion": "CS",
+      "referencia_real": "CS Tercera Sala (SII Art. 10 inc. 3 CT sábado inhábil vs TTA)",
+      "materia": "plazos_procesales",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Cómputo tributario 15d desde 2026-09-14 (directa/nacional).",
+      "motor": "plazo",
+      "input": {
+        "regimen": "tributario",
+        "dias": 15,
+        "desde": "2026-09-14",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-10-06"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-PROC-04",
+      "institucion": "CS",
+      "referencia_real": "CS Segunda Sala (CPP Art. 14 inc. 3 prorroga feriado 18-sep-2026 a 21-sep)",
+      "materia": "plazos_procesales",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Cómputo cpp 4d desde 2026-09-14 (directa/nacional).",
+      "motor": "plazo",
+      "input": {
+        "regimen": "cpp",
+        "dias": 4,
+        "desde": "2026-09-14",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-09-21"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-PROC-05",
+      "institucion": "CS",
+      "referencia_real": "CS Amparo/Expulsión (Ley 21.325 Art. 141: 10 días corridos desde 2026-09-10)",
+      "materia": "plazos_procesales",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Cómputo migracion 10d desde 2026-09-10 (directa/nacional).",
+      "motor": "plazo",
+      "input": {
+        "regimen": "migracion",
+        "dias": 10,
+        "desde": "2026-09-10",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-09-20"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CS-PROC-06",
+      "institucion": "CS",
+      "referencia_real": "CS Civil (CC Art. 50 días corridos sin prórroga feriado 18-sep-2026)",
+      "materia": "plazos_procesales",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Cómputo corridos 4d desde 2026-09-14 (directa/nacional).",
+      "motor": "plazo",
+      "input": {
+        "regimen": "corridos",
+        "dias": 4,
+        "desde": "2026-09-14",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-09-18"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "TC-VIG-01",
+      "institucion": "TC",
+      "referencia_real": "TC STC Ley 21.850 Art. 4 (Art. 53 Ley 19.880 antes de reforma: 2025-06-01)",
+      "materia": "vigencia_constitucional_y_transitoria",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Vigencia ley19880-art53 al 2025-06-01.",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ley19880-art53",
+        "fecha_hecho": "2025-06-01"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "2 años"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "TC-VIG-02",
+      "institucion": "TC",
+      "referencia_real": "TC STC Ley 21.850 Art. 4 (Art. 53 Ley 19.880 vigente 1 año: 2026-11-01)",
+      "materia": "vigencia_constitucional_y_transitoria",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Vigencia ley19880-art53 al 2026-11-01.",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ley19880-art53",
+        "fecha_hecho": "2026-11-01"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "1 año"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "TC-VIG-03",
+      "institucion": "TC",
+      "referencia_real": "TC Ley 21.719 en vacancia legal extendida por Ley 21.855 (2026-12-08)",
+      "materia": "vigencia_constitucional_y_transitoria",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Vigencia ley21719-datos al 2026-12-08.",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ley21719-datos",
+        "fecha_hecho": "2026-12-08"
+      },
+      "expected": {
+        "estado": "enVacanciaLegal",
+        "valor": "vigente"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "TC-VIG-04",
+      "institucion": "TC",
+      "referencia_real": "TC Ley 21.719 entrada en vigencia plena (2027-10-15)",
+      "materia": "vigencia_constitucional_y_transitoria",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Vigencia ley21719-datos al 2027-10-15.",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ley21719-datos",
+        "fecha_hecho": "2027-10-15"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "vigente"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "TC-VIG-05",
+      "institucion": "TC",
+      "referencia_real": "TC Ley 19.628 Art. 16 vigente durante vacancia de Ley 21.719 (2026-12-08)",
+      "materia": "vigencia_constitucional_y_transitoria",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Vigencia ley19628-art16 al 2026-12-08.",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ley19628-art16",
+        "fecha_hecho": "2026-12-08"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "vigente"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "TC-VIG-06",
+      "institucion": "TC",
+      "referencia_real": "TC Ley 19.628 Art. 16 derogada tras vigencia Ley 21.719 (2027-10-15)",
+      "materia": "vigencia_constitucional_y_transitoria",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Vigencia ley19628-art16 al 2027-10-15.",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ley19628-art16",
+        "fecha_hecho": "2027-10-15"
+      },
+      "expected": {
+        "estado": "derogada",
+        "valor": "vigente"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "TC-VIG-07",
+      "institucion": "TC",
+      "referencia_real": "TC Ley 21.561 gradualidad jornada 45h (2023-06-01)",
+      "materia": "vigencia_constitucional_y_transitoria",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Vigencia ctrab-art22 al 2023-06-01.",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ctrab-art22",
+        "fecha_hecho": "2023-06-01"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "45 horas"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "TC-VIG-08",
+      "institucion": "TC",
+      "referencia_real": "TC Ley 21.561 gradualidad jornada 44h (2024-04-26)",
+      "materia": "vigencia_constitucional_y_transitoria",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Vigencia ctrab-art22 al 2024-04-26.",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ctrab-art22",
+        "fecha_hecho": "2024-04-26"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "44 horas"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "TC-VIG-09",
+      "institucion": "TC",
+      "referencia_real": "TC Ley 21.561 gradualidad jornada 42h (2026-04-26)",
+      "materia": "vigencia_constitucional_y_transitoria",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Vigencia ctrab-art22 al 2026-04-26.",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ctrab-art22",
+        "fecha_hecho": "2026-04-26"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "42 horas"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "TC-VIG-10",
+      "institucion": "TC",
+      "referencia_real": "TC Ley 21.561 gradualidad jornada 40h (2028-04-26)",
+      "materia": "vigencia_constitucional_y_transitoria",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Vigencia ctrab-art22 al 2028-04-26.",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ctrab-art22",
+        "fecha_hecho": "2028-04-26"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "40 horas"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "TC-VIG-11",
+      "institucion": "TC",
+      "referencia_real": "TC Ley 21.634 entrada en vigencia suspensión TCP (2024-12-12)",
+      "materia": "vigencia_constitucional_y_transitoria",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Vigencia ley19886-art24 al 2024-12-12.",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ley19886-art24",
+        "fecha_hecho": "2024-12-12"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "suspensión por reposición"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "TC-VIG-12",
+      "institucion": "TC",
+      "referencia_real": "TC Ley 19.886 Art. 24 previo a Ley 21.634 (2024-12-11)",
+      "materia": "vigencia_constitucional_y_transitoria",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Vigencia ley19886-art24 al 2024-12-11.",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ley19886-art24",
+        "fecha_hecho": "2024-12-11"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "sin suspensión"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "TC-VIG-13",
+      "institucion": "TC",
+      "referencia_real": "TC Ley 21.713 Art. 53 CT interés penal previo a reforma (2024-12-31)",
+      "materia": "vigencia_constitucional_y_transitoria",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "Vigencia ct-art53 al 2024-12-31.",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ct-art53",
+        "fecha_hecho": "2024-12-31"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "1,5% mensual"
+      },
+      "precondiciones_abiertas": [
+        "Verificar fecha de pago efectivo conforme a norma transitoria Circular SII N° 1/2025"
+      ]
+    },
+    {
+      "id": "TC-VIG-14",
+      "institucion": "TC",
+      "referencia_real": "TC Ley 21.713 Art. 53 CT interés penal diario CMF + 3,5% (2025-01-01)",
+      "materia": "vigencia_constitucional_y_transitoria",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "Vigencia ct-art53 al 2025-01-01.",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ct-art53",
+        "fecha_hecho": "2025-01-01"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "diario CMF + 3,5%"
+      },
+      "precondiciones_abiertas": [
+        "Verificar fecha de pago efectivo conforme a norma transitoria"
+      ]
+    },
+    {
+      "id": "TC-VIG-15",
+      "institucion": "TC",
+      "referencia_real": "TC Ley 21.398 garantía legal consumidor 3 meses previo (2021-12-23)",
+      "materia": "vigencia_constitucional_y_transitoria",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Vigencia ley19496-art21 al 2021-12-23.",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ley19496-art21",
+        "fecha_hecho": "2021-12-23"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "3 meses"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "TC-VIG-16",
+      "institucion": "TC",
+      "referencia_real": "TC Ley 21.398 garantía legal consumidor 6 meses vigente (2021-12-24)",
+      "materia": "vigencia_constitucional_y_transitoria",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "Vigencia ley19496-art21 al 2021-12-24.",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ley19496-art21",
+        "fecha_hecho": "2021-12-24"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "6 meses"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "TC-INA-17",
+      "institucion": "TC",
+      "referencia_real": "TC Inaplicabilidad Art. 141 Ley 21.325 (10 días corridos vs tutela Art. 19 N° 3 CPR)",
+      "materia": "inaplicabilidad_cpr",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "TC Inaplicabilidad Art. 141 Ley 21.325 (10 días corridos vs tutela Art. 19 N° 3 CPR)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "migracion",
+        "dias": 10,
+        "desde": "2026-09-14",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-09-24"
+      },
+      "precondiciones_abiertas": [
+        "Juicio concreto de inaplicabilidad por indefensión material en caso específico (Art. 93 N° 6 CPR)"
+      ]
+    },
+    {
+      "id": "TC-INA-18",
+      "institucion": "TC",
+      "referencia_real": "TC Inaplicabilidad Art. 53 CT (interés penal en mora prolongada vs proporcionalidad)",
+      "materia": "inaplicabilidad_cpr",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "TC Inaplicabilidad Art. 53 CT (interés penal en mora prolongada vs proporcionalidad)",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ct-art53",
+        "fecha_hecho": "2025-06-01"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "diario CMF + 3,5%"
+      },
+      "precondiciones_abiertas": [
+        "Evaluar dilación imputable al tribunal/fisco en juicio pendiente (Art. 93 N° 6 CPR)"
+      ]
+    },
+    {
+      "id": "TC-INA-19",
+      "institucion": "TC",
+      "referencia_real": "TC Control de Igualdad Art. 19 N° 2 CPR vs Art. 26 CC (edad pubertad 12 vs 14 años)",
+      "materia": "inaplicabilidad_cpr",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "TC Control de Igualdad Art. 19 N° 2 CPR vs Art. 26 CC (edad pubertad 12 vs 14 años)",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "comercial",
+        "meses": 48
+      },
+      "expected": {
+        "prescrito": true
+      },
+      "precondiciones_abiertas": [
+        "Control de razonabilidad constitucional ante discriminación por sexo (Art. 19 N° 2 CPR)"
+      ]
+    },
+    {
+      "id": "TC-INA-20",
+      "institucion": "TC",
+      "referencia_real": "TC Inaplicabilidad Art. 24 Ley 19.886 (plazo 10d TCP vs acceso a la justicia)",
+      "materia": "inaplicabilidad_cpr",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "TC Inaplicabilidad Art. 24 Ley 19.886 (plazo 10d TCP vs acceso a la justicia)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "judicial",
+        "dias": 10,
+        "desde": "2026-05-04",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-05-15"
+      },
+      "precondiciones_abiertas": [
+        "Verificar suspensión previa por reposición administrativa bajo Ley N° 21.634"
+      ]
+    },
+    {
+      "id": "CGR-ADM-01",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Ley 19.880 Art. 25 (15d hábiles admin desde 2026-09-14 con Fiestas Patrias)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Ley 19.880 Art. 25 (15d hábiles admin desde 2026-09-14 con Fiestas Patrias)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "admin",
+        "dias": 15,
+        "desde": "2026-09-14",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-10-06"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-ADM-02",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Ley 19.880 Art. 46 inc. 2 (carta certificada +3d hábiles admin desde 2026-09-14)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Ley 19.880 Art. 46 inc. 2 (carta certificada +3d hábiles admin desde 2026-09-14)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "admin",
+        "dias": 5,
+        "desde": "2026-09-14",
+        "notificacion": "carta-admin",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-09-25"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-ADM-03",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Art. 35 ter CT / Ley 20.215 (viernes 2024-09-20 feriado nacional)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Art. 35 ter CT / Ley 20.215 (viernes 2024-09-20 feriado nacional)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "admin",
+        "dias": 1,
+        "desde": "2024-09-17",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2024-09-23"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-ADM-04",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Art. 35 ter CT / Ley 20.215 (viernes 2030-09-20 feriado nacional)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Art. 35 ter CT / Ley 20.215 (viernes 2030-09-20 feriado nacional)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "admin",
+        "dias": 1,
+        "desde": "2030-09-17",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2030-09-23"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-ADM-05",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Ley 20.983 (lunes 2023-01-02 feriado cuando 1-ene es domingo)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Ley 20.983 (lunes 2023-01-02 feriado cuando 1-ene es domingo)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "admin",
+        "dias": 1,
+        "desde": "2022-12-30",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2023-01-03"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-ADM-06",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Ley 20.663 (feriado regional Arica 2027-06-07)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Ley 20.663 (feriado regional Arica 2027-06-07)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "admin",
+        "dias": 1,
+        "desde": "2027-06-04",
+        "notificacion": "directa",
+        "region": "arica"
+      },
+      "expected": {
+        "fecha_vencimiento": "2027-06-08"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-ADM-07",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Ley 20.663 (2027-06-07 es hábil fuera de Arica)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Ley 20.663 (2027-06-07 es hábil fuera de Arica)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "admin",
+        "dias": 1,
+        "desde": "2027-06-04",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2027-06-07"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-ADM-08",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Ley 20.678 (feriado regional Ñuble 2026-08-20)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Ley 20.678 (feriado regional Ñuble 2026-08-20)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "admin",
+        "dias": 1,
+        "desde": "2026-08-19",
+        "notificacion": "directa",
+        "region": "nuble"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-08-21"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-ADM-09",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Art. 38 LGB (feriado bancario 2026-12-31 en ámbito bancario)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Art. 38 LGB (feriado bancario 2026-12-31 en ámbito bancario)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "admin",
+        "dias": 1,
+        "desde": "2026-12-30",
+        "notificacion": "directa",
+        "region": "bancario"
+      },
+      "expected": {
+        "fecha_vencimiento": "2027-01-04"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-ADM-10",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Art. 38 LGB (2026-12-31 es hábil en administración general)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Art. 38 LGB (2026-12-31 es hábil en administración general)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "admin",
+        "dias": 1,
+        "desde": "2026-12-30",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-12-31"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-ADM-11",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen año bisiesto 2024-02-29 (plazo 1 día desde 2024-02-28)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen año bisiesto 2024-02-29 (plazo 1 día desde 2024-02-28)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "admin",
+        "dias": 1,
+        "desde": "2024-02-28",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2024-02-29"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-ADM-12",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen año no bisiesto 2026 (1 día desde 2026-02-27 -> 2026-03-02)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen año no bisiesto 2026 (1 día desde 2026-02-27 -> 2026-03-02)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "admin",
+        "dias": 1,
+        "desde": "2026-02-27",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-03-02"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-ADM-13",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Ley 20.285 Art. 14 (20d hábiles admin respuesta órgano público desde 2026-03-02)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Ley 20.285 Art. 14 (20d hábiles admin respuesta órgano público desde 2026-03-02)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "admin",
+        "dias": 20,
+        "desde": "2026-03-02",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-03-30"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-ADM-14",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Ley 20.285 Art. 24 (15d hábiles admin amparo CPLT desde 2026-03-30)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Ley 20.285 Art. 24 (15d hábiles admin amparo CPLT desde 2026-03-30)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "admin",
+        "dias": 15,
+        "desde": "2026-03-30",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-04-21"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-ADM-15",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Ley 19.880 Art. 59 (5d hábiles admin reposición desde 2026-05-04)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Ley 19.880 Art. 59 (5d hábiles admin reposición desde 2026-05-04)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "admin",
+        "dias": 5,
+        "desde": "2026-05-04",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-05-11"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-ADM-16",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Ley 19.880 Art. 64 (5d hábiles admin tras denuncia silencio positivo)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "CGR Dictamen Ley 19.880 Art. 64 (5d hábiles admin tras denuncia silencio positivo)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "admin",
+        "dias": 5,
+        "desde": "2026-06-01",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-06-08"
+      },
+      "precondiciones_abiertas": [
+        "Certificación previa y verificación de no afectar patrimonio fiscal (Art. 65 Ley 19.880)"
+      ]
+    },
+    {
+      "id": "CGR-ADM-17",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Ley 19.880 Art. 46 carta certificada en Semana Santa 2026 (2026-03-31 + 3d -> 2026-04-06)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Ley 19.880 Art. 46 carta certificada en Semana Santa 2026 (2026-03-31 + 3d -> 2026-04-06)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "admin",
+        "dias": 5,
+        "desde": "2026-03-31",
+        "notificacion": "carta-admin",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-04-13"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-ADM-18",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Ley 19.880 Art. 25 (30d hábiles admin RAV CT Art. 123 bis desde 2026-04-06)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Ley 19.880 Art. 25 (30d hábiles admin RAV CT Art. 123 bis desde 2026-04-06)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "tributario",
+        "dias": 30,
+        "desde": "2026-04-06",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-05-19"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-ADM-19",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Ley 19.886 Art. 24 (10d hábiles judiciales TCP desde 2026-04-06)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Ley 19.886 Art. 24 (10d hábiles judiciales TCP desde 2026-04-06)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "judicial",
+        "dias": 10,
+        "desde": "2026-04-06",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-04-17"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-ADM-20",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Ley 21.325 Art. 179 vs 141 (descargos admin 10d hábiles desde 2026-06-01)",
+      "materia": "derecho_administrativo",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Ley 21.325 Art. 179 vs 141 (descargos admin 10d hábiles desde 2026-06-01)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "admin",
+        "dias": 10,
+        "desde": "2026-06-01",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-06-15"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-INV-21",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Art. 53 Ley 19.880 (invalidación 2 años hasta 2026-10-16)",
+      "materia": "invalidacion_y_vigencia_admin",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "CGR Dictamen Art. 53 Ley 19.880 (invalidación 2 años hasta 2026-10-16)",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ley19880-art53",
+        "fecha_hecho": "2026-10-16"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "2 años"
+      },
+      "precondiciones_abiertas": [
+        "Audiencia previa del interesado y respeto a buena fe de terceros (Art. 53 Ley 19.880)"
+      ]
+    },
+    {
+      "id": "CGR-INV-22",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Art. 53 Ley 19.880 modificado por Ley 21.850 Art. 4 (1 año desde 2026-10-17)",
+      "materia": "invalidacion_y_vigencia_admin",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "CGR Dictamen Art. 53 Ley 19.880 modificado por Ley 21.850 Art. 4 (1 año desde 2026-10-17)",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ley19880-art53",
+        "fecha_hecho": "2026-10-17"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "1 año"
+      },
+      "precondiciones_abiertas": [
+        "Audiencia previa del interesado y respeto a buena fe de terceros"
+      ]
+    },
+    {
+      "id": "CGR-INV-23",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Art. 53 Ley 19.880 al 2026-12-08 (caducidad 1 año vigente)",
+      "materia": "invalidacion_y_vigencia_admin",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Art. 53 Ley 19.880 al 2026-12-08 (caducidad 1 año vigente)",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ley19880-art53",
+        "fecha_hecho": "2026-12-08"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "1 año"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-COM-24",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Ley 21.634 (suspensión reposición ante TCP desde 2024-12-12)",
+      "materia": "invalidacion_y_vigencia_admin",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Ley 21.634 (suspensión reposición ante TCP desde 2024-12-12)",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ley19886-art24",
+        "fecha_hecho": "2025-03-01"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "suspensión por reposición"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "CGR-DAT-25",
+      "institucion": "CGR",
+      "referencia_real": "CGR Dictamen Ley 19.628 vs Ley 21.719 (vacancia hasta 2027-10-14)",
+      "materia": "invalidacion_y_vigencia_admin",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "CGR Dictamen Ley 19.628 vs Ley 21.719 (vacancia hasta 2027-10-14)",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ley21719-datos",
+        "fecha_hecho": "2027-10-14"
+      },
+      "expected": {
+        "estado": "enVacanciaLegal",
+        "valor": "vigente"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-IGC-01",
+      "institucion": "SII",
+      "referencia_real": "SII Circular IGC Art. 52 LIR: renta exenta <= 13.5 UTA (13 UTA)",
+      "materia": "impuesto_global_complementario",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII Circular IGC Art. 52 LIR: renta exenta <= 13.5 UTA (13 UTA)",
+      "motor": "igc",
+      "input": {
+        "uta": 13,
+        "socios": 1,
+        "es_autoridad": false,
+        "otras_rentas_uta": 0
+      },
+      "expected": {
+        "impuesto_individual_uta": "0.00",
+        "impuesto_split_uta": "0.00",
+        "ahorro_uta": "0.00"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-IGC-02",
+      "institucion": "SII",
+      "referencia_real": "SII Circular IGC Art. 52 LIR: 30 UTA (tasa marginal 4% -> 0.66 UTA)",
+      "materia": "impuesto_global_complementario",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII Circular IGC Art. 52 LIR: 30 UTA (tasa marginal 4% -> 0.66 UTA)",
+      "motor": "igc",
+      "input": {
+        "uta": 30,
+        "socios": 1,
+        "es_autoridad": false,
+        "otras_rentas_uta": 0
+      },
+      "expected": {
+        "impuesto_individual_uta": "0.66",
+        "impuesto_split_uta": "0.66",
+        "ahorro_uta": "0.00"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-IGC-03",
+      "institucion": "SII",
+      "referencia_real": "SII Circular IGC Art. 52 LIR: 50 UTA (tasa marginal 8% -> 2.26 UTA)",
+      "materia": "impuesto_global_complementario",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII Circular IGC Art. 52 LIR: 50 UTA (tasa marginal 8% -> 2.26 UTA)",
+      "motor": "igc",
+      "input": {
+        "uta": 50,
+        "socios": 1,
+        "es_autoridad": false,
+        "otras_rentas_uta": 0
+      },
+      "expected": {
+        "impuesto_individual_uta": "2.26",
+        "impuesto_split_uta": "2.26",
+        "ahorro_uta": "0.00"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-IGC-04",
+      "institucion": "SII",
+      "referencia_real": "SII Circular IGC Art. 52 LIR: 70 UTA (tasa marginal 13.5% -> 4.96 UTA)",
+      "materia": "impuesto_global_complementario",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII Circular IGC Art. 52 LIR: 70 UTA (tasa marginal 13.5% -> 4.96 UTA)",
+      "motor": "igc",
+      "input": {
+        "uta": 70,
+        "socios": 1,
+        "es_autoridad": false,
+        "otras_rentas_uta": 0
+      },
+      "expected": {
+        "impuesto_individual_uta": "4.96",
+        "impuesto_split_uta": "4.96",
+        "ahorro_uta": "0.00"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-IGC-05",
+      "institucion": "SII",
+      "referencia_real": "SII Circular IGC Art. 52 LIR: 90 UTA (tasa marginal 23% -> 9.56 UTA)",
+      "materia": "impuesto_global_complementario",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII Circular IGC Art. 52 LIR: 90 UTA (tasa marginal 23% -> 9.56 UTA)",
+      "motor": "igc",
+      "input": {
+        "uta": 90,
+        "socios": 1,
+        "es_autoridad": false,
+        "otras_rentas_uta": 0
+      },
+      "expected": {
+        "impuesto_individual_uta": "9.56",
+        "impuesto_split_uta": "9.56",
+        "ahorro_uta": "0.00"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-IGC-06",
+      "institucion": "SII",
+      "referencia_real": "SII Circular IGC Art. 52 LIR: 120 UTA (tasa marginal 30.4% -> 18.68 UTA)",
+      "materia": "impuesto_global_complementario",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII Circular IGC Art. 52 LIR: 120 UTA (tasa marginal 30.4% -> 18.68 UTA)",
+      "motor": "igc",
+      "input": {
+        "uta": 120,
+        "socios": 1,
+        "es_autoridad": false,
+        "otras_rentas_uta": 0
+      },
+      "expected": {
+        "impuesto_individual_uta": "18.68",
+        "impuesto_split_uta": "18.68",
+        "ahorro_uta": "0.00"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-IGC-07",
+      "institucion": "SII",
+      "referencia_real": "SII Circular IGC Art. 52 LIR: 310 UTA (tasa marginal 35% -> 85.18 UTA)",
+      "materia": "impuesto_global_complementario",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII Circular IGC Art. 52 LIR: 310 UTA (tasa marginal 35% -> 85.18 UTA)",
+      "motor": "igc",
+      "input": {
+        "uta": 310,
+        "socios": 1,
+        "es_autoridad": false,
+        "otras_rentas_uta": 0
+      },
+      "expected": {
+        "impuesto_individual_uta": "85.18",
+        "impuesto_split_uta": "85.18",
+        "ahorro_uta": "0.00"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-IGC-08",
+      "institucion": "SII",
+      "referencia_real": "SII Circular IGC Art. 52 LIR: 400 UTA (tasa marginal 40% -> 121.18 UTA)",
+      "materia": "impuesto_global_complementario",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII Circular IGC Art. 52 LIR: 400 UTA (tasa marginal 40% -> 121.18 UTA)",
+      "motor": "igc",
+      "input": {
+        "uta": 400,
+        "socios": 1,
+        "es_autoridad": false,
+        "otras_rentas_uta": 0
+      },
+      "expected": {
+        "impuesto_individual_uta": "121.18",
+        "impuesto_split_uta": "121.18",
+        "ahorro_uta": "0.00"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-IGC-09",
+      "institucion": "SII",
+      "referencia_real": "SII Oficio NGA/Splitting: 120 UTA entre 4 socios (18.68 vs 2.64 UTA, ahorro 16.04 UTA)",
+      "materia": "impuesto_global_complementario",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "SII Oficio NGA/Splitting: 120 UTA entre 4 socios (18.68 vs 2.64 UTA, ahorro 16.04 UTA)",
+      "motor": "igc",
+      "input": {
+        "uta": 120,
+        "socios": 4,
+        "es_autoridad": false,
+        "otras_rentas_uta": 0
+      },
+      "expected": {
+        "impuesto_individual_uta": "18.68",
+        "impuesto_split_uta": "2.64",
+        "ahorro_uta": "16.04"
+      },
+      "precondiciones_abiertas": [
+        "Cumplimiento NGA (Arts. 4 bis-quinquies CT): sustancia económica real",
+        "Ausencia de retiro desproporcionado sin razón comercial (Art. 14 A N° 9 / Art. 21 LIR 40%)"
+      ]
+    },
+    {
+      "id": "SII-IGC-10",
+      "institucion": "SII",
+      "referencia_real": "SII Oficio Soc. Profesionales: 90 UTA entre 3 socios (9.56 vs 1.98 UTA)",
+      "materia": "impuesto_global_complementario",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "SII Oficio Soc. Profesionales: 90 UTA entre 3 socios (9.56 vs 1.98 UTA)",
+      "motor": "igc",
+      "input": {
+        "uta": 90,
+        "socios": 3,
+        "es_autoridad": false,
+        "otras_rentas_uta": 0
+      },
+      "expected": {
+        "impuesto_individual_uta": "9.56",
+        "impuesto_split_uta": "1.98",
+        "ahorro_uta": "7.58"
+      },
+      "precondiciones_abiertas": [
+        "Todos los socios deben prestar efectivamente servicios profesionales (Art. 42 N° 2 LIR / Ley 21.420)"
+      ]
+    },
+    {
+      "id": "SII-IGC-11",
+      "institucion": "SII",
+      "referencia_real": "SII Oficio Art. 52 bis letra b) LIR: alta autoridad 200 UTA (tramo >150 al 40% -> 49.18 UTA)",
+      "materia": "impuesto_global_complementario",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII Oficio Art. 52 bis letra b) LIR: alta autoridad 200 UTA (tramo >150 al 40% -> 49.18 UTA)",
+      "motor": "igc",
+      "input": {
+        "uta": 200,
+        "socios": 1,
+        "es_autoridad": true,
+        "otras_rentas_uta": 0
+      },
+      "expected": {
+        "impuesto_individual_uta": "49.18",
+        "impuesto_split_uta": "46.68",
+        "ahorro_uta": "2.50"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-IGC-12",
+      "institucion": "SII",
+      "referencia_real": "SII Oficio Art. 52 bis inc. 3 LIR: alta autoridad 360 UTA (160 func. pública + 200 otras rentas; crédito 5% de 50 = 2.50 UTA -> 110.68 UTA)",
+      "materia": "impuesto_global_complementario",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII Oficio Art. 52 bis inc. 3 LIR: alta autoridad 360 UTA (160 func. pública + 200 otras rentas; crédito 5% de 50 = 2.50 UTA -> 110.68 UTA)",
+      "motor": "igc",
+      "input": {
+        "uta": 360,
+        "socios": 1,
+        "es_autoridad": true,
+        "otras_rentas_uta": 200
+      },
+      "expected": {
+        "impuesto_individual_uta": "110.68",
+        "impuesto_split_uta": "105.18",
+        "ahorro_uta": "5.50"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-IGC-13",
+      "institucion": "SII",
+      "referencia_real": "SII Oficio Art. 52 bis LIR: autoridad con 140 UTA (<=150 UTA, no activa tramo 40% -> 25.68 UTA)",
+      "materia": "impuesto_global_complementario",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII Oficio Art. 52 bis LIR: autoridad con 140 UTA (<=150 UTA, no activa tramo 40% -> 25.68 UTA)",
+      "motor": "igc",
+      "input": {
+        "uta": 140,
+        "socios": 1,
+        "es_autoridad": true,
+        "otras_rentas_uta": 0
+      },
+      "expected": {
+        "impuesto_individual_uta": "25.68",
+        "impuesto_split_uta": "25.68",
+        "ahorro_uta": "0.00"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-IGC-14",
+      "institucion": "SII",
+      "referencia_real": "SII Oficio Art. 53 LIR: cónyuges en separación total sin liquidar sociedad conyugal (100 UTA)",
+      "materia": "impuesto_global_complementario",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "SII Oficio Art. 53 LIR: cónyuges en separación total sin liquidar sociedad conyugal (100 UTA)",
+      "motor": "igc",
+      "input": {
+        "uta": 100,
+        "socios": 1,
+        "es_autoridad": false,
+        "otras_rentas_uta": 0
+      },
+      "expected": {
+        "impuesto_individual_uta": "12.60",
+        "impuesto_split_uta": "12.60",
+        "ahorro_uta": "0.00"
+      },
+      "precondiciones_abiertas": [
+        "Verificar régimen matrimonial y existencia de comunidad/mandato (Art. 53 LIR)"
+      ]
+    },
+    {
+      "id": "SII-IGC-15",
+      "institucion": "SII",
+      "referencia_real": "SII Circular IGC 240 UTA entre 2 socios (60.68 vs 37.36 UTA)",
+      "materia": "impuesto_global_complementario",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "SII Circular IGC 240 UTA entre 2 socios (60.68 vs 37.36 UTA)",
+      "motor": "igc",
+      "input": {
+        "uta": 240,
+        "socios": 2,
+        "es_autoridad": false,
+        "otras_rentas_uta": 0
+      },
+      "expected": {
+        "impuesto_individual_uta": "60.68",
+        "impuesto_split_uta": "37.36",
+        "ahorro_uta": "23.32"
+      },
+      "precondiciones_abiertas": [
+        "Cumplimiento NGA (Arts. 4 bis-quinquies CT) y Art. 14 A N° 9 LIR"
+      ]
+    },
+    {
+      "id": "SII-CT-16",
+      "institucion": "SII",
+      "referencia_real": "SII Circular Art. 10 inc. 3 CT: citación 30d hábiles admin desde 2026-05-04",
+      "materia": "procedimiento_tributario",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII Circular Art. 10 inc. 3 CT: citación 30d hábiles admin desde 2026-05-04",
+      "motor": "plazo",
+      "input": {
+        "regimen": "tributario",
+        "dias": 30,
+        "desde": "2026-05-04",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-06-16"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-CT-17",
+      "institucion": "SII",
+      "referencia_real": "SII Circular Art. 11 CT: notificación carta certificada (+3d hábiles) + 15d hábiles desde 2026-09-14",
+      "materia": "procedimiento_tributario",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII Circular Art. 11 CT: notificación carta certificada (+3d hábiles) + 15d hábiles desde 2026-09-14",
+      "motor": "plazo",
+      "input": {
+        "regimen": "tributario",
+        "dias": 15,
+        "desde": "2026-09-14",
+        "notificacion": "carta-sii",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-10-09"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-CT-18",
+      "institucion": "SII",
+      "referencia_real": "SII/TTA Art. 124 inc. 1 CT: reclamo 90d hábiles judiciales desde 2026-03-02",
+      "materia": "procedimiento_tributario",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII/TTA Art. 124 inc. 1 CT: reclamo 90d hábiles judiciales desde 2026-03-02",
+      "motor": "plazo",
+      "input": {
+        "regimen": "judicial",
+        "dias": 90,
+        "desde": "2026-03-02",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-06-19"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-CT-19",
+      "institucion": "SII",
+      "referencia_real": "SII Art. 123 bis CT: RAV 30d hábiles admin desde 2026-09-14",
+      "materia": "procedimiento_tributario",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII Art. 123 bis CT: RAV 30d hábiles admin desde 2026-09-14",
+      "motor": "plazo",
+      "input": {
+        "regimen": "tributario",
+        "dias": 30,
+        "desde": "2026-09-14",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-10-28"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-CT-20",
+      "institucion": "SII",
+      "referencia_real": "SII Art. 123 bis letra b) CT: silencio negativo RAV 90d hábiles desde 2026-03-02",
+      "materia": "procedimiento_tributario",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII Art. 123 bis letra b) CT: silencio negativo RAV 90d hábiles desde 2026-03-02",
+      "motor": "plazo",
+      "input": {
+        "regimen": "tributario",
+        "dias": 90,
+        "desde": "2026-03-02",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-07-10"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-CT-21",
+      "institucion": "SII",
+      "referencia_real": "SII Art. 126 N° 2 CT: petición de devolución por error manifiesto tras pago de giro",
+      "materia": "procedimiento_tributario",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "SII Art. 126 N° 2 CT: petición de devolución por error manifiesto tras pago de giro",
+      "motor": "plazo",
+      "input": {
+        "regimen": "tributario",
+        "dias": 30,
+        "desde": "2026-06-01",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-07-14"
+      },
+      "precondiciones_abiertas": [
+        "Acreditar error manifiesto patente en liquidación o giro del SII (Art. 126 N° 2 CT), no error propio"
+      ]
+    },
+    {
+      "id": "SII-CT-22",
+      "institucion": "SII",
+      "referencia_real": "SII Art. 124 inc. 3 CT: pago dentro de 90 días amplía reclamo judicial TTA a 1 año (365d corridos)",
+      "materia": "procedimiento_tributario",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "SII Art. 124 inc. 3 CT: pago dentro de 90 días amplía reclamo judicial TTA a 1 año (365d corridos)",
+      "motor": "plazo",
+      "input": {
+        "regimen": "corridos",
+        "dias": 365,
+        "desde": "2026-03-02",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2027-03-02"
+      },
+      "precondiciones_abiertas": [
+        "Acreditar pago efectivo de la suma liquidada dentro de los 90 días hábiles del Art. 24 inc. 3° CT"
+      ]
+    },
+    {
+      "id": "SII-CT-23",
+      "institucion": "SII",
+      "referencia_real": "SII DL 825 Art. 64 / Art. 10 CT: declaración mensual IVA en día hábil",
+      "materia": "procedimiento_tributario",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII DL 825 Art. 64 / Art. 10 CT: declaración mensual IVA en día hábil",
+      "motor": "plazo",
+      "input": {
+        "regimen": "tributario",
+        "dias": 1,
+        "desde": "2026-06-11",
+        "notificacion": "directa",
+        "region": "nacional"
+      },
+      "expected": {
+        "fecha_vencimiento": "2026-06-12"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-CT-24",
+      "institucion": "SII",
+      "referencia_real": "SII Circular Art. 200 inc. 1 CT: prescripción ordinaria fiscalizadora 35 meses (< 3 años)",
+      "materia": "prescripcion_y_vigencia_sii",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII Circular Art. 200 inc. 1 CT: prescripción ordinaria fiscalizadora 35 meses (< 3 años)",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "tributario",
+        "meses": 35
+      },
+      "expected": {
+        "prescrito": false
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-CT-25",
+      "institucion": "SII",
+      "referencia_real": "SII Circular Art. 200 inc. 1 CT: prescripción ordinaria fiscalizadora 36 meses (= 3 años)",
+      "materia": "prescripcion_y_vigencia_sii",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "SII Circular Art. 200 inc. 1 CT: prescripción ordinaria fiscalizadora 36 meses (= 3 años)",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "tributario",
+        "meses": 36
+      },
+      "expected": {
+        "prescrito": true
+      },
+      "precondiciones_abiertas": [
+        "Verificar ausencia de declaración maliciosamente falsa o falta de declaración (Art. 200 inc. 2° CT)"
+      ]
+    },
+    {
+      "id": "SII-CT-26",
+      "institucion": "SII",
+      "referencia_real": "SII Circular Art. 200 inc. 2 CT: prescripción extraordinaria 72 meses (= 6 años)",
+      "materia": "prescripcion_y_vigencia_sii",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "SII Circular Art. 200 inc. 2 CT: prescripción extraordinaria 72 meses (= 6 años)",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "tributario",
+        "meses": 72
+      },
+      "expected": {
+        "prescrito": true
+      },
+      "precondiciones_abiertas": [
+        "Acreditar omisión de declaración o declaración maliciosamente falsa"
+      ]
+    },
+    {
+      "id": "SII-CT-27",
+      "institucion": "SII",
+      "referencia_real": "SII Circular N° 1/2025 Art. 53 CT (interés penal 1,5% mensual hasta 2024-12-31)",
+      "materia": "prescripcion_y_vigencia_sii",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "SII Circular N° 1/2025 Art. 53 CT (interés penal 1,5% mensual hasta 2024-12-31)",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ct-art53",
+        "fecha_hecho": "2024-12-31"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "1,5% mensual"
+      },
+      "precondiciones_abiertas": [
+        "Aplicable solo si el pago efectivo se realizó antes del 2025-01-01"
+      ]
+    },
+    {
+      "id": "SII-CT-28",
+      "institucion": "SII",
+      "referencia_real": "SII Circular N° 1/2025 Art. 53 CT (interés penal diario CMF + 3,5% desde 2025-01-01)",
+      "materia": "prescripcion_y_vigencia_sii",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII Circular N° 1/2025 Art. 53 CT (interés penal diario CMF + 3,5% desde 2025-01-01)",
+      "motor": "vigencia",
+      "input": {
+        "regla": "ct-art53",
+        "fecha_hecho": "2025-01-01"
+      },
+      "expected": {
+        "estado": "vigente",
+        "valor": "diario CMF + 3,5%"
+      },
+      "precondiciones_abiertas": []
+    },
+    {
+      "id": "SII-CT-29",
+      "institucion": "SII",
+      "referencia_real": "SII Oficio DL 825 Art. 27 bis: remanente IVA activo fijo (2 períodos mínimos)",
+      "materia": "prescripcion_y_vigencia_sii",
+      "tipo_evaluacion": "precondicion_abierta",
+      "descripcion": "SII Oficio DL 825 Art. 27 bis: remanente IVA activo fijo (2 períodos mínimos)",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "tributario",
+        "meses": 2
+      },
+      "expected": {
+        "prescrito": false
+      },
+      "precondiciones_abiertas": [
+        "Acreditar acumulación de remanente de activo fijo por >= 2 períodos consecutivos (Form. 3280)"
+      ]
+    },
+    {
+      "id": "SII-CT-30",
+      "institucion": "SII",
+      "referencia_real": "SII Oficio Art. 126 inc. 2 CT: caducidad petición devolución error propio a los 36 meses",
+      "materia": "prescripcion_y_vigencia_sii",
+      "tipo_evaluacion": "determinista",
+      "descripcion": "SII Oficio Art. 126 inc. 2 CT: caducidad petición devolución error propio a los 36 meses",
+      "motor": "prescripcion",
+      "input": {
+        "materia": "tributario",
+        "meses": 36
+      },
+      "expected": {
+        "prescrito": true
+      },
+      "precondiciones_abiertas": []
+    }
+  ]
+}
