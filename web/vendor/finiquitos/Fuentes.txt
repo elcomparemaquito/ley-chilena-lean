@@ -1,0 +1,7 @@
+PDF.js — Mozilla y colaboradores. https://github.com/mozilla/pdf.js
+Tesseract.js y Tesseract.js-core — https://github.com/naptha/tesseract.js
+Datos OCR en español: spa.traineddata, variante 4.0.0_best_int.
+Distribución del modelo: https://github.com/naptha/tessdata
+Licencia del modelo: Apache 2.0 (texto completo en Tesseract-core-LICENSE.txt).
+https://github.com/naptha/tessdata/blob/gh-pages/LICENSE
+Versiones de los paquetes y sus integridades: scripts/pdf-vendor/package-lock.json.

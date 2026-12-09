@@ -40,8 +40,14 @@ jobs:
       - name: Run Web engine & Lean <-> JS/Catala differential tests (1,000 vectors)
         run: |
           node web/tests/test_web_engine.mjs
-          node --test web/tests/test_revisor_finiquito.mjs
+          node --test web/tests/test_revisor_finiquito.mjs web/tests/test_extraer_finiquito.mjs
           python3 scripts/test_differential.py
+
+      - name: Verify local PDF import and comparison in Chromium
+        run: |
+          python3 -m pip install playwright==1.58.0
+          python3 -m playwright install --with-deps chromium
+          python3 scripts/test_importacion_finiquito.py
 
       - name: Run Sprint 4 bill-linting, radar & sharded Lake gates
         run: |

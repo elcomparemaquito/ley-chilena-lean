@@ -10,6 +10,8 @@
   const listas = new Map();
   let secuencia = 0;
   let ejemploActivo = false;
+  let archivoPropuesta = "";
+  let controlLiquido = null;
   const orientaciones = {
     "": "Ten a mano la carta de término, las fechas del contrato, las liquidaciones y el saldo de vacaciones.",
     renuncia: "Comprueba los días trabajados y las vacaciones pendientes aunque el subtotal de indemnizaciones sea cero. Revisa aparte cualquier pago pactado.",
@@ -68,7 +70,7 @@
     }
     fila.append(estado);
     listas.get(tipo).append(fila);
-    filas.set(id, { nombre, nombreInput, tipo, propuesta, respaldo, estado, ancla: fila.id });
+    filas.set(id, { nombre, nombreInput, tipo, propuesta, respaldo, estado, nodo: fila, ancla: fila.id, fuentes: {} });
     if (editable) nombreInput.focus();
   }
 
@@ -132,6 +134,43 @@
         else texto = `La suma de las partidas es ${clp(Math.abs(revision.descuadre))} ${revision.descuadre > 0 ? "mayor" : "menor"} que el líquido declarado.`;
       }
       byId("cuadratura").textContent = texto;
+      const liquido = pesos(declarada, "líquido");
+      byId("cotejo-liquido").textContent = controlLiquido ? [
+        `Líquido en el respaldo «${controlLiquido.archivo}»: ${clp(controlLiquido.monto)}.`,
+        liquido === null ? "Falta el líquido de la propuesta." : liquido === controlLiquido.monto ? "Coincide con el líquido declarado." :
+          `Diferencia con el líquido declarado: ${clp(Math.abs(liquido - controlLiquido.monto))}.`,
+      ].join(" ") : "";
+      const resumenPDF = byId("comparacion-pdf");
+      resumenPDF.replaceChildren();
+      const visibles = presentes.filter(f => f.fuentes.propuesta || f.fuentes.respaldo);
+      if (visibles.length) {
+        resumenPDF.append(crear("h3", "Partidas cotejadas con documentos"));
+        if (archivoPropuesta) resumenPDF.append(crear("small", "Propuesta: " + archivoPropuesta));
+        const respaldos = [...new Set(visibles.map(f => f.fuentes.respaldo?.archivo).filter(Boolean))];
+        if (respaldos.length) resumenPDF.append(crear("small", "Respaldos: " + respaldos.join(", ")));
+        const tabla = crear("table");
+        const cabecera = tabla.createTHead().insertRow();
+        for (const t of ["Concepto", "Propuesta", "Respaldo", "Resultado"]) cabecera.append(crear("th", t));
+        const cuerpo = tabla.createTBody();
+        revision.resultados.forEach((r, i) => {
+          const f = presentes[i];
+          if (!f.fuentes.propuesta && !f.fuentes.respaldo) return;
+          const tr = cuerpo.insertRow();
+          tr.insertCell().textContent = r.nombre;
+          for (const [lado, valor] of [["propuesta", r.ofertado], ["respaldo", r.referencia]]) {
+            const celda = tr.insertCell();
+            celda.append(valor === null ? "Pendiente" : clp(valor));
+            if (f.fuentes[lado]) {
+              const fuente = f.fuentes[lado];
+              const procedencia = crear("details");
+              procedencia.append(crear("summary", valor === fuente.monto ? "Ver origen" : "Editado · ver origen"), crear("small", fuente.detalle));
+              celda.append(procedencia);
+            }
+          }
+          tr.insertCell().textContent = mensajeFila(r);
+        });
+        resumenPDF.append(tabla);
+      }
       const diferencias = revision.resultados.filter(r => r.diferencia !== null && r.diferencia !== 0);
       const pendientes = revision.resultados.filter(r => r.diferencia === null);
       byId("hallazgos").textContent = `Partidas con diferencia: ${diferencias.length}. Pendientes de transcripción o respaldo: ${pendientes.length}.`;
@@ -178,12 +217,64 @@
 
   crearGrupo("haber", "Haberes", "Agregar haber");
   crearGrupo("descuento", "Descuentos", "Agregar descuento");
+  function aplicarDocumento(doc, datos, conservar, completa) {
+    const normalizar = s => s.trim().toLocaleLowerCase("es-CL").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
+    const grupos = new Map();
+    const total = datos.find(d => d.clave === "liquido");
+    for (const d of datos.filter(d => d.clave !== "liquido")) {
+      const extra = d.clave.startsWith("nuevo-");
+      const tipo = extra ? d.clave.slice(6) : filas.get(d.clave).tipo;
+      const clave = extra ? d.clave + "|" + normalizar(d.nombre) : d.clave;
+      if (!grupos.has(clave)) grupos.set(clave, { extra, tipo, id: d.clave, nombre: d.nombre, monto: 0, notas: [] });
+      const g = grupos.get(clave);
+      g.monto += d.monto;
+      if (!Number.isSafeInteger(g.monto)) throw new Error("La suma de una partida excede el rango admitido.");
+      const ubicacion = d.pagina ? `Pág. ${d.pagina}: ${d.original}` : "Línea manual";
+      const ajuste = d.leido === d.monto ? "" : ` · monto confirmado: ${clp(d.monto)}`;
+      g.notas.push(`${ubicacion} → ${d.nombre}${ajuste}`);
+    }
+    if (doc.columna === "propuesta") {
+      for (const [key, f] of filas) {
+        f.propuesta.value = "";
+        delete f.fuentes.propuesta;
+        if (!conservar) { f.respaldo.value = ""; delete f.fuentes.respaldo; }
+        if (f.nombreInput && !f.respaldo.value) { f.nodo.remove(); filas.delete(key); }
+      }
+      if (!conservar) controlLiquido = null;
+      byId("liquido").value = total?.monto ?? "";
+      byId("completa").checked = completa;
+      byId("causal").value = "";
+      byId("aviso-ejemplo").hidden = true;
+      byId("base-feriado").value = byId("dias-feriado").value = byId("detalle-feriado").textContent = "";
+      ejemploActivo = false;
+      archivoPropuesta = doc.nombre;
+    } else if (total) {
+      controlLiquido = { monto: total.monto, archivo: doc.nombre };
+    }
+    for (const g of grupos.values()) {
+      let f = filas.get(g.id);
+      if (g.extra) {
+        f = [...filas.values()].find(posible => posible.nombreInput && posible.tipo === g.tipo && normalizar(posible.nombreInput.value) === normalizar(g.nombre));
+        if (!f) {
+          const key = "extra-" + (++secuencia);
+          agregarFila({ id: key, nombre: g.nombre, tipo: g.tipo }, true);
+          f = filas.get(key);
+          f.nombreInput.value = g.nombre;
+        }
+      }
+      f[doc.columna].value = g.monto;
+      f.fuentes[doc.columna] = { monto: g.monto, archivo: doc.nombre, detalle: doc.nombre + " · " + g.notas.join(" + ") };
+    }
+    actualizar();
+  }
+  ImportarFiniquito.iniciar(aplicarDocumento);
   cargarEjemplo(new URLSearchParams(location.search).get("ejemplo"));
   actualizar();
   function marcarEdicion() {
     if (ejemploActivo) byId("aviso-ejemplo").textContent = "Trabajando sobre una copia del ejemplo ficticio.";
   }
   document.addEventListener("input", (e) => {
+    if (e.target.closest("#importacion")) return;
     marcarEdicion();
     if (e.target === filas.get("feriado").respaldo || e.target === byId("base-feriado") || e.target === byId("dias-feriado")) {
       byId("detalle-feriado").textContent = "";

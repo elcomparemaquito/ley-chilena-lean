@@ -6,6 +6,9 @@
   <title>Revisor de finiquito · Ley Chilena Formal</title>
   <link rel="stylesheet" href="./revisor-finiquito.css">
   <script defer src="./engine/revisor-finiquito.js"></script>
+  <script defer src="./engine/lector-pdf.js"></script>
+  <script defer src="./engine/extraer-finiquito.js"></script>
+  <script defer src="./importar-finiquito.js"></script>
   <script defer src="./revisor-finiquito-ui.js"></script>
 </head>
 <body>
@@ -19,6 +22,42 @@
     </div>
     <noscript>Activa JavaScript para calcular las diferencias.</noscript>
     <p id="aviso-ejemplo" class="callout" hidden></p>
+    <section id="importacion" aria-labelledby="pdf-titulo">
+      <h2 id="pdf-titulo">Importar un PDF</h2>
+      <p>Elige un finiquito o un respaldo del mismo caso. Revisa las líneas detectadas antes de aplicarlas a la comparación. El archivo se procesa en este equipo.</p>
+      <div class="campos">
+        <div class="field"><label for="pdf-columna">Usar el documento como</label>
+          <select id="pdf-columna"><option value="propuesta">Propuesta de finiquito</option><option value="respaldo">Respaldo independiente</option></select></div>
+        <div class="field"><label for="pdf-archivo">Seleccionar PDF</label><input id="pdf-archivo" type="file" accept=".pdf,application/pdf"></div>
+      </div>
+      <label class="check"><input id="pdf-ocr" type="checkbox"> Volver a reconocer toda la página con OCR (útil si faltan montos)</label>
+      <div class="acciones-pdf"><button id="pdf-leer" type="button">Leer archivo</button>
+        <button id="pdf-real" type="button">Probar finiquito real</button>
+        <button id="pdf-real-respaldo" type="button" hidden>Leer respaldo del caso real</button></div>
+      <details class="documentos-prueba"><summary>Documentos del caso real y formatos de prueba</summary>
+        <p>La rendición pública de abril de 2025 del Museo de la Memoria y los Derechos Humanos incluye el finiquito y su simulación de cálculo. Los extractos anonimizados conservan las cifras del expediente. <a href="./ejemplos-pdf/finiquito-real-mmdh.pdf" target="_blank" rel="noopener">Finiquito escaneado</a> · <a href="./ejemplos-pdf/calculo-real-mmdh.pdf" target="_blank" rel="noopener">Cálculo del empleador</a> · <a href="./ejemplos-pdf/respaldo-real-mmdh.pdf" target="_blank" rel="noopener">Bases y egreso contable</a> · <a href="https://rendicion.mmdh.cl/2025/05/ADM/05.25n47/05.25n47.2/115/" target="_blank" rel="noopener">Expediente público</a></p>
+        <p>PDF con cifras ficticias para probar otras diagramaciones: <a href="./ejemplos-pdf/dt-papel.pdf" download>DT en papel</a> · <a href="./ejemplos-pdf/mi-dt.pdf" download>Mi DT</a> · <a href="./ejemplos-pdf/coreduc.pdf" download>COREDUC</a>.</p>
+      </details>
+      <p id="pdf-estado" role="status"></p>
+      <a id="pdf-ver-resultado" href="#resultado-titulo" hidden>Ver comparación por concepto ↓</a>
+      <div id="pdf-borrador" hidden>
+        <h3 id="pdf-nombre"></h3>
+        <p><a id="pdf-original" target="_blank" rel="noopener">Ver PDF para cotejar ↗</a></p>
+        <p id="pdf-avisos"></p>
+        <p>Corrige concepto, importe o destino. Los subtotales y bases quedan excluidos salvo que cambies su destino.</p>
+        <div id="pdf-lineas"></div>
+        <button id="pdf-agregar" type="button">Agregar línea faltante</button>
+        <details><summary>Texto leído por página</summary><div id="pdf-texto"></div></details>
+        <p id="pdf-efecto"></p>
+        <div id="conservar-wrap">
+          <label class="check"><input id="pdf-conservar" type="checkbox"> Conservar los respaldos actuales porque pertenecen a este mismo finiquito</label>
+          <label class="check"><input id="pdf-completa" type="checkbox"> Cotejé todas las páginas y confirmé que el desglose de la propuesta está completo</label>
+        </div>
+        <p id="pdf-validacion" role="alert"></p>
+        <button id="pdf-aplicar" type="button">Aplicar líneas revisadas</button>
+        <button id="pdf-descartar" type="button">Descartar lectura</button>
+      </div>
+    </section>
     <section aria-labelledby="contexto-titulo">
       <h2 id="contexto-titulo">Antecedentes de la propuesta</h2>
       <div class="field"><label for="causal">Causal indicada en la carta o el finiquito</label>
@@ -32,7 +71,7 @@
     </section>
     <section aria-labelledby="partidas-titulo">
       <h2 id="partidas-titulo">Comparación por concepto</h2>
-      <p>Copia cada monto una sola vez en <strong>Propuesta</strong>. En <strong>Respaldo</strong>, ingresa lo que justifican tus antecedentes para el mismo período. Escribe 0 si verificaste un monto cero y deja en blanco lo pendiente. Los descuentos se ingresan positivos.</p>
+      <p>Importa o escribe cada monto una sola vez en <strong>Propuesta</strong>. En <strong>Respaldo</strong>, registra lo que justifican tus antecedentes para el mismo período. Escribe 0 si verificaste un monto cero y deja en blanco lo pendiente. Los descuentos se ingresan positivos.</p>
       <div id="partidas"></div>
       <details id="ayuda-feriado">
         <summary>Calcular el respaldo de vacaciones con remuneración fija mensual</summary>
@@ -56,7 +95,7 @@
       <p id="error" role="alert" hidden></p>
       <div id="resultado" aria-live="polite">
         <dl class="totales"><div><dt>Haberes transcritos</dt><dd id="total-haberes">—</dd></div><div><dt>Descuentos transcritos</dt><dd id="total-descuentos">—</dd></div><div><dt>Líquido transcrito</dt><dd id="total-neto">—</dd></div></dl>
-        <p id="cuadratura"></p><p id="hallazgos"></p><ul id="detalle-hallazgos"></ul>
+        <p id="cuadratura"></p><p id="cotejo-liquido"></p><div id="comparacion-pdf"></div><p id="hallazgos"></p><ul id="detalle-hallazgos"></ul>
       </div>
     </section>
     <section id="fuentes" aria-labelledby="fuentes-titulo">

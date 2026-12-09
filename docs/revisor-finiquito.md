@@ -4,6 +4,17 @@ Ten a mano la propuesta del empleador, el contrato y sus anexos, la carta de té
 
 ## Dónde encontrar los montos
 
+### Leer un PDF y cotejarlo con los respaldos
+
+1. Elige **Propuesta de finiquito**, selecciona el PDF y pulsa **Leer archivo**. El revisor usa la capa de texto o reconoce en español las páginas escaneadas. Si en una página con texto hay además una tabla fotografiada, puedes repetir la lectura con la opción de OCR completo.
+2. Coteja las líneas sugeridas con **Ver PDF para cotejar**. Cada línea muestra página, texto leído, importe editable y destino. Corrige un monto, agrega una línea faltante o excluye una base repetida. Comprueba especialmente ceros, descuentos, totales genéricos y columnas con varias cifras. Marca el desglose completo sólo después de examinar los documentos.
+3. Pulsa **Aplicar líneas revisadas**. Elige **Respaldo independiente** y repite la lectura con el documento que acredita los montos. Cada importación de respaldo reemplaza las cifras de los conceptos seleccionados y conserva los demás. Si dos hojas respaldan importes distintos de una misma partida, usa filas separadas o calcula el monto conjunto antes de reemplazarlo.
+4. En **Resultado de la revisión**, coteja los líquidos y mira el origen de cada partida. Un monto vacío sigue pendiente. La coincidencia muestra concordancia documental. El usuario comprueba la procedencia y la base de cada pago con sus antecedentes.
+
+El botón **Probar finiquito real** lee un escaneo anonimizado de abril de 2025. Después de aplicar la propuesta, **Leer respaldo del caso real** procesa otra hoja del mismo expediente. Los importes se extraen en cada ejecución. El archivo se mantiene en la memoria del navegador y se puede imprimir la revisión antes de cerrar. [Ficha del caso y documentación original](../web/ejemplos-pdf/caso-mmdh.md) · [Pruebas de los otros tres formatos](../web/ejemplos-pdf/formatos.md).
+
+El lector admite documentos de hasta 40 MB y 60 páginas por carga. Para un expediente más extenso, selecciona las páginas de un único finiquito. En una revisión con varios respaldos puedes cargar sus extractos sucesivamente. [Demostración en el navegador](demo-finiquito-real.gif) · [Resultado con el origen de la partida de vacaciones](prueba-finiquito-real.png).
+
 | Formato revisado | Qué contiene | Cómo llevarlo al revisor |
 | --- | --- | --- |
 | Modelo en papel de la Dirección del Trabajo | La cláusula primera identifica el período y la causal. La segunda deja espacio libre para detallar la liquidación. La tercera repite el total y consigna el medio de pago. | Transcribe cada concepto de la segunda cláusula una vez. Usa el total de la tercera para comprobar la suma. Si el documento trae sólo una cifra global, pide el desglose antes de confirmar la transcripción. [Modelo oficial en Word](https://www.dt.gob.cl/portal/1626/articles-62940_recurso_1.doc) |

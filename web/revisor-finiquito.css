@@ -58,7 +58,26 @@ dt { font-size: .85rem; color: var(--muted); }
 dd { margin: 0; font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 #fuentes li { margin-bottom: .7em; }
 .movil, [hidden] { display: none; }
+.acciones-pdf { display: flex; gap: .6rem; flex-wrap: wrap; margin: 1rem 0; }
+#pdf-leer, #pdf-aplicar { color: #fff; background: var(--teal); }
+#pdf-borrador { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; }
+#pdf-validacion { color: #903b13; font-weight: 600; }
+#pdf-borrador details { margin: 1rem 0; }
+#pdf-texto pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 18rem; overflow: auto; }
+.pdf-fila { display: grid; grid-template-columns: 1.5fr .7fr 1.25fr; gap: .5rem 1rem; padding: .75rem 0; border-top: 1px solid var(--line); }
+.pdf-fila small { grid-column: 1/-1; overflow-wrap: anywhere; }
+.pdf-fila label { display: grid; gap: .25rem; font-size: .82rem; min-width: 0; }
+#comparacion-pdf { margin-top: 1.25rem; }
+#comparacion-pdf > small { display: block; overflow-wrap: anywhere; }
+#comparacion-pdf table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-block: .75rem; }
+#comparacion-pdf th:first-child { width: 24%; }
+#comparacion-pdf th:last-child { width: 16%; }
+#comparacion-pdf th, #comparacion-pdf td { font-size: .9rem; text-align: left; padding: .5em; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+#comparacion-pdf details { padding: 0; border: 0; background: none; color: var(--muted); font-size: .75rem; }
 @media (max-width: 680px) {
+  .pdf-fila { grid-template-columns: 1fr; }
+  #comparacion-pdf th:first-child { width: 27%; }
+  #comparacion-pdf th:last-child { width: 24%; }
   .columnas { display: none; }
   .partida { grid-template-columns: 1fr 1fr; gap: 7px 12px; }
   .concepto, .estado { grid-column: 1 / -1; }
@@ -69,7 +88,7 @@ dd { margin: 0; font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabul
 @media print {
   :root { background: white; font-size: 10pt; }
   .wrap { width: 100%; max-width: none; padding: 0; }
-  header, .intro a, button, #ayuda-feriado, #fuentes { display: none; }
+  header, .intro a, button, #ayuda-feriado, #fuentes, #importacion { display: none; }
   section { border: 0; padding: 6px 0; }
   .partida { break-inside: avoid; padding: 5px 0; }
   input, select { appearance: none; }

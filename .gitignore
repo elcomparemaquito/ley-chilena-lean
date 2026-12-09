@@ -16,6 +16,7 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+/scripts/pdf-vendor/node_modules/
 
 # Editors & OS
 .vscode/

@@ -16,7 +16,7 @@ Infraestructura abierta para la **formalización, verificación deductiva, higie
 | **Pruebas de regresión** | **110 escenarios** agrupados como CS (35), SII (30), CGR (24), TC (18) y normativa (3). En 29 fichas se declaran precondiciones. | `python scripts/run_blind_benchmark.py` |
 | **Paridad Diferencial Lean 4 ↔ Catala/JS** | **`1.000 / 1.000` vectores** idénticos (`0` discrepancias entre binario Lean 4 y motor Web/Catala) | `python scripts/test_differential.py` |
 | **Calendario y vigencia** | 215 feriados en el catálogo 2020–2030 y 57 escenarios de CLI. Para Ñuble se distingue Chillán, Chillán Viejo y las demás comunas. | `python scripts/test_cli_plazos.py` |
-| **Servidor MCP y web** | 18 pruebas MCP, una de ellas requiere el corpus local opcional. 18 pruebas web, incluidas 8 del revisor de finiquitos. | `python -m unittest discover -s mcp/tests` / `node --test web/tests/test_web_engine.mjs web/tests/test_revisor_finiquito.mjs` |
+| **Servidor MCP y web** | 18 pruebas MCP, una de ellas requiere el corpus local opcional. Pruebas de calculadoras, revisión por partida e importación PDF. | `python -m unittest discover -s mcp/tests` / `node --test web/tests/test_web_engine.mjs web/tests/test_revisor_finiquito.mjs web/tests/test_extraer_finiquito.mjs` |
 
 ---
 
@@ -216,7 +216,7 @@ Interfaz estática sin backend ni envío de datos sensibles de clientes a tercer
 
 ### 4. Revisor de finiquito por concepto
 
-Abre [el revisor](web/revisor-finiquito.html) desde la copia local del repositorio con tu navegador. Funciona sin servidor. Transcribe cada partida de la propuesta en pesos, contrástala con un respaldo independiente y comprueba que los haberes menos los descuentos coincidan con el líquido declarado. Incluye ejemplos ficticios de renuncia y necesidades de la empresa. [Guía de revisión y modelos consultados](docs/revisor-finiquito.md).
+Abre [el revisor](web/revisor-finiquito.html) desde la copia local con tu navegador. Carga un PDF digital o escaneado, corrige la lectura y compara sus partidas con otro PDF o con respaldos ingresados manualmente. PDF.js y el OCR en español se ejecutan en tu equipo, incluso al abrir el archivo por doble clic. **Probar finiquito real** inicia la lectura de un extracto anonimizado de abril de 2025 y de su hoja de cálculo. [Guía de revisión](docs/revisor-finiquito.md) · [Procedencia, importes y límites del caso real](web/ejemplos-pdf/caso-mmdh.md).
 
 ---
 
@@ -272,7 +272,7 @@ python scripts/test_cli_plazos.py
 python -m unittest discover -s mcp/tests -v
 
 # 5. Calculadoras web, revisor de finiquitos y comparación Lean ↔ JS
-node --test web/tests/test_web_engine.mjs web/tests/test_revisor_finiquito.mjs
+node --test web/tests/test_web_engine.mjs web/tests/test_revisor_finiquito.mjs web/tests/test_extraer_finiquito.mjs
 python scripts/test_differential.py
 
 # 6. Benchmark Ciego Jurisprudencial CS / SII / CGR / TC (110/110 = 100%)

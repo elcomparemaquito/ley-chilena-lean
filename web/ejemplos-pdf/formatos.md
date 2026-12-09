@@ -1,0 +1,9 @@
+# Pruebas de lectura por formato
+
+Estos tres archivos contienen cifras ficticias para comprobar el importador. Están rotulados dentro de cada PDF. Para repetir la prueba, abre el [revisor](../revisor-finiquito.html), carga un archivo, revisa las filas sugeridas y compara el resultado con esta tabla. Los importes están en pesos chilenos.
+
+| Archivo | Origen del formato | Pagos y descuentos esperados | Líquido declarado |
+| --- | --- | --- | ---: |
+| [Formulario DT en papel](dt-papel.pdf) | Extracto de las cláusulas segunda y tercera del formulario oficial en Word, convertido a PDF y rellenado para esta prueba. [Formulario oficial](https://www.dt.gob.cl/portal/1626/articles-62940_recurso_1.doc) | Remuneración pendiente $180.000, feriado proporcional $60.000 y anticipo descontado $20.000. El importe de $220.000 aparece dos veces en las cláusulas. | $220.000 |
+| [Propuesta electrónica](mi-dt.pdf) | Reproducción en PDF de los campos y secciones que muestra el manual de Mi DT. Las cifras y la diagramación del ejemplo son propias. [Manual del empleador, ilustraciones 25 a 30](https://www.dt.gob.cl/portal/1626/articles-117245_recurso_3.pdf#page=18) | Feriado $165.000, remuneración pendiente $300.000, horas extraordinarias $30.000 y cotizaciones descontadas $45.000. Los 5,5 días de vacaciones sirven de antecedente. Los tres subtotales de sección se excluyen de la suma. | $450.000 |
+| [Finiquito educacional COREDUC](coreduc.pdf) | Extracto de la tabla original de la cláusula tercera del anexo 4, rellenado con cifras ficticias. [Procedimiento COREDUC, pág. 10](https://www.coreduc.cl/wp-content/uploads/2023/04/N-y-P-Temino-de-Contratos-de-Trabajo-y-Finiquitos-VF-marzo-2023.pdf#page=10) | Una indemnización por años de servicio de $2.700.000. La remuneración de $850.000 y la asignación de $50.000 integran la base de $900.000 de este ejemplo. Volver a sumarlas como pagos duplicaría su efecto. | $2.700.000 |

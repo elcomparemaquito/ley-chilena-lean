@@ -1,0 +1,4 @@
+# Preserve PDF byte offsets and the exact bytes of the generated browser bundles.
+web/ejemplos-pdf/*.pdf binary
+web/vendor/finiquitos/*.js -text -diff
+web/vendor/finiquitos/*LICENSE.txt -text whitespace=-blank-at-eof
