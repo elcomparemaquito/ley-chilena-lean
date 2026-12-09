@@ -55,38 +55,36 @@ Adoptamos la metodología del lenguaje **[Catala](https://catala-lang.org)** —
 ## Arquitectura del Sistema
 
 ```mermaid
-flowchart TD
-    subgraph Fuentes["1. Fuentes Normativas y Sellado Anti-Deriva"]
-        BCN["BCN / Ley Chile XML Oficial (Fuente Primaria en Vivo)"]
-        HIST["lexifina/chile-law & legalize-cl (Contraste Histórico Git)"]
-        HASH["data/bcn_hashes.json (313 arts. Nivel B SHA-256) + vigencias_historicas.json + 215 Feriados"]
-        BCN --> HASH
-        HIST --> HASH
+flowchart TB
+    subgraph S1["1. Fuentes Oficiales y Sellado"]
+        direction LR
+        BCN["BCN / Ley Chile<br/>XML Oficial en Vivo"] --> HASH["Sellado SHA-256<br/>313 arts. + 215 Feriados"]
+        HIST["lexifina/chile-law<br/>y legalize-cl"] --> HASH
     end
 
-    subgraph Nucleo["2. Núcleo Formal Verificado"]
-        LEAN["Kernel & Módulos Lean 4 (151 módulos .lean, 0 sorry, 0 axiom)"]
-        CAT["Especificaciones Catala (Literate Programming + Default Logic)"]
-        HASH --> LEAN
-        HASH --> CAT
-        LEAN <-->|"1.000/1.000 Vectores Diferenciales"| CAT
+    subgraph S2["2. Núcleo Formal Verificado"]
+        direction LR
+        LEAN["Lean 4 (151 módulos)<br/>0 sorry · 0 axiom"] <-->|"1.000/1.000<br/>Diff Test"| CAT["Catala (3 specs)<br/>Default Logic"]
     end
 
-    subgraph ViaA["3A. Vía Legislativa: CBO Lógico (Bommarito)"]
-        LINT["LintBoletines (auditar-boletin --json)"]
-        CBO["Reporte Público 72h Pre-Votación (Higiene del Normtext sin invadir mérito político)"]
-        LEAN --> LINT --> CBO
+    HASH --> S2
+
+    subgraph S3["3A. Vía Legislativa (Bommarito)"]
+        LINT["LintBoletines<br/>auditar-boletin"] --> CBO["CBO Lógico<br/>Reporte 72h Pre-Voto"]
     end
 
-    subgraph ViaB["3B. Vía Forense y Ciudadana: Hermenéutica Explícita (Müller / Alexy / Walton)"]
-        CLI["CLI Ejecutable: lake exe leychilena (8 subcomandos)"]
-        MCP["Servidor MCP: ley-chilena-mcp (stdio JSON-RPC 2.0 para Agentes IA)"]
-        WEB["Calculadoras Web 100% Client-Side (Certificados de Explicabilidad)"]
-        CAPAS["Salida Tripartita: justificacion_interna + eleccion_hermeneutica + cuestiones_criticas_walton"]
-        LEAN --> CLI --> CAPAS
-        CLI --> MCP --> CAPAS
-        CAT --> WEB --> CAPAS
+    subgraph S4["3B. Vía Forense y Ciudadana (Müller / Alexy / Walton)"]
+        direction TB
+        CLI["CLI leychilena<br/>8 subcomandos"] --> MCP["Servidor MCP<br/>Agentes IA"]
+        WEB["Web Client-Side<br/>Calculadoras JS"]
+        OUT["Salida Tripartita:<br/>Justificación Interna · Elección Hermenéutica · Walton"]
+        MCP --> OUT
+        WEB --> OUT
     end
+
+    LEAN --> LINT
+    LEAN --> CLI
+    CAT --> WEB
 ```
 
 ### Cobertura Normativa en Dos Niveles
