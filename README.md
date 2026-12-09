@@ -20,7 +20,7 @@ Proyecto de código abierto para la **formalización, verificación y auditoría
 - `LeyChilena/Constitucion/`, `LeyChilena/Codigos/`, `LeyChilena/Leyes/`, `LeyChilena/LeyesCitadas/` — Formalizaciones Nivel A y Nivel B.
 - `LeyChilena/Analisis/` — `Discordancias.lean`, `AuditoriaCompleta.lean`, `CasosPracticos.lean`, `PruebasCiegas.lean`, `PruebasCalendario.lean`, `Temporalidad.lean` y `NuevasDiscordancias.lean`.
 - `LeyChilena/LintBoletines/` — `AstIndicacion.lean`, `SimuladorBoletin.lean` y `CasosBoletines.lean`.
-- `catala/`, `web/`, `mcp/`, `benchmarks/`, `scripts/`, `docs/` — Especificaciones Catala, UI web estática, servidor MCP, benchmark ciego, scripts de ingesta/auditoría y documentación (`docs/guia-juristas.md`).
+- `catala/`, `web/`, `mcp/`, `benchmarks/`, `scripts/`, `docs/` — Especificaciones Catala, UI web estática, servidor MCP, benchmark ciego, scripts de ingesta/auditoría y documentación ([Guía para Juristas](docs/guia-juristas.md), [Filosofía y Utilidad Práctica — CBO Lógico + Alexy/Müller/Walton](docs/filosofia-y-utilidad-practica.md), [Explicación Jurídica de Casos](docs/explicacion-casos-abogado.md)).
 
 ## CLI Ejecutable (`lake exe leychilena`)
 

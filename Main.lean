@@ -26,6 +26,13 @@ open LeyChilena.Analisis.CasosPracticos
 open LeyChilena.Analisis.AuditoriaCompleta
 open LeyChilena.LintBoletines
 
+private def jsonEsc (s : String) : String :=
+  s.replace "\\" "\\\\" |>.replace "\"" "'"
+
+private def jsonStrArr (items : List String) : String :=
+  let quoted := items.map (fun s => s!"\"{jsonEsc s}\"")
+  s!"[{String.intercalate ", " quoted}]"
+
 private def getOpt (args : List String) (flag : String) : Option String :=
   match args with
   | [] => none
@@ -53,7 +60,12 @@ private def runIgc (args : List String) : IO UInt32 := do
   let igcSplit := socios * calcularIGCArt52Escala porSocioMilli
   let ahorro := igcTotal - igcSplit
   if json then
-    IO.println s!"\{\"uta\": {uta}, \"socios\": {socios}, \"impuesto_individual_uta\": {formatDiezMilesimasUTA igcTotal}, \"impuesto_split_uta\": {formatDiezMilesimasUTA igcSplit}, \"ahorro_uta\": {formatDiezMilesimasUTA ahorro}, \"tasa_marginal_diezmilesimos\": {tasa}, \"norma\": \"DL 824 Art. 52 (idNorma 6368)\"}"
+    let herm := "Escala progresiva Art. 52 DL 824 aplicada asumiendo cumplimiento sustantivo (sin NGA ni retiro desproporcionado)."
+    let walton := jsonStrArr
+      [ "¿Existe sustancia económica y razón de negocios no elusiva (NGA Arts. 4 bis–quinquies CT)?"
+      , "¿Hay retiros desproporcionados entre socios relacionados (Art. 14 A N° 9 / Art. 21 LIR 40%)?"
+      , "¿Aplica régimen especial de sociedad de profesionales (Art. 42 N° 2) o cónyuges (Art. 53 LIR)?" ]
+    IO.println s!"\{\"uta\": {uta}, \"socios\": {socios}, \"impuesto_individual_uta\": {formatDiezMilesimasUTA igcTotal}, \"impuesto_split_uta\": {formatDiezMilesimasUTA igcSplit}, \"ahorro_uta\": {formatDiezMilesimasUTA ahorro}, \"tasa_marginal_diezmilesimos\": {tasa}, \"norma\": \"DL 824 Art. 52 (idNorma 6368)\", \"eleccion_hermeneutica\": \"{jsonEsc herm}\", \"cuestiones_criticas_walton\": {walton}}"
   else
     IO.println s!"IGC DL 824 Art. 52 | Renta: {uta} UTA | Socios: {socios}"
     IO.println s!"  Impuesto individual: {formatDiezMilesimasUTA igcTotal} UTA (tasa marginal {tasa / 100}.{tasa % 100}%)"
@@ -122,7 +134,31 @@ private def runPrescripcion (args : List String) : IO UInt32 := do
       IO.eprintln s!"Error: --materia desconocida '{other}' (válidos: civil, comercial, laboral, tributario, penal, cambiaria)."
       return 1
   if json then
-    IO.println s!"\{\"materia\": \"{materia}\", \"meses\": {meses}, \"plazo_base_meses\": {plazoBase}, \"prescrito\": {prescrito}, \"derecho_minimo_legal\": {derechoMinimoLegal}, \"acreedor_incapaz\": {acreedorIncapaz}, \"cita\": \"{cita}\"}"
+    let herm :=
+      match materia with
+      | "laboral" =>
+        if derechoMinimoLegal then
+          "Tesis Cuarta Sala CS: derechos mínimos legales irrenunciables prescriben en 2 años (Art. 510 inc. 1° CT)."
+        else
+          "Regla Art. 510 inc. 2° CT: acciones provenientes de actos y contratos prescriben en 6 meses desde el término."
+      | "civil" =>
+        if acreedorIncapaz then
+          "Suspensión de prescripción extintiva ordinaria a favor de incapaces hasta 10 años (Arts. 2509 y 2520 CC)."
+        else
+          "Prescripción extintiva ordinaria de 5 años sin causal de suspensión o interrupción (Art. 2515 CC)."
+      | "comercial" =>
+        "Regla especial mercantil de 4 años que corre contra toda persona sin suspensión a incapaces (Art. 822 CCom)."
+      | "tributario" =>
+        "Plazo ordinario SII de 3 años (Art. 200 inc. 1° CT; ampliable a 6 años sin declaración o declaración maliciosamente falsa)."
+      | "cambiaria" =>
+        "Lex specialis cambiaria de 1 año desde el vencimiento (Arts. 98 y 107 Ley N° 18.092; interrupción personal Art. 100)."
+      | _ =>
+        "Plazo base de prescripción penal de 5 años para simples delitos desde comisión (Arts. 94 y 95 CP)."
+    let walton := jsonStrArr
+      [ "¿Hubo interrupción civil o natural, o suspensión administrativa (ej. reclamo ante Inspección del Trabajo)?"
+      , "¿La pretensión versa sobre un derecho mínimo legal irrenunciable o un beneficio contractual?"
+      , "¿Existen hechos que amplíen el plazo (ej. declaración maliciosamente falsa Art. 200 inc. 2° CT)?" ]
+    IO.println s!"\{\"materia\": \"{materia}\", \"meses\": {meses}, \"plazo_base_meses\": {plazoBase}, \"prescrito\": {prescrito}, \"derecho_minimo_legal\": {derechoMinimoLegal}, \"acreedor_incapaz\": {acreedorIncapaz}, \"cita\": \"{jsonEsc cita}\", \"eleccion_hermeneutica\": \"{jsonEsc herm}\", \"cuestiones_criticas_walton\": {walton}}"
   else
     IO.println s!"Prescripción ({materia}) | Meses: {meses} / Plazo: {plazoBase} -> prescrito={prescrito} [{cita}]"
   return 0
@@ -195,7 +231,12 @@ private def runPlazo (args : List String) : IO UInt32 := do
       let res := calcularVencimientoPlazo reg dias fInicio ambito
       let cita := s!"{res.referencia.nombreNorma} Art. {res.referencia.articulo}"
       if json then
-        IO.println s!"\{\"regimen\": \"{regStr}\", \"notificacion\": \"{notifStr}\", \"region\": \"{regionStr}\", \"fecha_acto\": \"{fActo.formatISO}\", \"fecha_inicio\": \"{res.fechaInicio.formatISO}\", \"fecha_vencimiento\": \"{res.fechaVencimiento.formatISO}\", \"dias_plazo\": {res.diasPlazoSolicitados}, \"dias_calendario_totales\": {res.diasCalendarioTotales}, \"sabados_saltados\": {res.sabadosSaltados}, \"domingos_saltados\": {res.domingosSaltados}, \"feriados_saltados\": {res.feriadosSaltados}, \"aplico_prorroga\": {res.aplicoProrroga}, \"cita\": \"{cita}\"}"
+        let herm := s!"Cómputo bajo régimen '{regStr}' con notificación '{notifStr}' en ámbito '{regionStr}' sobre calendario oficial 2020–2030."
+        let walton := jsonStrArr
+          [ "¿El tribunal decretó habilitación de feriados o días inhábiles por motivos justificados (Art. 60/66 CPC)?"
+          , "¿La notificación por carta certificada se practicó en comuna distinta o existe feriado comunal ad-hoc?"
+          , "¿El plazo es fatal de parte o propio del tribunal (Art. 64 CPC)?" ]
+        IO.println s!"\{\"regimen\": \"{regStr}\", \"notificacion\": \"{notifStr}\", \"region\": \"{regionStr}\", \"fecha_acto\": \"{fActo.formatISO}\", \"fecha_inicio\": \"{res.fechaInicio.formatISO}\", \"fecha_vencimiento\": \"{res.fechaVencimiento.formatISO}\", \"dias_plazo\": {res.diasPlazoSolicitados}, \"dias_calendario_totales\": {res.diasCalendarioTotales}, \"sabados_saltados\": {res.sabadosSaltados}, \"domingos_saltados\": {res.domingosSaltados}, \"feriados_saltados\": {res.feriadosSaltados}, \"aplico_prorroga\": {res.aplicoProrroga}, \"cita\": \"{jsonEsc cita}\", \"eleccion_hermeneutica\": \"{jsonEsc herm}\", \"cuestiones_criticas_walton\": {walton}}"
       else
         IO.println s!"Plazo ({regStr}, {regionStr}, notif={notifStr}) | {dias} días desde {res.fechaInicio.formatISO} -> vence {res.fechaVencimiento.formatISO} ({res.diasCalendarioTotales} días cal., sáb={res.sabadosSaltados}, dom={res.domingosSaltados}, fer={res.feriadosSaltados}, prórroga={res.aplicoProrroga}) [{cita}]"
       return 0
@@ -207,7 +248,9 @@ private def runPlazo (args : List String) : IO UInt32 := do
       | _          => (.ley19880Admin, "Ley 19.880 Art. 25 / CT Art. 10 inc. 3° (sábado inhábil)")
     let diasCal := diasCalendarioParaPlazo regLegacy dias (fun _ => false)
     if json then
-      IO.println s!"\{\"regimen\": \"{regStr}\", \"dias_habiles_objetivo\": {dias}, \"dias_calendario_sin_feriados\": {diasCal}, \"cita\": \"{cita}\"}"
+      let herm := s!"Cómputo teórico sin feriados calendario bajo régimen '{regStr}'."
+      let walton := jsonStrArr [ "¿Cuál es la fecha exacta de inicio (--desde) para descontar feriados oficiales de Chile?" ]
+      IO.println s!"\{\"regimen\": \"{regStr}\", \"dias_habiles_objetivo\": {dias}, \"dias_calendario_sin_feriados\": {diasCal}, \"cita\": \"{jsonEsc cita}\", \"eleccion_hermeneutica\": \"{jsonEsc herm}\", \"cuestiones_criticas_walton\": {walton}}"
     else
       IO.println s!"Plazo ({regStr}) | {dias} días -> {diasCal} días calendario (sin feriados adicionales) [{cita}]"
     return 0
@@ -266,7 +309,11 @@ private def runVigencia (args : List String) : IO UInt32 := do
     let modStr := rt.intervalo.normaModificatoria.getD ""
     let cita := s!"{rt.referencia.nombreNorma} Art. {rt.referencia.articulo}"
     if json then
-      IO.println s!"\{\"regla\": \"{regla}\", \"fecha_hecho\": \"{fecha.formatISO}\", \"estado\": \"{estStr}\", \"valor\": \"{rt.valorParametro}\", \"vigencia_desde\": \"{rt.intervalo.vigenciaDesde.formatISO}\", \"norma_modificatoria\": \"{modStr}\", \"cita\": \"{cita}\"}"
+      let herm := s!"Evaluación temporal point-in-time según intervalos de promulgación, vacancia legal y vigencia en '{fecha.formatISO}'."
+      let walton := jsonStrArr
+        [ "¿La regla depende de la fecha del hecho/acto o de la fecha del pago efectivo (ej. Art. 53 CT / Circular SII 1/2025)?"
+        , "¿Existe disposición transitoria posterior que prorrogue la vacancia legal (ej. Ley N° 21.855)?" ]
+      IO.println s!"\{\"regla\": \"{regla}\", \"fecha_hecho\": \"{fecha.formatISO}\", \"estado\": \"{estStr}\", \"valor\": \"{jsonEsc rt.valorParametro}\", \"vigencia_desde\": \"{rt.intervalo.vigenciaDesde.formatISO}\", \"norma_modificatoria\": \"{jsonEsc modStr}\", \"cita\": \"{jsonEsc cita}\", \"eleccion_hermeneutica\": \"{jsonEsc herm}\", \"cuestiones_criticas_walton\": {walton}}"
     else
       IO.println s!"Vigencia ({regla} @ {fecha.formatISO}): {estStr} | valor={rt.valorParametro} [{cita}]"
     return 0
@@ -317,7 +364,12 @@ private def runFiniquito (args : List String) : IO UInt32 := do
   let json := hasFlag args "--json"
   let res := calcularFiniquitoCentUF causal sueldoCent anios meses conTope11 sinAviso
   if json then
-    IO.println s!"\{\"causal\": \"{causalStr}\", \"sueldo_base_uf\": {formatCentUF res.sueldoBaseCentUF}, \"anios_computables\": {res.aniosComputables}, \"indemnizacion_anios_uf\": {formatCentUF res.indemnizacionAnios}, \"aviso_previo_uf\": {formatCentUF res.avisoPrevio}, \"recargo_uf\": {formatCentUF res.recargo}, \"total_uf\": {formatCentUF res.totalCentUF}, \"total_cent_uf\": {res.totalCentUF}, \"cita\": \"Código del Trabajo Arts. 162, 163, 168, 172 (idNorma 207436)\"}"
+    let herm := s!"Cálculo Arts. 162/163/168/172 CT asumiendo causal '{causalStr}' declarada injustificada/improcedente por tribunal y contrato posterior al 14-ago-1981 (salvo --sin-tope-11)."
+    let walton := jsonStrArr
+      [ "¿El tribunal declaró efectivamente injustificado o improcedente el despido (Art. 168 CT)?"
+      , "¿Procede imputación del aporte del empleador al seguro de cesantía AFC (Art. 13 Ley N° 19.728)?"
+      , "¿Existe nulidad del despido por cotizaciones previsionales impagas (Ley Bustos, Art. 162 inc. 5° CT)?" ]
+    IO.println s!"\{\"causal\": \"{causalStr}\", \"sueldo_base_uf\": {formatCentUF res.sueldoBaseCentUF}, \"anios_computables\": {res.aniosComputables}, \"indemnizacion_anios_uf\": {formatCentUF res.indemnizacionAnios}, \"aviso_previo_uf\": {formatCentUF res.avisoPrevio}, \"recargo_uf\": {formatCentUF res.recargo}, \"total_uf\": {formatCentUF res.totalCentUF}, \"total_cent_uf\": {res.totalCentUF}, \"cita\": \"Código del Trabajo Arts. 162, 163, 168, 172 (idNorma 207436)\", \"eleccion_hermeneutica\": \"{jsonEsc herm}\", \"cuestiones_criticas_walton\": {walton}}"
   else
     IO.println s!"Finiquito ({causalStr}) | Base={formatCentUF res.sueldoBaseCentUF} UF | Años={res.aniosComputables} -> Total={formatCentUF res.totalCentUF} UF"
   return 0
@@ -335,7 +387,10 @@ private def runLintBoletin (args : List String) : IO UInt32 := do
     let items := hallazgos.map (fun h =>
       s!"\{\"tipo\": \"{h.tipo}\", \"articulo\": \"{h.articulo}\", \"detalle\": \"{h.detalle.replace "\"" "'"}\"}")
     let arr := String.intercalate ", " items
-    IO.println s!"\{\"boletin\": \"{bol.boletin}\", \"corregido\": {corregido}, \"total_hallazgos\": {hallazgos.length}, \"hallazgos\": [{arr}]}"
+    let reqCorr := !hallazgos.isEmpty
+    let estadoCbo := if reqCorr then "RECHAZADO_TECNICA_LEGISLATIVA" else "APROBADO_TECNICA_LEGISLATIVA"
+    let cbo := s!"\{\"estado_aprobacion_borrador\": \"{estadoCbo}\", \"requiere_correccion_antes_de_votacion\": {reqCorr}, \"publicacion_previa_horas\": 72, \"nota_alcance\": \"Audita técnica legislativa (Normtext), no mérito político\"}"
+    IO.println s!"\{\"boletin\": \"{bol.boletin}\", \"corregido\": {corregido}, \"total_hallazgos\": {hallazgos.length}, \"cbo_logico\": {cbo}, \"hallazgos\": [{arr}]}"
   else
     IO.println s!"Lint Boletín {bol.boletin} (corregido={corregido}) -> {hallazgos.length} hallazgos"
     for h in hallazgos do

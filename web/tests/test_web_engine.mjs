@@ -32,6 +32,9 @@ test("Plazos: admin 5 dias desde 2026-12-08 (feriado 8 dic) vence 2026-12-15", (
   assert.equal(res.domingos_saltados, 1);
   assert.equal(res.certificado.bcnUrl, "https://www.bcn.cl/leychile/navegar?idNorma=210676");
   assert.ok(res.certificado.pasos.length >= 4);
+  assert.ok(res.certificado.justificacion_interna.length > 0);
+  assert.ok(res.certificado.eleccion_hermeneutica.length > 0);
+  assert.ok(res.certificado.cuestiones_criticas_walton.length >= 2);
 });
 
 test("Plazos: judicial CPC Art. 66 considera sabado habil", () => {

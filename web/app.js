@@ -29,6 +29,9 @@ function renderOutput(metrics, certificado) {
     .join("");
 
   const pasosHtml = certificado.pasos.map((p) => `<li>${escapeHtml(p)}</li>`).join("");
+  const waltonHtml = (certificado.cuestiones_criticas_walton || [])
+    .map((q) => `<li>${escapeHtml(q)}</li>`)
+    .join("");
   const warnsHtml = (certificado.advertencias || [])
     .map((w) => `<div class="alert-box">${escapeHtml(w)}</div>`)
     .join("");
@@ -42,7 +45,10 @@ function renderOutput(metrics, certificado) {
   certEl.innerHTML = `
     <h3>${escapeHtml(certificado.titulo)}</h3>
     <div><strong>Norma principal:</strong> ${escapeHtml(certificado.normaPrincipal)}</div>
+    <p><strong>Justificación Interna (Lean/Catala):</strong> ${escapeHtml(certificado.justificacion_interna || "")}</p>
     <ol>${pasosHtml}</ol>
+    <p><strong>Elección Hermenéutica (Alexy):</strong> ${escapeHtml(certificado.eleccion_hermeneutica || "")}</p>
+    ${waltonHtml ? `<div><strong>Cuestiones Críticas que derrotan este cálculo (Walton):</strong><ul>${waltonHtml}</ul></div>` : ""}
     ${warnsHtml}
     <div class="cert-links">${linksHtml}</div>
   `;
@@ -50,7 +56,11 @@ function renderOutput(metrics, certificado) {
   lastCertificadoText = [
     certificado.titulo,
     `Norma: ${certificado.normaPrincipal} (${certificado.bcnUrl})`,
+    `Justificación Interna (Lean/Catala): ${certificado.justificacion_interna || ""}`,
     ...certificado.pasos.map((p, idx) => `${idx + 1}. ${p}`),
+    `Elección Hermenéutica (Alexy): ${certificado.eleccion_hermeneutica || ""}`,
+    "Cuestiones Críticas (Walton):",
+    ...(certificado.cuestiones_criticas_walton || []).map((q) => `- ${q}`),
     ...(certificado.advertencias || []).map((w) => `[AVISO] ${w}`),
   ].join("\n");
 }

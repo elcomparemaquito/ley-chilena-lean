@@ -373,6 +373,9 @@ class TestMcpServerProtocol(unittest.TestCase):
         self.assertFalse(lines[1]["result"]["isError"])
         tool_payload = json.loads(lines[1]["result"]["content"][0]["text"])
         self.assertEqual(tool_payload["idNorma"], 242302)
+        self.assertIn("justificacion_interna", tool_payload)
+        self.assertIn("eleccion_hermeneutica", tool_payload)
+        self.assertGreaterEqual(len(tool_payload["cuestiones_criticas_walton"]), 1)
         self.assertEqual(lines[2]["error"]["code"], -32700)
         self.assertEqual(lines[3]["error"]["code"], -32601)
 

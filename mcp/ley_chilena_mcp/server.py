@@ -176,6 +176,50 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
 ]
 
 
+_HERMENEUTICS_METADATA: dict[str, dict[str, Any]] = {
+    "calcular_plazo": {
+        "justificacion_interna": "Deducción formal en Lean 4 (LeyChilena.Kernel.Calendario) sobre calendario gregoriano y 215 feriados oficiales BCN (2020-2030).",
+        "eleccion_hermeneutica": "Se aplica el régimen de días y modalidad de notificación seleccionados por el usuario (Art. 48 CC / Art. 25 Ley 19.880 / Art. 66 CPC / Art. 10 CT).",
+        "cuestiones_criticas_walton": [
+            "¿La notificación se practicó en fecha/modalidad distinta o medió entorpecimiento (Art. 79 CPC)?",
+            "¿Aplica un feriado local específico o regla especial (ej. Art. 35 ter CT / Ley 20.983)?",
+        ],
+    },
+    "simular_igc": {
+        "justificacion_interna": "Deducción aritmética exacta en MilliUTA sobre la escala progresiva del Art. 52 DL 824.",
+        "eleccion_hermeneutica": "Se evalúa la escala general del Art. 52 LIR sobre la renta declarada, sin recalificación antielusiva previa.",
+        "cuestiones_criticas_walton": [
+            "¿La división entre socios tiene sustancia económica real o es elusiva (NGA Arts. 4 bis-quinquies CT)?",
+            "¿Aplican retiros desproporcionados (Art. 14 A N° 9 / Art. 21 LIR 40%) o Art. 53 LIR (cónyuges)?",
+        ],
+    },
+    "auditar_prescripcion": {
+        "justificacion_interna": "Comparación deductiva en Lean 4 entre meses transcurridos y el umbral legal de prescripción por materia.",
+        "eleccion_hermeneutica": "La tesis interpretativa depende de la materia y los flags explícitos (--derecho-minimo-legal Art. 510 inc. 1° CT; --acreedor-incapaz Art. 2520 CC vs Art. 822 inc. 2° CCom).",
+        "cuestiones_criticas_walton": [
+            "¿Hubo interrupción civil/natural o suspensión de la prescripción (Arts. 2503, 2509, 2518 CC)?",
+            "¿En materia laboral, la acción versa sobre derechos mínimos irrenunciables (24m) o beneficios contractuales (6m)?",
+        ],
+    },
+    "verificar_vigencia": {
+        "justificacion_interna": "Evaluación temporal point-in-time en Lean 4 (LeyChilena.Kernel.Vigencia) sobre intervalos vigenciaDesde/vigenciaHasta.",
+        "eleccion_hermeneutica": "Se toma `fecha_hecho` como punto de conexión temporal (en Art. 53 CT / Ley 21.713, corresponde a la fecha de pago efectivo).",
+        "cuestiones_criticas_walton": [
+            "¿La norma invocada se encontraba en vacancia legal (ej. Ley 21.719/21.855 hasta 2027-10-15) o aplica ultraactividad?",
+            "¿La fecha relevante jurídica es la del hecho, la del acto administrativo o la del pago efectivo?",
+        ],
+    },
+    "consultar_norma_bcn": {
+        "justificacion_interna": "Recuperación determinista de texto normativo, URL canónica BCN y sello SHA-256 desde data/bcn_hashes.json y corpus verificado.",
+        "eleccion_hermeneutica": "Se entrega el texto literal vigente (Normtext); la construcción de la norma aplicable (Rechtsnorm) requiere interpretación sistemática.",
+        "cuestiones_criticas_walton": [
+            "¿Existe una ley especial posterior o modificatoria aún no incorporada al texto refundido consultado?",
+            "¿El artículo citado remite a un reglamento o norma complementaria necesaria para su aplicación?",
+        ],
+    },
+}
+
+
 class LeyChilenaMCPServer:
     """MCP JSON-RPC 2.0 server dispatching deterministic tools."""
 
@@ -201,46 +245,51 @@ class LeyChilenaMCPServer:
         if name == "calcular_plazo":
             if "desde" not in args:
                 raise ValueError("Missing required argument 'desde'")
-            return self.cli.calcular_plazo(
+            res = self.cli.calcular_plazo(
                 desde=args["desde"],
                 regimen=args.get("regimen", "admin"),
                 dias=args.get("dias", 15),
                 notificacion=args.get("notificacion", "directa"),
                 region=args.get("region", "nacional"),
             )
+            return _attach_hermeneutics(name, res)
 
         if name == "simular_igc":
             if "uta" not in args:
                 raise ValueError("Missing required argument 'uta'")
-            return self.cli.simular_igc(
+            res = self.cli.simular_igc(
                 uta=args["uta"],
                 socios=args.get("socios", 1),
             )
+            return _attach_hermeneutics(name, res)
 
         if name == "auditar_prescripcion":
             if "materia" not in args or "meses" not in args:
                 raise ValueError("Missing required arguments 'materia' and 'meses'")
-            return self.cli.auditar_prescripcion(
+            res = self.cli.auditar_prescripcion(
                 materia=args["materia"],
                 meses=args["meses"],
                 derecho_minimo_legal=args.get("derecho_minimo_legal", False),
                 acreedor_incapaz=args.get("acreedor_incapaz", False),
             )
+            return _attach_hermeneutics(name, res)
 
         if name == "verificar_vigencia":
             if "regla" not in args or "fecha_hecho" not in args:
                 raise ValueError("Missing required arguments 'regla' and 'fecha_hecho'")
-            return self.cli.verificar_vigencia(
+            res = self.cli.verificar_vigencia(
                 regla=args["regla"],
                 fecha_hecho=args["fecha_hecho"],
             )
+            return _attach_hermeneutics(name, res)
 
         if name == "consultar_norma_bcn":
-            return self.citations.consultar_norma_bcn(
+            res = self.citations.consultar_norma_bcn(
                 id_norma=args.get("id_norma"),
                 norma=args.get("norma"),
                 articulo=args.get("articulo"),
             )
+            return _attach_hermeneutics(name, res)
 
         raise KeyError(f"Unknown tool: {name}")
 
@@ -342,6 +391,18 @@ class LeyChilenaMCPServer:
             if resp is not None:
                 out_stream.write(json.dumps(resp, ensure_ascii=False) + "\n")
                 out_stream.flush()
+
+
+def _attach_hermeneutics(tool_name: str, result: dict[str, Any]) -> dict[str, Any]:
+    """Ensure every MCP tool response explicitly separates internal justification, hermeneutic choice, and Walton questions."""
+    meta = _HERMENEUTICS_METADATA.get(tool_name)
+    if not meta:
+        return result
+    enriched = dict(result)
+    enriched.setdefault("justificacion_interna", meta["justificacion_interna"])
+    enriched.setdefault("eleccion_hermeneutica", meta["eleccion_hermeneutica"])
+    enriched.setdefault("cuestiones_criticas_walton", list(meta["cuestiones_criticas_walton"]))
+    return enriched
 
 
 def _jsonrpc_result(req_id: Any, result: dict[str, Any]) -> dict[str, Any]:
