@@ -88,6 +88,14 @@ theorem feriado_regional_arica_2027_06_07 :
     esDiaHabilReal .habilesAdminLey19880Art25 (some .regionalArica) f = false := by
   native_decide
 
+/-- Ley 20.768: el 20 de agosto de 2026 es inhábil en Chillán y Chillán Viejo.
+    En el resto de Ñuble se aplica el calendario nacional. -/
+theorem ley20768_feriado_comunal_2026_08_20 :
+    let f : Fecha := { anio := 2026, mes := 8, dia := 20 }
+    esDiaHabilReal .habilesAdminLey19880Art25 (some .chillanYChillanViejo) f = false ∧
+    esDiaHabilReal .habilesAdminLey19880Art25 none f = true := by
+  native_decide
+
 /--
   9. Feriado bancario del 31 de diciembre (Art. 38 LGB):
      2026-12-31 (jueves) es feriado bancario, inhábil bajo ámbito `.bancario`,

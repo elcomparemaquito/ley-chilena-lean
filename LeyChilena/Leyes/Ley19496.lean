@@ -84,7 +84,8 @@ theorem limitacion_absoluta_responsabilidad_sin_efecto (d : DatosClausulaAdhesio
 
 /-! ## Título II, Párrafo 5°: Garantía legal de 6 meses (Art. 21) -/
 
-/-- Plazo general de garantía legal de los artículos 19 y 20 (Art. 21 inc. 1°, Ley N° 21.398). -/
+/-- Plazo general desde la recepción para compras a partir del 24 de marzo de 2022
+    (Ley N° 21.398, art. quinto transitorio). Para otras fechas consultar `ley19496-art21`. -/
 def plazoGarantiaLegalMeses : Nat := 6
 
 /-- Plazo máximo supletorio en días para productos perecibles (Art. 21 inc. 6°). -/

@@ -1,0 +1,77 @@
+:root {
+  color-scheme: light;
+  --ink: #182f35;
+  --muted: #506269;
+  --line: #c5d2d0;
+  --teal: #175d52;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #f4f5f1;
+  line-height: 1.5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { max-width: 1140px; margin: auto; padding-inline: clamp(16px, 4vw, 44px); }
+header { background: #183f3b; }
+.nav { min-height: 52px; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+.nav a { color: #f9faf5; font-size: .88rem; }
+main { padding-bottom: 48px; }
+.intro { padding-block: clamp(24px, 5vw, 54px) 22px; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.16; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.1rem); letter-spacing: -.045em; margin: 0; }
+h2 { margin: 0 0 18px; font-size: clamp(1.5rem, 3vw, 2rem); }
+h3 { font-size: 1.05rem; margin: 0 0 10px; }
+p { max-width: 80ch; }
+.intro p { font-size: 1.06rem; max-width: 68ch; }
+.intro a { display: inline-block; margin: 0 20px 6px 0; }
+a { color: var(--teal); text-underline-offset: .22em; }
+section { background: #fff; border: 1px solid var(--line); margin: 16px 0; padding: clamp(18px, 3.2vw, 34px); }
+.callout, details { background: #eef4ef; border-inline-start: 3px solid var(--teal); padding: 14px 18px; }
+.field { display: grid; max-width: 28rem; gap: 5px; }
+.field label, .check { font-weight: 600; }
+input, select, button { font: inherit; }
+input:not([type=checkbox]), select { color: var(--ink); background: #fff; border: 1px solid #91a4a1; border-radius: 4px; min-width: 0; width: 100%; padding: .5rem .6rem; }
+input[inputmode=numeric], input[inputmode=decimal] { text-align: right; font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 3px solid #268d87; outline-offset: 2px; }
+.nota, small { color: var(--muted); }
+.grupo { padding: 1rem 0; }
+.columnas, .partida { display: grid; grid-template-columns: minmax(190px, 2fr) minmax(100px, 1fr) minmax(100px, 1fr) minmax(110px, 1.1fr); gap: 15px; align-items: start; }
+.columnas { padding: 9px 0; color: var(--muted); font-size: .8rem; font-weight: 650; border-bottom: 2px solid #8daca2; }
+.partida { border-bottom: 1px solid var(--line); padding: 13px 0; }
+.concepto strong, .concepto small { display: block; }
+.concepto strong { font-size: .95rem; }
+.concepto small { font-size: .81rem; margin-top: 3px; }
+.estado { font-size: .83rem; color: var(--muted); padding: .45rem 0; }
+.estado[data-estado="diferencia"], .estado[data-estado="omitido"], #error { color: #903b13; font-weight: 650; }
+.estado[data-estado="coincide"] { color: var(--teal); }
+button { cursor: pointer; background: #fff; color: var(--teal); padding: .4rem .8rem; border-radius: 4px; border: 1px solid #8fa79d; font-weight: 600; }
+button:hover { background: #eef4ef; }
+.grupo > button { margin-top: 12px; }
+.quitar { font-size: .8rem; border: 0; text-decoration: underline; padding-left: 0; }
+summary { cursor: pointer; font-weight: 650; }
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.check { display: flex; align-items: baseline; gap: 8px; margin-top: 1rem; max-width: 80ch; }
+.resultado { border-top: 4px solid var(--teal); }
+.resultado-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.totales { display: grid; grid-template-columns: repeat(3, 1fr); padding: 15px; gap: 12px; background: #eef4ef; }
+dt { font-size: .85rem; color: var(--muted); }
+dd { margin: 0; font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#fuentes li { margin-bottom: .7em; }
+.movil, [hidden] { display: none; }
+@media (max-width: 680px) {
+  .columnas { display: none; }
+  .partida { grid-template-columns: 1fr 1fr; gap: 7px 12px; }
+  .concepto, .estado { grid-column: 1 / -1; }
+  .movil { display: block; font-size: .8rem; color: var(--muted); margin-bottom: 3px; }
+  .totales, .campos { grid-template-columns: 1fr; }
+  .resultado-head { flex-wrap: wrap; }
+}
+@media print {
+  :root { background: white; font-size: 10pt; }
+  .wrap { width: 100%; max-width: none; padding: 0; }
+  header, .intro a, button, #ayuda-feriado, #fuentes { display: none; }
+  section { border: 0; padding: 6px 0; }
+  .partida { break-inside: avoid; padding: 5px 0; }
+  input, select { appearance: none; }
+  .check input { appearance: auto; }
+}

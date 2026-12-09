@@ -119,11 +119,15 @@ def main() -> int:
     check(r_ar["fecha_vencimiento"] == "2027-06-08" and r_na["fecha_vencimiento"] == "2027-06-07", (r_ar, r_na))
     check(r_ar["feriados_saltados"] == 1 and r_na["feriados_saltados"] == 0, (r_ar, r_na))
 
-    # 21-22. Ñuble 20-ago-2026 (jueves)
-    r_nb = run_cli(["plazo", "--regimen", "admin", "--dias", "1", "--desde", "2026-08-19", "--region", "nuble", "--json"])
-    r_nn = run_cli(["plazo", "--regimen", "admin", "--dias", "1", "--desde", "2026-08-19", "--region", "nacional", "--json"])
-    check(r_nb["fecha_vencimiento"] == "2026-08-21" and r_nn["fecha_vencimiento"] == "2026-08-20", (r_nb, r_nn))
-    check(r_nb["feriados_saltados"] == 1 and r_nn["feriados_saltados"] == 0, (r_nb, r_nn))
+    # Ley 20.768, artículo único. El jueves 20 de agosto solo es festivo en dos comunas.
+    args_agosto = ["plazo", "--regimen", "admin", "--dias", "1", "--desde", "2026-08-19", "--json", "--region"]
+    for region in ("chillan", "chillan-viejo", "resto-nuble", "nacional"):
+        r = run_cli([*args_agosto, region])
+        festivo = region in ("chillan", "chillan-viejo")
+        check(r["fecha_vencimiento"] == ("2026-08-21" if festivo else "2026-08-20")
+              and r["feriados_saltados"] == int(festivo), (region, r))
+    assert_fails([*args_agosto, "nuble"], "Ñuble requiere identificar la comuna")
+    passed += 1
 
     # 23-24. Bancario 31-dic-2026 (jueves)
     r_bk = run_cli(["plazo", "--regimen", "admin", "--dias", "1", "--desde", "2026-12-30", "--region", "bancario", "--json"])

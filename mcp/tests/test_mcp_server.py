@@ -86,6 +86,16 @@ class TestCliBridge(unittest.TestCase):
             ],
         )
 
+    def test_plazo_requiere_ambito_comunal_en_nuble(self) -> None:
+        with patch.object(self.bridge, "run_json", return_value={}) as run_json:
+            with self.assertRaisesRegex(ValueError, "chillan-viejo"):
+                self.bridge.calcular_plazo(desde="2026-08-19", region="nuble")
+            run_json.assert_not_called()
+            for region in ("chillan", "chillan-viejo", "resto-nuble"):
+                self.bridge.calcular_plazo(desde="2026-08-19", region=region)
+                args = run_json.call_args.args[1]
+                self.assertEqual(args[args.index("--region") + 1], region)
+
     def test_simular_igc_builds_expected_args(self) -> None:
         fake_stdout = json.dumps({"uta": 100, "socios": 2, "ahorro_uta": 8.08})
         completed = subprocess.CompletedProcess(

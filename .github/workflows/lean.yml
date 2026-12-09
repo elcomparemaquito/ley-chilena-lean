@@ -40,6 +40,7 @@ jobs:
       - name: Run Web engine & Lean <-> JS/Catala differential tests (1,000 vectors)
         run: |
           node web/tests/test_web_engine.mjs
+          node --test web/tests/test_revisor_finiquito.mjs
           python3 scripts/test_differential.py
 
       - name: Run Sprint 4 bill-linting, radar & sharded Lake gates

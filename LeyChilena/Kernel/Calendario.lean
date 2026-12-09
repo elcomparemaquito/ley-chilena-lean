@@ -128,8 +128,8 @@ def esFeriadoEnAmbito (ambito : Option AmbitoFeriado) (f : Fecha) : Bool :=
   | some .nacional => false
   | some .regionalArica =>
     feriadosChile.any (fun h => h.ambito == .regionalArica && h.fecha == f)
-  | some .regionalNuble =>
-    feriadosChile.any (fun h => h.ambito == .regionalNuble && h.fecha == f)
+  | some .chillanYChillanViejo =>
+    feriadosChile.any (fun h => h.ambito == .chillanYChillanViejo && h.fecha == f)
   | some .bancario =>
     esFeriadoBancario f
 

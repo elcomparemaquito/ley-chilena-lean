@@ -187,11 +187,15 @@
       "norma": "Ley N° 19.496 (Protección de los Derechos de los Consumidores)",
       "idNorma": 1160403,
       "articulo": "21",
-      "materia": "Plazo de garantía legal (3x3 -> 6x3)",
+      "materia": "Garantía legal general. La fecha de compra determina el régimen y el plazo corre desde la recepción.",
+      "fuentes": [
+        "https://www.bcn.cl/leychile/Navegar?idNorma=1170464&idParte=10296206&idVersion=2021-12-24",
+        "https://www.sernac.cl/604/w3-article-64993.html"
+      ],
       "versiones": [
         {
           "vigenciaDesde": "1997-06-05",
-          "vigenciaHasta": "2021-12-23",
+          "vigenciaHasta": "2022-03-23",
           "vacanciaLegal": false,
           "leyModificatoria": "Ley N° 19.496 (texto previo)",
           "valor": "3 meses",
@@ -199,10 +203,10 @@
           "unidad": "meses"
         },
         {
-          "vigenciaDesde": "2021-12-24",
+          "vigenciaDesde": "2022-03-24",
           "vigenciaHasta": null,
           "vacanciaLegal": false,
-          "leyModificatoria": "Ley N° 21.398 (Ley Pro Consumidor)",
+          "leyModificatoria": "Ley N° 21.398, art. quinto transitorio",
           "valor": "6 meses",
           "valorNumerico": 6,
           "unidad": "meses"

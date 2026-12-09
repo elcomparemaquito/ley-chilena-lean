@@ -32,6 +32,8 @@ declaration structure TrabajadorFiniquito:
 
 ## 2. Declaración del ámbito de cálculo (Scope)
 
+El subtotal comprende los años de servicio, el aviso previo y el eventual recargo judicial. El feriado pendiente, las remuneraciones adeudadas y los descuentos se liquidan por separado. Los campos históricos `total_finiquito_uf` y `total_finiquito_clp` son alias del subtotal.
+
 ```catala
 declaration scope CalculoFiniquito:
   input trabajador content TrabajadorFiniquito
@@ -43,6 +45,8 @@ declaration scope CalculoFiniquito:
   output indemnizacion_aviso_previo_uf content decimal
   output recargo_porcentaje content decimal
   output recargo_art168_uf content decimal
+  output subtotal_indemnizaciones_uf content decimal
+  output subtotal_indemnizaciones_clp content money
   output total_finiquito_uf content decimal
   output total_finiquito_clp content money
 ```
@@ -145,10 +149,12 @@ scope CalculoFiniquito:
 
   definition recargo_art168_uf equals indemnizacion_anios_uf * recargo_porcentaje
 
-  definition total_finiquito_uf equals
+  definition subtotal_indemnizaciones_uf equals
     indemnizacion_anios_uf + indemnizacion_aviso_previo_uf + recargo_art168_uf
 
-  definition total_finiquito_clp equals trabajador.valor_uf_clp * total_finiquito_uf
+  definition subtotal_indemnizaciones_clp equals trabajador.valor_uf_clp * subtotal_indemnizaciones_uf
+  definition total_finiquito_uf equals subtotal_indemnizaciones_uf
+  definition total_finiquito_clp equals subtotal_indemnizaciones_clp
 ```
 
 ---

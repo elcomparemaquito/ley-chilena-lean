@@ -182,9 +182,9 @@ private def parseModoNotif? (s : String) : Option ModoNotificacion :=
 
 private def parseAmbitoRegion? (s : String) : Option (Option AmbitoFeriado) :=
   match s with
-  | "nacional" => some none
+  | "nacional" | "resto-nuble" => some none
   | "arica"    => some (some .regionalArica)
-  | "nuble"    => some (some .regionalNuble)
+  | "chillan" | "chillan-viejo" => some (some .chillanYChillanViejo)
   | "bancario" => some (some .bancario)
   | _          => none
 
@@ -214,7 +214,7 @@ private def runPlazo (args : List String) : IO UInt32 := do
   let ambito ← match parseAmbitoRegion? regionStr with
     | some a => pure a
     | none =>
-      IO.eprintln s!"Error: --region desconocida '{regionStr}' (válidos: nacional, arica, nuble, bancario)."
+      IO.eprintln s!"Error: ámbito desconocido o ambiguo '{regionStr}'. Use --region nacional, arica, chillan, chillan-viejo, resto-nuble o bancario."
       return 1
   let json := hasFlag args "--json"
   match getOpt args "--desde" with
@@ -307,7 +307,9 @@ private def runVigencia (args : List String) : IO UInt32 := do
   | some (estado, rt) =>
     let estStr := estadoVigenciaStr estado
     let modStr := rt.intervalo.normaModificatoria.getD ""
-    let cita := s!"{rt.referencia.nombreNorma} Art. {rt.referencia.articulo}"
+    let cita := if regla == "ley19496-art21" then
+      "Ley 19.496 art. 21 y Ley 21.398 art. quinto transitorio. La fecha consultada corresponde a la compra. El plazo general se cuenta desde la recepción."
+      else s!"{rt.referencia.nombreNorma} Art. {rt.referencia.articulo}"
     if json then
       let herm := s!"Evaluación temporal point-in-time según intervalos de promulgación, vacancia legal y vigencia en '{fecha.formatISO}'."
       let walton := jsonStrArr
@@ -363,15 +365,20 @@ private def runFiniquito (args : List String) : IO UInt32 := do
   let sinAviso := hasFlag args "--sin-aviso"
   let json := hasFlag args "--json"
   let res := calcularFiniquitoCentUF causal sueldoCent anios meses conTope11 sinAviso
+  let subtotal := res.subtotalIndemnizacionesCentUF
+  let alcance := "El subtotal incluye años de servicio, aviso previo y eventual recargo judicial. Las remuneraciones pendientes, el feriado legal o proporcional, los pactos individuales o colectivos y los descuentos se revisan por separado."
   if json then
-    let herm := s!"Cálculo Arts. 162/163/168/172 CT asumiendo causal '{causalStr}' declarada injustificada/improcedente por tribunal y contrato posterior al 14-ago-1981 (salvo --sin-tope-11)."
+    let herm := if causal == .renuncia then
+      "En la renuncia voluntaria, las tres indemnizaciones legales consideradas suman cero."
+      else s!"El escenario asume que el tribunal declaró injustificado o improcedente el despido por la causal '{causalStr}'."
     let walton := jsonStrArr
       [ "¿El tribunal declaró efectivamente injustificado o improcedente el despido (Art. 168 CT)?"
       , "¿Procede imputación del aporte del empleador al seguro de cesantía AFC (Art. 13 Ley N° 19.728)?"
       , "¿Existe nulidad del despido por cotizaciones previsionales impagas (Ley Bustos, Art. 162 inc. 5° CT)?" ]
-    IO.println s!"\{\"causal\": \"{causalStr}\", \"sueldo_base_uf\": {formatCentUF res.sueldoBaseCentUF}, \"anios_computables\": {res.aniosComputables}, \"indemnizacion_anios_uf\": {formatCentUF res.indemnizacionAnios}, \"aviso_previo_uf\": {formatCentUF res.avisoPrevio}, \"recargo_uf\": {formatCentUF res.recargo}, \"total_uf\": {formatCentUF res.totalCentUF}, \"total_cent_uf\": {res.totalCentUF}, \"cita\": \"Código del Trabajo Arts. 162, 163, 168, 172 (idNorma 207436)\", \"eleccion_hermeneutica\": \"{jsonEsc herm}\", \"cuestiones_criticas_walton\": {walton}}"
+    IO.println s!"\{\"causal\": \"{causalStr}\", \"sueldo_base_uf\": {formatCentUF res.sueldoBaseCentUF}, \"anios_computables\": {res.aniosComputables}, \"indemnizacion_anios_uf\": {formatCentUF res.indemnizacionAnios}, \"aviso_previo_uf\": {formatCentUF res.avisoPrevio}, \"recargo_uf\": {formatCentUF res.recargo}, \"subtotal_indemnizaciones_uf\": {formatCentUF subtotal}, \"subtotal_indemnizaciones_cent_uf\": {subtotal}, \"alcance\": \"{jsonEsc alcance}\", \"total_uf\": {formatCentUF res.totalCentUF}, \"total_cent_uf\": {res.totalCentUF}, \"cita\": \"Código del Trabajo Arts. 162, 163, 168, 172 (idNorma 207436)\", \"eleccion_hermeneutica\": \"{jsonEsc herm}\", \"cuestiones_criticas_walton\": {walton}}"
   else
-    IO.println s!"Finiquito ({causalStr}) | Base={formatCentUF res.sueldoBaseCentUF} UF | Años={res.aniosComputables} -> Total={formatCentUF res.totalCentUF} UF"
+    IO.println s!"Subtotal de indemnizaciones ({causalStr}): {formatCentUF subtotal} UF | Base={formatCentUF res.sueldoBaseCentUF} UF | Años={res.aniosComputables}"
+    IO.println alcance
   return 0
 
 private def runLintBoletin (args : List String) : IO UInt32 := do
@@ -425,7 +432,7 @@ private def printHelp : IO Unit := do
   IO.println "Subcomandos:"
   IO.println "  igc --uta <N> [--socios <K>] [--json]"
   IO.println "  prescripcion --materia <civil|comercial|laboral|tributario|penal|cambiaria> --meses <M> [--derecho-minimo-legal] [--acreedor-incapaz] [--json]"
-  IO.println "  plazo --regimen <corridos|cpp|judicial|admin|tributario|migracion> --dias <D> [--desde YYYY-MM-DD] [--notificacion <directa|carta-admin|carta-sii>] [--region <nacional|arica|nuble|bancario>] [--json]"
+  IO.println "  plazo --regimen <corridos|cpp|judicial|admin|tributario|migracion> --dias <D> [--desde YYYY-MM-DD] [--notificacion <directa|carta-admin|carta-sii>] [--region <nacional|arica|chillan|chillan-viejo|resto-nuble|bancario>] [--json]"
   IO.println "  silencio-admin [--patrimonio-fiscal] [--json]"
   IO.println "  vigencia --regla <id> --fecha-hecho <YYYY-MM-DD> [--json]"
   IO.println "  finiquito --causal <art159|art161|art160|art160-grave|sin-causal|renuncia> --sueldo-uf <N> --anios <A> [--meses <M>] [--sin-aviso] [--sin-tope-11] [--json]"

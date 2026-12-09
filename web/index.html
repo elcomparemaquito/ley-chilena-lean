@@ -19,8 +19,9 @@
       <nav class="tabs" role="tablist" aria-label="Calculadoras">
         <button class="tab active" role="tab" aria-selected="true" data-tab="plazos">Plazos Chilenos</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="igc">IGC (DL 824)</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="finiquito">Finiquito Laboral</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="finiquito">Indemnizaciones</button>
       </nav>
+      <a class="review-link" href="./revisor-finiquito.html">Revisor de finiquito por concepto</a>
     </div>
   </header>
 
@@ -59,11 +60,13 @@
             </select>
           </label>
           <label>
-            Ámbito / Región
+            Ámbito de los feriados
             <select id="plazo-region">
               <option value="nacional" selected>Nacional</option>
               <option value="arica">Región de Arica y Parinacota</option>
-              <option value="nuble">Región de Ñuble</option>
+              <option value="chillan">Chillán</option>
+              <option value="chillan-viejo">Chillán Viejo</option>
+              <option value="resto-nuble">Otras comunas de Ñuble</option>
               <option value="bancario">Feriado Bancario (31 dic)</option>
             </select>
           </label>
@@ -102,8 +105,8 @@
 
       <!-- Finiquito -->
       <form id="form-finiquito" class="calc-form" data-panel="finiquito">
-        <h2>Finiquito Laboral (Código del Trabajo)</h2>
-        <p class="hint">Arts. 162, 163 (tope 11 años), 168 (recargos) y 172 (tope 90 UF).</p>
+        <h2>Indemnizaciones por término de contrato</h2>
+        <p class="hint">Estima el subtotal por años de servicio, aviso previo y eventual recargo judicial. Las remuneraciones pendientes, el feriado legal o proporcional y los descuentos se revisan por separado, incluso en una renuncia.</p>
         <div class="field-grid">
           <label>
             Última remuneración (UF)
@@ -141,11 +144,11 @@
             Aplicar tope legal de 11 años (Art. 163)
           </label>
           <label class="checkbox-label">
-            <input type="checkbox" id="fin-injustificado" checked />
+            <input type="checkbox" id="fin-injustificado" />
             Despido declarado injustificado (aplica recargo Art. 168)
           </label>
         </div>
-        <button type="submit" class="btn-primary">Calcular Finiquito</button>
+        <button type="submit" class="btn-primary">Calcular indemnizaciones</button>
       </form>
     </section>
 

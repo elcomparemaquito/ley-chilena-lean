@@ -49,15 +49,15 @@ test("Plazos: judicial CPC Art. 66 considera sabado habil", () => {
   assert.equal(res.fecha_vencimiento, "2026-12-14");
 });
 
-test("Plazos: feriados regionales Arica (7 jun) y Nuble (20 ago) coinciden con Lean 4", () => {
-  const nuble = calcularPlazoChileno({
+test("Plazos: feriados territoriales de Arica y Chillán", () => {
+  const chillan = calcularPlazoChileno({
     desde: "2022-06-08",
     regimen: "judicial",
     dias: 60,
     notificacion: "directa",
-    region: "nuble",
+    region: "chillan",
   });
-  assert.equal(nuble.fecha_vencimiento, "2022-08-23");
+  assert.equal(chillan.fecha_vencimiento, "2022-08-23");
 
   const arica = calcularPlazoChileno({
     desde: "2024-03-28",
@@ -67,6 +67,21 @@ test("Plazos: feriados regionales Arica (7 jun) y Nuble (20 ago) coinciden con L
     region: "arica",
   });
   assert.equal(arica.fecha_vencimiento, "2024-08-14");
+});
+
+test("Ley 20.768: un día hábil desde el 19 de agosto de 2026 depende de la comuna", () => {
+  const consulta = { desde: "2026-08-19", dias: 1, regimen: "admin" };
+  for (const region of ["chillan", "chillan-viejo"]) {
+    const r = calcularPlazoChileno({ ...consulta, region });
+    assert.equal(r.fecha_vencimiento, "2026-08-21");
+    assert.equal(r.feriados_saltados, 1);
+  }
+  for (const region of ["resto-nuble", "nacional"]) {
+    const r = calcularPlazoChileno({ ...consulta, region });
+    assert.equal(r.fecha_vencimiento, "2026-08-20");
+    assert.equal(r.feriados_saltados, 0);
+  }
+  assert.throws(() => calcularPlazoChileno({ ...consulta, region: "nuble" }), /chillan-viejo/);
 });
 
 test("IGC: 100 UTA con 2 socios coincide exactamente con Lean 4 (12.60 vs 4.52 UTA)", () => {
@@ -125,17 +140,27 @@ test("Finiquito: 120 UF, 14 anios, Art. 161 sin aviso previo = 1377.00 UF exacto
   assert.equal(res.aviso_previo_uf, 90);
   assert.equal(res.recargo_porcentaje, 30);
   assert.equal(res.recargo_uf, 297);
-  assert.equal(res.total_uf, 1377);
+  assert.equal(res.subtotal_indemnizaciones_uf, 1377);
+  assert.equal(res.total_uf, res.subtotal_indemnizaciones_uf);
+  assert.equal(res.total_clp, res.subtotal_indemnizaciones_clp);
   assert.equal(res.certificado.bcnUrl, "https://www.bcn.cl/leychile/navegar?idNorma=207436");
 });
 
 test("Finiquito: Art. 163 inc. 1 requiere >= 1 anio completo (0 anios 7 meses -> 0; 1 anio 7 meses -> 2)", () => {
   assert.equal(aniosComputablesArt163(0, 7, true), 0);
   assert.equal(aniosComputablesArt163(1, 7, true), 2);
+});
+
+test("Renuncia: el subtotal de indemnizaciones es cero y deja pendientes otras partidas del finiquito", () => {
   const renuncia = calcularFiniquito({
     sueldoUF: 50,
     aniosCompletos: 5,
     causal: "renuncia",
   });
-  assert.equal(renuncia.total_uf, 0);
+  assert.equal(renuncia.subtotal_indemnizaciones_uf, 0);
+  assert.equal(renuncia.subtotal_indemnizaciones_clp, 0);
+  assert.equal(renuncia.total_uf, renuncia.subtotal_indemnizaciones_uf);
+  assert.match(renuncia.alcance, /remuneraciones pendientes/);
+  assert.match(renuncia.alcance, /feriado legal o proporcional/);
+  assert.ok(renuncia.certificado.advertencias.includes(renuncia.alcance));
 });

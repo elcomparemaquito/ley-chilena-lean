@@ -1,6 +1,6 @@
 /-
   Codigos/CodigoTrabajoFiniquito.lean
-  Formalización exacta del cálculo de finiquito laboral en Chile
+  Subtotal de indemnizaciones legales por término de contrato en Chile
   (Código del Trabajo, DFL 1 2003, idNorma BCN: 207436):
   - Art. 162 / 163 inc. 4°: Indemnización sustitutiva del aviso previo (1 mes).
   - Art. 163: Indemnización por años de servicio (1 mes por año, fracción > 6 meses,
@@ -66,7 +66,7 @@ def recargoPorcentajeArt168 : CausalTermino → Nat
   | .art160GraveSinMotivo => 100
   | .renuncia             => 0
 
-/-- Resultado desglosado del cálculo de finiquito laboral en centésimos de UF. -/
+/-- Indemnizaciones legales por años de servicio, aviso previo y recargo, en centésimos de UF. -/
 structure ResultadoFiniquito where
   causal : CausalTermino
   sueldoBaseCentUF : CentUF
@@ -74,13 +74,18 @@ structure ResultadoFiniquito where
   indemnizacionAnios : CentUF
   avisoPrevio : CentUF
   recargo : CentUF
+  /-- Campo histórico del subtotal de estas tres partidas. -/
   totalCentUF : CentUF
   referencias : List ReferenciaBCN
   deriving Repr, DecidableEq, BEq
 
+/-- Subtotal de indemnizaciones. Remuneraciones, feriado y descuentos se liquidan por separado. -/
+def ResultadoFiniquito.subtotalIndemnizacionesCentUF (res : ResultadoFiniquito) : CentUF :=
+  res.totalCentUF
+
 /--
-  Calcula el finiquito laboral completo en centésimos de UF conforme a los
-  Arts. 162, 163, 168 y 172 del Código del Trabajo (`idNorma := 207436`).
+  Calcula las indemnizaciones de los Arts. 162, 163, 168 y 172 del Código del Trabajo.
+  Las causales de despido de este escenario suponen la declaración judicial de improcedencia.
 -/
 def calcularFiniquitoCentUF
     (causal : CausalTermino)
@@ -145,7 +150,7 @@ theorem contrato_pre_1981_sin_tope_11 :
   decide
 
 /--
-  6. Caso exacto de finiquito (120,00 UF, 14 años, Art. 161 improcedente, sin aviso previo):
+  6. Subtotal de indemnizaciones (120,00 UF, 14 años, Art. 161 improcedente, sin aviso previo):
      9000 * 11 + 9000 + (9000 * 11) * 30 / 100 = 99000 + 9000 + 29700 = 137700 CentUF (1377,00 UF).
 -/
 theorem finiquito_ejemplo_120uf_14anios_art161 :
@@ -161,7 +166,7 @@ theorem finiquito_ejemplo_120uf_14anios_art161 :
 /-- 7. La renuncia voluntaria no devenga indemnización por años, aviso previo ni recargo. -/
 theorem renuncia_sin_indemnizacion
     (sueldo anios meses : Nat) (tope sinAviso : Bool) :
-    (calcularFiniquitoCentUF .renuncia sueldo anios meses tope sinAviso).totalCentUF = 0 := by
+    (calcularFiniquitoCentUF .renuncia sueldo anios meses tope sinAviso).subtotalIndemnizacionesCentUF = 0 := by
   rfl
 
 /-- 8. Art. 163 inc. 1° CT: Menos de 1 año de vigencia (e.g., 0 años y 7 meses) no devenga años de servicio. -/

@@ -85,6 +85,15 @@ def run_js_batch(payload: list[dict]) -> list[dict]:
 
 
 def main() -> int:
+    # Regressions for the public CLI must also hold independently of the JS comparison.
+    for compra, meses in [("2021-12-24", 3), ("2022-03-23", 3), ("2022-03-24", 6)]:
+        vigente = run_lean(["vigencia", "--regla", "ley19496-art21", "--fecha-hecho", compra, "--json"])
+        assert vigente["estado"] == "vigente" and vigente["valor"] == f"{meses} meses", vigente
+    renuncia = run_lean(["finiquito", "--causal", "renuncia", "--sueldo-uf", "50", "--anios", "5", "--json"])
+    assert renuncia["subtotal_indemnizaciones_cent_uf"] == renuncia["total_cent_uf"] == 0
+    assert renuncia["subtotal_indemnizaciones_uf"] == renuncia["total_uf"] == 0
+    assert "feriado legal o proporcional" in renuncia["alcance"]
+
     rng = random.Random(20260918)
     vectors: list[tuple[dict, list[str]]] = []
 
@@ -100,7 +109,7 @@ def main() -> int:
     # 2. 350 vectores Plazos Chilenos (2020–2030)
     regimenes = ["corridos", "cpp", "judicial", "admin", "tributario", "migracion"]
     notifs = ["directa", "carta-admin", "carta-sii"]
-    regiones = ["nacional", "arica", "nuble", "bancario"]
+    regiones = ["nacional", "arica", "chillan", "chillan-viejo", "resto-nuble", "bancario"]
     edge_dates = ["2024-09-17", "2030-09-17", "2022-12-30", "2026-09-14", "2024-02-28", "2026-12-30", "2027-06-04"]
     for i in range(350):
         reg = rng.choice(regimenes)

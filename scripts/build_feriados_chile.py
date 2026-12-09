@@ -10,7 +10,7 @@ Incluye:
 - Día de las Iglesias Evangélicas (Ley N° 20.299: traslado martes/miércoles al viernes)
 - Día Nacional de los Pueblos Indígenas (Ley N° 21.357: solsticio de invierno 2021–2030)
 - Feriados adicionales de Fiestas Patrias (Ley N° 20.215 y Ley N° 21.482)
-- Feriados regionales (7-Jun Arica y Parinacota Ley 20.663; 20-Ago Chillán/Ñuble Ley 20.678)
+- Feriados territoriales (7-Jun Arica y Parinacota Ley 20.663; 20-Ago Chillán y Chillán Viejo Ley 20.768)
 - Feriado bancario (31-Dic, Art. 38 Ley General de Bancos)
 
 Uso:
@@ -92,7 +92,7 @@ def build_holidays_for_year(year: int) -> list[dict[str, Any]]:
                 "mes": d.month,
                 "dia": d.day,
                 "nombre": nombre,
-                "ambito": ambito,  # nacional | regionalArica | regionalNuble | bancario
+                "ambito": ambito,  # nacional | regionalArica | chillanYChillanViejo | bancario
                 "ley": ley,
                 "irrenunciable": irrenunciable,
             }
@@ -144,7 +144,7 @@ def build_holidays_for_year(year: int) -> list[dict[str, Any]]:
 
     # Regionales
     add(dt.date(year, 6, 7), "Asalto y Toma del Morro de Arica (Arica y Parinacota)", "regionalArica", "Ley 20.663")
-    add(dt.date(year, 8, 20), "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", "regionalNuble", "Ley 20.678")
+    add(dt.date(year, 8, 20), "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", "chillanYChillanViejo", "Ley 20.768")
 
     # Bancario
     add(dt.date(year, 12, 31), "Feriado Bancario", "bancario", "DFL 3 Art. 38 LGB")
@@ -159,8 +159,8 @@ def generate_lean_module(holidays: list[dict[str, Any]], start_year: int, end_ye
         "/-",
         "  Kernel/FeriadosChileData.lean",
         f"  Tabla oficial de feriados de Chile ({start_year}–{end_year}) generada por `scripts/build_feriados_chile.py`.",
-        "  Incluye feriados nacionales (Ley 2.977, 19.668, 20.299, 21.357, 20.215), regionales",
-        "  (Ley 20.663 Arica, Ley 20.678 Chillán/Ñuble) y feriado bancario (Art. 38 LGB).",
+        "  Incluye feriados nacionales (Ley 2.977, 19.668, 20.299, 21.357, 20.215), territoriales",
+        "  (Ley 20.663 Arica y Parinacota, Ley 20.768 Chillán y Chillán Viejo) y feriado bancario (Art. 38 LGB).",
         "-/",
         "",
         "import LeyChilena.Kernel.TiposBasicos",
@@ -171,7 +171,7 @@ def generate_lean_module(holidays: list[dict[str, Any]], start_year: int, end_ye
         "inductive AmbitoFeriado where",
         "  | nacional",
         "  | regionalArica",
-        "  | regionalNuble",
+        "  | chillanYChillanViejo",
         "  | bancario",
         "  deriving Repr, DecidableEq, BEq",
         "",

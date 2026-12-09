@@ -6,6 +6,7 @@
 > - **CPC Art. 66** (`idNorma: 22740`): Los términos de días se entienden suspendidos durante los feriados (sábado es hábil; excluye domingos y feriados legales).
 > - **Ley N° 19.880 Art. 25 / CT Art. 10 inc. 3°** (`idNorma: 210676` / `6374`): Días hábiles administrativos y tributarios (inhábiles los sábados, domingos y festivos), con prórroga al día hábil siguiente y presunción de notificación por carta certificada (+3 días hábiles administrativos, Art. 46 inc. 2°).
 > - **Ley N° 21.325 Art. 141** (`idNorma: 1158549`): Recurso de reclamación contra medida de expulsión en **10 días corridos**, excluyendo la vía de la Ley N° 19.880.
+> - El calendario que proporciona `es_feriado` aplica el 20 de agosto en las comunas de Chillán y Chillán Viejo. [Ley N° 20.768, artículo único](https://www.bcn.cl/leychile/navegar?idNorma=1065534).
 
 ---
 

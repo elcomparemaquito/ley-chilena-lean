@@ -173,22 +173,22 @@ def reglasHistoricas : Array ReglaTemporal := #[
     valorParametro := "diario CMF + 3,5%"
     valorNumerico := none },
 
-  -- Ley N° 19.496 Art. 21: garantía legal 3 meses -> 6 meses (Ley N° 21.398)
+  -- Para la garantía general, fechaHecho es la fecha de compra. El plazo corre desde la recepción.
   { idRegla := "ley19496-art21"
     referencia := { idNorma := some 1160403, nombreNorma := "Ley N° 19.496 (Protección de los Derechos de los Consumidores)", articulo := "21", jerarquia := .leyOrdinaria }
     intervalo :=
       { fechaPromulgacion := { anio := 1997, mes := 3, dia := 7 }
         vigenciaDesde := { anio := 1997, mes := 6, dia := 5 }
-        vigenciaHasta := some { anio := 2021, mes := 12, dia := 23 } }
+        vigenciaHasta := some { anio := 2022, mes := 3, dia := 23 } }
     valorParametro := "3 meses"
     valorNumerico := some 3 },
   { idRegla := "ley19496-art21"
     referencia := { idNorma := some 1160403, nombreNorma := "Ley N° 19.496 (Protección de los Derechos de los Consumidores)", articulo := "21", jerarquia := .leyOrdinaria }
     intervalo :=
-      { fechaPromulgacion := { anio := 2021, mes := 12, dia := 24 }
-        vigenciaDesde := { anio := 2021, mes := 12, dia := 24 }
+      { fechaPromulgacion := { anio := 2021, mes := 12, dia := 13 }
+        vigenciaDesde := { anio := 2022, mes := 3, dia := 24 }
         vigenciaHasta := none
-        normaModificatoria := some "Ley N° 21.398" }
+        normaModificatoria := some "Ley N° 21.398, art. quinto transitorio" }
     valorParametro := "6 meses"
     valorNumerico := some 6 }
 ]

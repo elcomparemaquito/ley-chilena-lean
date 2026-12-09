@@ -11,7 +11,7 @@ from typing import Any
 
 ALLOWED_REGIMENES = ("corridos", "cpp", "judicial", "admin", "tributario", "migracion")
 ALLOWED_NOTIFICACIONES = ("directa", "carta-admin", "carta-sii")
-ALLOWED_REGIONES = ("nacional", "arica", "nuble", "bancario")
+ALLOWED_REGIONES = ("nacional", "arica", "chillan", "chillan-viejo", "resto-nuble", "bancario")
 ALLOWED_MATERIAS = ("civil", "comercial", "laboral", "tributario", "penal", "cambiaria")
 
 

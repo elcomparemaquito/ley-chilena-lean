@@ -77,12 +77,14 @@ theorem ct_art53_antes_y_despues_ley21713 :
       (fun (_, r) => r.valorParametro) = some "diario CMF + 3,5%" := by
   native_decide
 
-/-- 8. Ley 19.496 Art. 21: garantía legal de 3 meses antes de 2021-12-24 y 6 meses desde Ley 21.398. -/
+/-- 8. Garantía legal general según fecha de compra, Ley 21.398 art. quinto transitorio. -/
 theorem ley19496_art21_garantia_3_a_6_meses :
-    (evaluarReglaHistorica "ley19496-art21" { anio := 2021, mes := 12, dia := 23 }).map
+    (evaluarReglaHistorica "ley19496-art21" { anio := 2021, mes := 12, dia := 24 }).map
+      (fun (_, r) => r.valorNumerico) = some (some 3) ∧
+    (evaluarReglaHistorica "ley19496-art21" { anio := 2022, mes := 3, dia := 23 }).map
       (fun (est, r) => (est, r.valorParametro, r.valorNumerico)) =
       some (.vigente, "3 meses", some 3) ∧
-    (evaluarReglaHistorica "ley19496-art21" { anio := 2021, mes := 12, dia := 24 }).map
+    (evaluarReglaHistorica "ley19496-art21" { anio := 2022, mes := 3, dia := 24 }).map
       (fun (est, r) => (est, r.valorParametro, r.valorNumerico)) =
       some (.vigente, "6 meses", some 6) := by
   native_decide

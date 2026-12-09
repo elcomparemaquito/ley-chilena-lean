@@ -36,6 +36,7 @@ jobs:
         run: |
           python3 scripts/compile_catala_web.py
           node web/tests/test_web_engine.mjs
+          node --test web/tests/test_revisor_finiquito.mjs
 
       - name: Run MCP server tests
         run: python3 -m unittest discover -s mcp/tests -v

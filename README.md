@@ -13,10 +13,10 @@ Infraestructura abierta para la **formalización, verificación deductiva, higie
 | **Módulos Lean 4 compilados** | **`151` módulos** bajo `LeyChilena/` (`153` archivos `.lean` con `LeyChilena.lean` y `Main.lean`), **`0 sorry` y `0 axiom`** | `lake build && lake build leychilena` |
 | **Cobertura Nivel B sellada (SHA-256)** | **`313` artículos críticos** sellados criptográficamente contra XML oficial BCN + **`6.623` `idNormas`** indexados (`15` reglas anti-deriva, `0` deriva) | `python scripts/audit_drift.py --ci` |
 | **Cobertura Nivel A (Catálogo Nacional)** | Constitución, **14 Códigos de la República**, **90 leyes citadas** (`8.768` arts. en 12 cuerpos nucleares) y manifiesto sharded de **`22.811` normas** | `lake --file lakefile.sharded.toml build LeyChilena_Shard_000` |
-| **Benchmark Ciego Jurisprudencial** | **`110 / 110` (`100,0%`)** sobre criterios reales de **CS (`35`), SII (`30`), CGR (`25`) y TC (`20`)** + **`29 / 29` (`100,0%`)** en precondiciones abiertas | `python scripts/run_blind_benchmark.py` |
+| **Pruebas de regresión** | **110 escenarios** agrupados como CS (35), SII (30), CGR (24), TC (18) y normativa (3). En 29 fichas se declaran precondiciones. | `python scripts/run_blind_benchmark.py` |
 | **Paridad Diferencial Lean 4 ↔ Catala/JS** | **`1.000 / 1.000` vectores** idénticos (`0` discrepancias entre binario Lean 4 y motor Web/Catala) | `python scripts/test_differential.py` |
-| **Calendario Oficial y Vigencia *Point-in-Time*** | **`215` feriados oficiales de Chile (2020–2030)** (nacionales, Art. 35 ter CT, Ley 20.983, regionales Arica/Ñuble, bancario 31-Dic) y **`54 / 54` tests CLI** | `python scripts/test_cli_plazos.py` |
-| **Servidor MCP (`ley-chilena-mcp`) y Web** | **`17 / 17` tests MCP** JSON-RPC 2.0 (`stdio`) y **`8 / 8` tests Web** estáticos en verde | `python -m unittest discover -s mcp/tests` / `node web/tests/test_web_engine.mjs` |
+| **Calendario y vigencia** | 215 feriados en el catálogo 2020–2030 y 57 escenarios de CLI. Para Ñuble se distingue Chillán, Chillán Viejo y las demás comunas. | `python scripts/test_cli_plazos.py` |
+| **Servidor MCP y web** | 18 pruebas MCP, una de ellas requiere el corpus local opcional. 18 pruebas web, incluidas 8 del revisor de finiquitos. | `python -m unittest discover -s mcp/tests` / `node --test web/tests/test_web_engine.mjs web/tests/test_revisor_finiquito.mjs` |
 
 ---
 
@@ -102,7 +102,7 @@ Todos estos casos están demostrados formalmente en `LeyChilena/Analisis/*.lean`
    - El **Art. 53 de la Ley N° 19.880** (invalidación administrativa) fue reducido de **2 años a 1 año** por el `Art. 4 de la Ley N° 21.850` (`DO 2026-10-17`), acentuando la asimetría frente a los **3 y 6 años** del SII (`CT Art. 200`) y al silencio negativo fiscal (`Art. 65 Ley 19.880`).
    - La nueva **Ley N° 21.719 de Datos Personales** se encuentra en **vacancia legal hasta el `2027-10-15`** (prorrogada por la `Ley N° 21.855`), manteniéndose hoy plenamente vigente el *habeas data* civil de **2 días hábiles** del **Art. 16 de la Ley N° 19.628** (en superposición práctica con el amparo de transparencia de `20 + 15 días hábiles` de la `Ley N° 20.285` ante órganos públicos).
 3. **Arbitraje de Tramos en Global Complementario (*Income Splitting* en `120 UTA`):** Bajo el `Art. 52 DL 824 (LIR)`, `120 UTA` en 1 persona pagan **`18,68 UTA`** (marginal `30,4%`), mientras divididas entre 4 socios reales de `30 UTA` pagan **`2,64 UTA`** (marginal `4,0%`, ahorro de `16,04 UTA` / `85,9%`). El modelo formaliza a la vez los **4 muros legales reales** que sancionan el fraccionamiento artificial: **Norma General Antielusión (`NGA, Arts. 4 bis–quinquies CT`)**, **retiros desproporcionados gravados con impuesto único del `40%` (`Art. 14 A N° 9 / Art. 21 LIR`)**, ejercicio efectivo de todos los socios en **sociedades de profesionales (`Art. 42 N° 2 LIR`)** y reglas de **cónyuges (`Art. 53 LIR`)**.
-4. **Finiquito Laboral, Efectos Acantilado y Topes Legales (`1.377,00 UF`):** Para un sueldo de `120 UF`, `14 años` de servicio, despido improcedente por `Art. 161` y `sin aviso previo`, el doble recorte legal de **`90,00 UF` (`Art. 172 CT`)** y **`11 años / 330 días` (`Art. 163 CT`, salvo contratos previos al `14-ago-1981`)** más mes de aviso (`90 UF`) y recargo del `30%` (`297 UF`, `Art. 168 a)`) arroja exactamente **`1.377,00 UF`** (`137.700 CentUF`). Modela también el piso mínimo de `>= 1 año`, la fracción estricta `> 6 meses` (`3a 6m → 3a` vs. `3a 7m → 4a`), recargos del `30%` al `100%`, el salto de caducidad `60 → 90 días hábiles` con reclamo en la Inspección y la nulidad por cotizaciones impagas (*Ley Bustos*, `Art. 162 CT`).
+4. **Subtotal de indemnizaciones, Efectos Acantilado y Topes Legales (`1.377,00 UF`):** Para un sueldo de `120 UF`, `14 años` de servicio, despido improcedente por `Art. 161` y `sin aviso previo`, el doble recorte legal de **`90,00 UF` (`Art. 172 CT`)** y **`11 años / 330 días` (`Art. 163 CT`, salvo contratos previos al `14-ago-1981`)** más mes de aviso (`90 UF`) y recargo del `30%` (`297 UF`, `Art. 168 a)`) arroja exactamente **`1.377,00 UF`** (`137.700 CentUF`). Modela también el piso mínimo de `>= 1 año`, la fracción estricta `> 6 meses` (`3a 6m → 3a` vs. `3a 7m → 4a`), recargos del `30%` al `100%`, el salto de caducidad `60 → 90 días hábiles` con reclamo en la Inspección y la nulidad por cotizaciones impagas (*Ley Bustos*, `Art. 162 CT`).
 5. ***Linting* Legislativo de Boletines del Congreso (`Boletín 16999-07`):** Simulación formal de indicaciones parlamentarias y del Ejecutivo que atrapa antes de votar `referenciaColgante` (citar un inciso derogado por una indicación previa o un `idNorma` inexistente), `contradiccion` (mezclar `diasHabilesAdmin` y `diasCorridos` en el mismo artículo) y `designacionDuplicada` (dos indicaciones insertando el numeral `"1°"` en el Art. 53).
 6. **La Trampa Tributaria del Pago sin Reclamo (`CT Art. 126 N° 2` vs. `Art. 124 inc. 3°`):** Pagar una liquidación o giro cierra la vía administrativa de devolución de 3 años del `Art. 126` (salvo *error manifiesto* aritmético/ostensible), pero si el pago se realiza **dentro de los 90 días hábiles** (`Art. 24 inc. 3°`), el **`Art. 124 inc. 3° CT` amplía a `1 año` el reclamo judicial ante el TTA**, deteniendo además el nuevo **interés penal diario CMF + 3,5%** instaurado por la **`Ley N° 21.713`** desde el `2025-01-01`.
 7. **Fractura Interna en Migración (`Ley N° 21.325`):** Dentro de la misma ley, las sanciones migratorias menores admiten recursos administrativos en **días hábiles administrativos** (`Arts. 139 y 179` → `Ley 19.880 Art. 25`), pero la **expulsión** queda excluida de la vía administrativa y encerrada en un reclamo judicial de apenas **`10 días corridos`** ante la Corte de Apelaciones (`Art. 141`, con efecto suspensivo y deber de ponderar arraigo familiar `Art. 129`, sin perjuicio del Amparo Constitucional del `Art. 21 CPR`).
@@ -115,14 +115,15 @@ Todos estos casos están demostrados formalmente en `LeyChilena/Analisis/*.lean`
 
 ## Benchmark Ciego Jurisprudencial y Administrativo (`110 / 110 = 100,0%`)
 
-El dataset [`benchmarks/casos_ciegos_v1.json`](benchmarks/casos_ciegos_v1.json) evalúa en vivo el binario compilado de Lean 4 y el motor Catala/JS contra **110 casos documentados** de las cuatro principales instituciones jurídicas del país (ver reporte completo en **[`docs/reporte-benchmark-v1.md`](docs/reporte-benchmark-v1.md)**):
+El evaluador compara los resultados del CLI y del motor web con las salidas esperadas de 110 escenarios. Las etiquetas institucionales son las del conjunto de ejemplos. Las regresiones normativas se cuentan aparte. [Casos](benchmarks/casos_ciegos_v1.json) · [Informe](docs/reporte-benchmark-v1.md)
 
 | Institución | Casos | Precisión | Materias Evaluadas |
 |---|---|---|---|
 | **Corte Suprema (CS)** | `35` | **`35 / 35` (`100,0%`)** | Unificación Art. 510 CT (24m vs. 6m), Finiquitos Arts. 162/163/168/172 y pre-1981, TTA sábado hábil (Art. 66 CPC), Pagaré Ley 18.092 vs. CCom Art. 822 vs. CC Art. 2520, Prórroga CPP Art. 14 y Expulsión Art. 141 Ley 21.325 |
 | **Servicio de Impuestos Internos (SII)** | `30` | **`30 / 30` (`100,0%`)** | Escala IGC Art. 52 (8 tramos) y autoridades Art. 52 bis b), *Income splitting* + NGA / Art. 14 A N° 9 / Soc. Profesionales / Art. 53 LIR, Plazos Art. 10 y Carta Art. 11 CT, Interés diario Ley 21.713, RAV Art. 123 bis, Reclamo 1 año Art. 124 inc. 3°, Art. 126 N° 2 y Art. 200 CT |
-| **Contraloría General de la República (CGR)** | `25` | **`25 / 25` (`100,0%`)** | Ley 19.880 (cómputo Art. 25, carta certificada Art. 46, invalidación 1 año post-Ley 21.850 Art. 53, silencio Arts. 64–65), Transparencia Ley 20.285, Compras Públicas Ley 21.634, Feriados regionales (Arica/Ñuble), bancario Art. 38 LGB, Art. 35 ter CT y Ley 20.983 |
-| **Tribunal Constitucional (TC)** | `20` | **`20 / 20` (`100,0%`)** | Vigencias *point-in-time* y vacancias legales (Leyes 21.850, 21.719/21.855, gradualidad 40h Ley 21.561, Ley 21.634, Ley 21.713, Ley 21.398) y parámetros objetivos con precondiciones abiertas en requerimientos de inaplicabilidad (Art. 93 N° 6 CPR) |
+| **Contraloría General de la República (CGR)** | `24` | **`24 / 24` (`100,0%`)** | Ley 19.880 (cómputo Art. 25, carta certificada Art. 46, invalidación 1 año post-Ley 21.850 Art. 53, silencio Arts. 64–65), Transparencia Ley 20.285, Compras Públicas Ley 21.634, Feriados territoriales (Arica y Parinacota), bancario Art. 38 LGB, Art. 35 ter CT y Ley 20.983 |
+| **Tribunal Constitucional (TC)** | `18` | **`18 / 18` (`100,0%`)** | Vigencias *point-in-time* y vacancias legales (Leyes 21.850, 21.719/21.855, gradualidad 40h Ley 21.561, Ley 21.634, Ley 21.713) y parámetros objetivos con precondiciones abiertas en requerimientos de inaplicabilidad (Art. 93 N° 6 CPR) |
+| **Normativa** | `3` | `3 / 3` | Garantía legal en las fechas de transición y feriado comunal de Chillán y Chillán Viejo. |
 | **Total Global** | **`110`** | **`110 / 110` (`100,0%`)** | **Explicitud de Precondiciones Abiertas: `29 / 29` (`100,0%`)** |
 
 ---
@@ -144,12 +145,13 @@ lake exe leychilena prescripcion --materia laboral --meses 18 --derecho-minimo-l
 lake exe leychilena prescripcion --materia civil --meses 72 --acreedor-incapaz --json
 lake exe leychilena prescripcion --materia cambiaria --meses 12 --json
 
-# 4. Finiquito laboral exacto en CentUF (Arts. 162, 163, 168 y 172 CT)
+# 4. Subtotal de indemnizaciones en centésimos de UF (arts. 162, 163, 168 y 172 CT)
 lake exe leychilena finiquito --causal art161 --sueldo-uf 120 --anios 14 --sin-aviso --json
 
 # 5. Vigencia normativa Point-in-Time y vacancia legal (--fecha-hecho YYYY-MM-DD)
 lake exe leychilena vigencia --regla ley19880-art53 --fecha-hecho 2026-11-01 --json
 lake exe leychilena vigencia --regla ley21719-datos --fecha-hecho 2026-12-08 --json
+lake exe leychilena vigencia --regla ley19496-art21 --fecha-hecho 2022-03-24 --json
 
 # 6. Silencio administrativo positivo vs. negativo fiscal (Ley 19.880 Arts. 64–65)
 lake exe leychilena silencio-admin --patrimonio-fiscal --json
@@ -161,6 +163,10 @@ lake exe leychilena auditar-boletin --corregido --json
 # 8. Auditoría estructural completa de los 12 cuerpos normativos nucleares (8.768 artículos)
 lake exe leychilena auditar --json
 ```
+
+`finiquito` calcula años de servicio, aviso previo y eventual recargo judicial. En la salida CLI, `subtotal_indemnizaciones_uf` y `subtotal_indemnizaciones_cent_uf` identifican este subtotal. Los campos históricos `total_uf` y `total_cent_uf` conservan los mismos valores. El motor web ofrece el subtotal en UF y pesos, con alias históricos `total_uf` y `total_clp`. El feriado pendiente, las remuneraciones, otros pactos y los descuentos se liquidan aparte, incluso al renunciar.
+
+En la consulta `ley19496-art21`, usa la fecha de compra en `--fecha-hecho`. El plazo general de garantía se cuenta desde la recepción del producto. En compras del 23 de marzo de 2022 rigen tres meses y desde el día 24 rigen seis meses. [Ley 21.398, art. quinto transitorio](https://www.bcn.cl/leychile/Navegar?idNorma=1170464&idParte=10296206&idVersion=2021-12-24) · [SERNAC](https://www.sernac.cl/604/w3-article-64993.html)
 
 #### Ejemplo de Salida Real — Hermenéutica Explícita + Cuestiones Críticas de Walton (`prescripcion`):
 ```json
@@ -206,7 +212,11 @@ lake exe leychilena auditar --json
 Conecta asistentes como Claude Desktop, Cursor o Antigravity por `stdio` (JSON-RPC 2.0) para eliminar alucinaciones normativas y aritméticas mediante 5 herramientas verificadas (`calcular_plazo`, `simular_igc`, `auditar_prescripcion`, `verificar_vigencia` y `consultar_norma_bcn`), devolviendo citas canónicas a BCN, hashes SHA-256, `justificacion_interna`, `eleccion_hermeneutica` y `cuestiones_criticas_walton`. Ver **[`mcp/README.md`](mcp/README.md)**.
 
 ### 3. Calculadoras Web 100% Client-Side (`web/index.html`)
-Interfaz estática sin backend ni envío de datos sensibles de clientes a terceros: calcula Plazos Chilenos (2020–2030), IGC (Art. 52 y Art. 52 bis) y Finiquito Laboral emitiendo **Certificados de Explicabilidad** con enlaces directos a Ley Chile y separación visual entre Justificación Interna, Elección Hermenéutica y Cuestiones Críticas de Walton.
+Interfaz estática sin backend ni envío de datos sensibles de clientes a terceros: calcula Plazos Chilenos (2020–2030), IGC (Art. 52 y Art. 52 bis) y el subtotal de indemnizaciones por término de contrato emitiendo **Certificados de Explicabilidad** con enlaces directos a Ley Chile y separación visual entre Justificación Interna, Elección Hermenéutica y Cuestiones Críticas de Walton.
+
+### 4. Revisor de finiquito por concepto
+
+Abre [el revisor](web/revisor-finiquito.html) desde la copia local del repositorio con tu navegador. Funciona sin servidor. Transcribe cada partida de la propuesta en pesos, contrástala con un respaldo independiente y comprueba que los haberes menos los descuentos coincidan con el líquido declarado. Incluye ejemplos ficticios de renuncia y necesidades de la empresa. [Guía de revisión y modelos consultados](docs/revisor-finiquito.md).
 
 ---
 
@@ -224,8 +234,8 @@ ley-chilena-lean/
 │   └── LintBoletines/     # AstIndicacion, SimuladorBoletin y CasosBoletines (CBO Lógico)
 ├── catala/                # Especificaciones literarias en Catala (IGC, Finiquito, Plazos)
 ├── web/                   # Calculadoras web estáticas client-side y tests (test_web_engine.mjs)
-├── mcp/                   # Paquete Python ley-chilena-mcp (JSON-RPC 2.0 stdio) y 17 tests unitarios
-├── benchmarks/            # Dataset casos_ciegos_v1.json (110 casos CS, TC, CGR, SII)
+├── mcp/                   # Paquete Python ley-chilena-mcp y pruebas de integración
+├── benchmarks/            # 110 escenarios de CS, TC, CGR, SII y normativa
 ├── data/                  # bcn_hashes.json (313 arts. SHA-256), feriados_chile.json, vigencias_historicas.json, ejemplos_boletines/
 ├── scripts/               # audit_drift.py, radar_diario_oficial.py, test_differential.py, run_blind_benchmark.py, parse_boletin.py
 ├── docs/                  # Tratados jurídicos, filosofía del sistema, auditorías y guía Zero-Lean
@@ -255,14 +265,14 @@ lake build leychilena
 # 2. Auditoría anti-deriva SHA-256 BCN vs. Lean 4 (313 artículos Nivel B, 15 reglas)
 python scripts/audit_drift.py --ci
 
-# 3. Suite de calendario real (215 feriados 2020–2030), vigencias y validación fail-closed (54/54)
+# 3. Calendario, vigencia y validación de entradas (57 escenarios CLI)
 python scripts/test_cli_plazos.py
 
-# 4. Pruebas unitarias e integración del Servidor MCP (17/17)
+# 4. Pruebas unitarias e integración del servidor MCP
 python -m unittest discover -s mcp/tests -v
 
-# 5. Motor Web estático Catala-JS (8/8) y Verificación Diferencial Lean 4 ↔ JS (1.000/1.000)
-node web/tests/test_web_engine.mjs
+# 5. Calculadoras web, revisor de finiquitos y comparación Lean ↔ JS
+node --test web/tests/test_web_engine.mjs web/tests/test_revisor_finiquito.mjs
 python scripts/test_differential.py
 
 # 6. Benchmark Ciego Jurisprudencial CS / SII / CGR / TC (110/110 = 100%)

@@ -78,6 +78,8 @@ body {
   gap: 0.5rem;
 }
 
+.review-link { color: var(--accent); font-weight: 600; font-size: .88rem; }
+
 .tab {
   background: transparent;
   color: var(--muted);

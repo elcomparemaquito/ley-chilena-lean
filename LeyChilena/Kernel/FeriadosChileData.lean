@@ -1,8 +1,8 @@
 /-
   Kernel/FeriadosChileData.lean
   Tabla oficial de feriados de Chile (2020–2030) generada por `scripts/build_feriados_chile.py`.
-  Incluye feriados nacionales (Ley 2.977, 19.668, 20.299, 21.357, 20.215), regionales
-  (Ley 20.663 Arica, Ley 20.678 Chillán/Ñuble) y feriado bancario (Art. 38 LGB).
+  Incluye feriados nacionales (Ley 2.977, 19.668, 20.299, 21.357, 20.215), territoriales
+  (Ley 20.663 Arica y Parinacota, Ley 20.768 Chillán y Chillán Viejo) y feriado bancario (Art. 38 LGB).
 -/
 
 import LeyChilena.Kernel.TiposBasicos
@@ -13,7 +13,7 @@ namespace LeyChilena.Kernel
 inductive AmbitoFeriado where
   | nacional
   | regionalArica
-  | regionalNuble
+  | chillanYChillanViejo
   | bancario
   deriving Repr, DecidableEq, BEq
 
@@ -35,7 +35,7 @@ private def feriadosAnio2020 : Array FeriadoOficial := #[
   { fecha := { anio := 2020, mes := 6, dia := 29 }, nombre := "San Pedro y San Pablo", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2020, mes := 7, dia := 16 }, nombre := "Día de la Virgen del Carmen", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2020, mes := 8, dia := 15 }, nombre := "Asunción de la Virgen", ambito := .nacional, irrenunciable := false },
-  { fecha := { anio := 2020, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .regionalNuble, irrenunciable := false },
+  { fecha := { anio := 2020, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .chillanYChillanViejo, irrenunciable := false },
   { fecha := { anio := 2020, mes := 9, dia := 18 }, nombre := "Independencia Nacional", ambito := .nacional, irrenunciable := true },
   { fecha := { anio := 2020, mes := 9, dia := 19 }, nombre := "Día de las Glorias del Ejército", ambito := .nacional, irrenunciable := true },
   { fecha := { anio := 2020, mes := 10, dia := 12 }, nombre := "Encuentro de Dos Mundos", ambito := .nacional, irrenunciable := false },
@@ -57,7 +57,7 @@ private def feriadosAnio2021 : Array FeriadoOficial := #[
   { fecha := { anio := 2021, mes := 6, dia := 28 }, nombre := "San Pedro y San Pablo", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2021, mes := 7, dia := 16 }, nombre := "Día de la Virgen del Carmen", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2021, mes := 8, dia := 15 }, nombre := "Asunción de la Virgen", ambito := .nacional, irrenunciable := false },
-  { fecha := { anio := 2021, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .regionalNuble, irrenunciable := false },
+  { fecha := { anio := 2021, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .chillanYChillanViejo, irrenunciable := false },
   { fecha := { anio := 2021, mes := 9, dia := 17 }, nombre := "Fiestas Patrias (feriado adicional)", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2021, mes := 9, dia := 18 }, nombre := "Independencia Nacional", ambito := .nacional, irrenunciable := true },
   { fecha := { anio := 2021, mes := 9, dia := 19 }, nombre := "Día de las Glorias del Ejército", ambito := .nacional, irrenunciable := true },
@@ -80,7 +80,7 @@ private def feriadosAnio2022 : Array FeriadoOficial := #[
   { fecha := { anio := 2022, mes := 6, dia := 27 }, nombre := "San Pedro y San Pablo", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2022, mes := 7, dia := 16 }, nombre := "Día de la Virgen del Carmen", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2022, mes := 8, dia := 15 }, nombre := "Asunción de la Virgen", ambito := .nacional, irrenunciable := false },
-  { fecha := { anio := 2022, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .regionalNuble, irrenunciable := false },
+  { fecha := { anio := 2022, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .chillanYChillanViejo, irrenunciable := false },
   { fecha := { anio := 2022, mes := 9, dia := 16 }, nombre := "Fiestas Patrias 2022", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2022, mes := 9, dia := 18 }, nombre := "Independencia Nacional", ambito := .nacional, irrenunciable := true },
   { fecha := { anio := 2022, mes := 9, dia := 19 }, nombre := "Día de las Glorias del Ejército", ambito := .nacional, irrenunciable := true },
@@ -104,7 +104,7 @@ private def feriadosAnio2023 : Array FeriadoOficial := #[
   { fecha := { anio := 2023, mes := 6, dia := 26 }, nombre := "San Pedro y San Pablo", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2023, mes := 7, dia := 16 }, nombre := "Día de la Virgen del Carmen", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2023, mes := 8, dia := 15 }, nombre := "Asunción de la Virgen", ambito := .nacional, irrenunciable := false },
-  { fecha := { anio := 2023, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .regionalNuble, irrenunciable := false },
+  { fecha := { anio := 2023, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .chillanYChillanViejo, irrenunciable := false },
   { fecha := { anio := 2023, mes := 9, dia := 18 }, nombre := "Independencia Nacional", ambito := .nacional, irrenunciable := true },
   { fecha := { anio := 2023, mes := 9, dia := 19 }, nombre := "Día de las Glorias del Ejército", ambito := .nacional, irrenunciable := true },
   { fecha := { anio := 2023, mes := 10, dia := 9 }, nombre := "Encuentro de Dos Mundos", ambito := .nacional, irrenunciable := false },
@@ -126,7 +126,7 @@ private def feriadosAnio2024 : Array FeriadoOficial := #[
   { fecha := { anio := 2024, mes := 6, dia := 29 }, nombre := "San Pedro y San Pablo", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2024, mes := 7, dia := 16 }, nombre := "Día de la Virgen del Carmen", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2024, mes := 8, dia := 15 }, nombre := "Asunción de la Virgen", ambito := .nacional, irrenunciable := false },
-  { fecha := { anio := 2024, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .regionalNuble, irrenunciable := false },
+  { fecha := { anio := 2024, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .chillanYChillanViejo, irrenunciable := false },
   { fecha := { anio := 2024, mes := 9, dia := 18 }, nombre := "Independencia Nacional", ambito := .nacional, irrenunciable := true },
   { fecha := { anio := 2024, mes := 9, dia := 19 }, nombre := "Día de las Glorias del Ejército", ambito := .nacional, irrenunciable := true },
   { fecha := { anio := 2024, mes := 9, dia := 20 }, nombre := "Fiestas Patrias (feriado adicional)", ambito := .nacional, irrenunciable := false },
@@ -149,7 +149,7 @@ private def feriadosAnio2025 : Array FeriadoOficial := #[
   { fecha := { anio := 2025, mes := 6, dia := 29 }, nombre := "San Pedro y San Pablo", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2025, mes := 7, dia := 16 }, nombre := "Día de la Virgen del Carmen", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2025, mes := 8, dia := 15 }, nombre := "Asunción de la Virgen", ambito := .nacional, irrenunciable := false },
-  { fecha := { anio := 2025, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .regionalNuble, irrenunciable := false },
+  { fecha := { anio := 2025, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .chillanYChillanViejo, irrenunciable := false },
   { fecha := { anio := 2025, mes := 9, dia := 18 }, nombre := "Independencia Nacional", ambito := .nacional, irrenunciable := true },
   { fecha := { anio := 2025, mes := 9, dia := 19 }, nombre := "Día de las Glorias del Ejército", ambito := .nacional, irrenunciable := true },
   { fecha := { anio := 2025, mes := 10, dia := 12 }, nombre := "Encuentro de Dos Mundos", ambito := .nacional, irrenunciable := false },
@@ -171,7 +171,7 @@ private def feriadosAnio2026 : Array FeriadoOficial := #[
   { fecha := { anio := 2026, mes := 6, dia := 29 }, nombre := "San Pedro y San Pablo", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2026, mes := 7, dia := 16 }, nombre := "Día de la Virgen del Carmen", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2026, mes := 8, dia := 15 }, nombre := "Asunción de la Virgen", ambito := .nacional, irrenunciable := false },
-  { fecha := { anio := 2026, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .regionalNuble, irrenunciable := false },
+  { fecha := { anio := 2026, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .chillanYChillanViejo, irrenunciable := false },
   { fecha := { anio := 2026, mes := 9, dia := 18 }, nombre := "Independencia Nacional", ambito := .nacional, irrenunciable := true },
   { fecha := { anio := 2026, mes := 9, dia := 19 }, nombre := "Día de las Glorias del Ejército", ambito := .nacional, irrenunciable := true },
   { fecha := { anio := 2026, mes := 10, dia := 12 }, nombre := "Encuentro de Dos Mundos", ambito := .nacional, irrenunciable := false },
@@ -193,7 +193,7 @@ private def feriadosAnio2027 : Array FeriadoOficial := #[
   { fecha := { anio := 2027, mes := 6, dia := 28 }, nombre := "San Pedro y San Pablo", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2027, mes := 7, dia := 16 }, nombre := "Día de la Virgen del Carmen", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2027, mes := 8, dia := 15 }, nombre := "Asunción de la Virgen", ambito := .nacional, irrenunciable := false },
-  { fecha := { anio := 2027, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .regionalNuble, irrenunciable := false },
+  { fecha := { anio := 2027, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .chillanYChillanViejo, irrenunciable := false },
   { fecha := { anio := 2027, mes := 9, dia := 17 }, nombre := "Fiestas Patrias (feriado adicional)", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2027, mes := 9, dia := 18 }, nombre := "Independencia Nacional", ambito := .nacional, irrenunciable := true },
   { fecha := { anio := 2027, mes := 9, dia := 19 }, nombre := "Día de las Glorias del Ejército", ambito := .nacional, irrenunciable := true },
@@ -216,7 +216,7 @@ private def feriadosAnio2028 : Array FeriadoOficial := #[
   { fecha := { anio := 2028, mes := 6, dia := 26 }, nombre := "San Pedro y San Pablo", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2028, mes := 7, dia := 16 }, nombre := "Día de la Virgen del Carmen", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2028, mes := 8, dia := 15 }, nombre := "Asunción de la Virgen", ambito := .nacional, irrenunciable := false },
-  { fecha := { anio := 2028, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .regionalNuble, irrenunciable := false },
+  { fecha := { anio := 2028, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .chillanYChillanViejo, irrenunciable := false },
   { fecha := { anio := 2028, mes := 9, dia := 18 }, nombre := "Independencia Nacional", ambito := .nacional, irrenunciable := true },
   { fecha := { anio := 2028, mes := 9, dia := 19 }, nombre := "Día de las Glorias del Ejército", ambito := .nacional, irrenunciable := true },
   { fecha := { anio := 2028, mes := 10, dia := 9 }, nombre := "Encuentro de Dos Mundos", ambito := .nacional, irrenunciable := false },
@@ -238,7 +238,7 @@ private def feriadosAnio2029 : Array FeriadoOficial := #[
   { fecha := { anio := 2029, mes := 7, dia := 2 }, nombre := "San Pedro y San Pablo", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2029, mes := 7, dia := 16 }, nombre := "Día de la Virgen del Carmen", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2029, mes := 8, dia := 15 }, nombre := "Asunción de la Virgen", ambito := .nacional, irrenunciable := false },
-  { fecha := { anio := 2029, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .regionalNuble, irrenunciable := false },
+  { fecha := { anio := 2029, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .chillanYChillanViejo, irrenunciable := false },
   { fecha := { anio := 2029, mes := 9, dia := 17 }, nombre := "Fiestas Patrias (feriado adicional)", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2029, mes := 9, dia := 18 }, nombre := "Independencia Nacional", ambito := .nacional, irrenunciable := true },
   { fecha := { anio := 2029, mes := 9, dia := 19 }, nombre := "Día de las Glorias del Ejército", ambito := .nacional, irrenunciable := true },
@@ -261,7 +261,7 @@ private def feriadosAnio2030 : Array FeriadoOficial := #[
   { fecha := { anio := 2030, mes := 6, dia := 29 }, nombre := "San Pedro y San Pablo", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2030, mes := 7, dia := 16 }, nombre := "Día de la Virgen del Carmen", ambito := .nacional, irrenunciable := false },
   { fecha := { anio := 2030, mes := 8, dia := 15 }, nombre := "Asunción de la Virgen", ambito := .nacional, irrenunciable := false },
-  { fecha := { anio := 2030, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .regionalNuble, irrenunciable := false },
+  { fecha := { anio := 2030, mes := 8, dia := 20 }, nombre := "Natalicio del Libertador Bernardo O'Higgins (Chillán y Chillán Viejo)", ambito := .chillanYChillanViejo, irrenunciable := false },
   { fecha := { anio := 2030, mes := 9, dia := 18 }, nombre := "Independencia Nacional", ambito := .nacional, irrenunciable := true },
   { fecha := { anio := 2030, mes := 9, dia := 19 }, nombre := "Día de las Glorias del Ejército", ambito := .nacional, irrenunciable := true },
   { fecha := { anio := 2030, mes := 9, dia := 20 }, nombre := "Fiestas Patrias (feriado adicional)", ambito := .nacional, irrenunciable := false },

@@ -134,7 +134,7 @@ function runFiniquito() {
     });
     renderOutput(
       [
-        { label: "Total Finiquito", value: `${res.total_uf.toFixed(2)} UF` },
+        { label: "Subtotal de indemnizaciones", value: `${res.subtotal_indemnizaciones_uf.toFixed(2)} UF` },
         { label: "Años Art. 163", value: `${res.anios_computables} años` },
         { label: "Aviso previo", value: `${res.aviso_previo_uf.toFixed(2)} UF` },
         { label: "Recargo Art. 168", value: `${res.recargo_uf.toFixed(2)} UF (${res.recargo_porcentaje}%)` },

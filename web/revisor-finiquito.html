@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revisor de finiquito · Ley Chilena Formal</title>
+  <link rel="stylesheet" href="./revisor-finiquito.css">
+  <script defer src="./engine/revisor-finiquito.js"></script>
+  <script defer src="./revisor-finiquito-ui.js"></script>
+</head>
+<body>
+  <header><div class="wrap nav"><a href="./index.html">← Ley Chilena Formal</a><a href="#fuentes">Modelos y fuentes</a></div></header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Revisor de finiquito</h1>
+      <p>Compara la propuesta del empleador con tus liquidaciones, contrato y registro de vacaciones. Todos los montos se revisan en pesos chilenos, en este navegador.</p>
+      <a href="?ejemplo=renuncia" target="_blank" rel="noopener">Abrir ejemplo de renuncia ↗</a>
+      <a href="?ejemplo=despido" target="_blank" rel="noopener">Abrir ejemplo por necesidades de la empresa ↗</a>
+    </div>
+    <noscript>Activa JavaScript para calcular las diferencias.</noscript>
+    <p id="aviso-ejemplo" class="callout" hidden></p>
+    <section aria-labelledby="contexto-titulo">
+      <h2 id="contexto-titulo">Antecedentes de la propuesta</h2>
+      <div class="field"><label for="causal">Causal indicada en la carta o el finiquito</label>
+      <select id="causal">
+        <option value="">Seleccionar causal</option><option value="renuncia">Renuncia voluntaria</option>
+        <option value="mutuo">Mutuo acuerdo</option><option value="art161">Necesidades de la empresa</option>
+        <option value="plazo">Vencimiento del plazo</option><option value="obra">Conclusión de obra o faena</option>
+        <option value="otra">Otra causal o en discusión</option>
+      </select></div>
+      <p id="orientacion" class="nota"></p>
+    </section>
+    <section aria-labelledby="partidas-titulo">
+      <h2 id="partidas-titulo">Comparación por concepto</h2>
+      <p>Copia cada monto una sola vez en <strong>Propuesta</strong>. En <strong>Respaldo</strong>, ingresa lo que justifican tus antecedentes para el mismo período. Escribe 0 si verificaste un monto cero y deja en blanco lo pendiente. Los descuentos se ingresan positivos.</p>
+      <div id="partidas"></div>
+      <details id="ayuda-feriado">
+        <summary>Calcular el respaldo de vacaciones con remuneración fija mensual</summary>
+        <p>Usa el saldo ya convertido a días corridos indemnizables, incluidos los sábados, domingos y festivos del período que correspondan. Para remuneraciones variables o mixtas, ingresa el respaldo directamente en la fila de feriado. <a href="https://dt.gob.cl/portal/1628/w3-article-60200.html">Método de la DT</a></p>
+        <div class="campos">
+          <div class="field"><label for="base-feriado">Remuneración fija mensual para feriado (CLP)</label><input id="base-feriado" type="text" inputmode="numeric" autocomplete="off"></div>
+          <div class="field"><label for="dias-feriado">Días corridos indemnizables</label><input id="dias-feriado" type="text" inputmode="decimal" autocomplete="off"></div>
+        </div>
+        <button id="usar-feriado" type="button">Aplicar cálculo a la fila de feriado</button>
+        <p id="detalle-feriado" role="status"></p>
+      </details>
+    </section>
+    <section aria-labelledby="liquido-titulo">
+      <h2 id="liquido-titulo">Comprobación del líquido</h2>
+      <div class="field"><label for="liquido">Líquido a pagar según la propuesta (CLP)</label><input id="liquido" type="text" inputmode="numeric" autocomplete="off"></div>
+      <label class="check"><input type="checkbox" id="completa"><span>Ya transcribí todos los haberes y descuentos de la propuesta. Las celdas vacías de esa columna significan «no figura».</span></label>
+      <p>Si sólo recibiste una suma global, pide el desglose antes de marcar esta casilla.</p>
+    </section>
+    <section class="resultado" aria-labelledby="resultado-titulo">
+      <div class="resultado-head"><h2 id="resultado-titulo">Resultado de la revisión</h2><button type="button" id="imprimir">Imprimir revisión</button></div>
+      <p id="error" role="alert" hidden></p>
+      <div id="resultado" aria-live="polite">
+        <dl class="totales"><div><dt>Haberes transcritos</dt><dd id="total-haberes">—</dd></div><div><dt>Descuentos transcritos</dt><dd id="total-descuentos">—</dd></div><div><dt>Líquido transcrito</dt><dd id="total-neto">—</dd></div></dl>
+        <p id="cuadratura"></p><p id="hallazgos"></p><ul id="detalle-hallazgos"></ul>
+      </div>
+    </section>
+    <section id="fuentes" aria-labelledby="fuentes-titulo">
+      <h2 id="fuentes-titulo">Cómo leer distintos formatos</h2>
+      <ul>
+        <li><strong>Formulario en papel de la DT.</strong> La segunda cláusula deja espacio al desglose y la tercera repite el total. <a href="https://www.dt.gob.cl/portal/1626/articles-62940_recurso_1.doc">Modelo en Word</a></li>
+        <li><strong>Propuesta electrónica Mi DT.</strong> Distingue días y monto de vacaciones, haberes, descuentos y líquido. Si hay un reajuste, agrégalo como partida. <a href="https://www.dt.gob.cl/portal/1626/articles-117245_recurso_3.pdf#page=18">Manual del empleador, pág. 18</a></li>
+        <li><strong>Modelo educacional COREDUC.</strong> La tabla incluye componentes de la base y pagos. Suma sólo las partidas que el documento ofrece pagar. <a href="https://www.coreduc.cl/wp-content/uploads/2023/04/N-y-P-Temino-de-Contratos-de-Trabajo-y-Finiquitos-VF-marzo-2023.pdf#page=9">Anexo 4, págs. 9–10</a></li>
+      </ul>
+      <p>Usa las diferencias para solicitar el detalle de una partida. La respuesta formal a una propuesta electrónica se realiza en Mi DT. <a href="https://www.dt.gob.cl/portal/1626/w3-article-117245.html">Aceptación, reserva de derechos y rechazo</a></p>
+    </section>
+  </main>
+</body>
+</html>

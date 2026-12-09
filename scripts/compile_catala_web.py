@@ -207,16 +207,26 @@ export function diaSemanaIndex(f) {{
   return (y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) + t[f.mes - 1] + f.dia) % 7;
 }}
 
-export function esFeriadoEnAmbito(ambito, f) {{
+const AMBITOS_FERIADOS = new Map([
+  ["nacional", "nacional"],
+  ["arica", "regionalArica"],
+  ["chillan", "chillanYChillanViejo"],
+  ["chillan-viejo", "chillanYChillanViejo"],
+  ["resto-nuble", "nacional"],
+  ["bancario", "bancario"],
+]);
+
+function ambitoFeriados(region) {{
+  const ambito = AMBITOS_FERIADOS.get(region);
+  if (!ambito) throw new Error(`Ámbito desconocido o ambiguo '${{region}}'. Opciones: ${{[...AMBITOS_FERIADOS.keys()].join(", ")}}.`);
+  return ambito;
+}}
+
+export function esFeriadoEnAmbito(region, f) {{
   const iso = formatISOFecha(f);
   const list = FERIADOS_BY_DATE.get(iso) || [];
-  const ambitoMap = {{
-    arica: "regionalArica",
-    nuble: "regionalNuble",
-    bancario: "bancario",
-  }};
-  const targetRegional = ambitoMap[ambito] || null;
-  return list.find((item) => item.ambito === "nacional" || (targetRegional && item.ambito === targetRegional)) || null;
+  const ambito = ambitoFeriados(region);
+  return list.find((item) => item.ambito === "nacional" || item.ambito === ambito) || null;
 }}
 
 export function esDiaHabilReal(regimenId, ambito, f) {{
@@ -300,6 +310,7 @@ export function calcularPlazoChileno({{
   if (!Number.isInteger(dias) || dias < 0) throw new Error("El número de días debe ser un entero >= 0");
   const reg = REGIMENES_PLAZO[regimen];
   if (!reg) throw new Error(`Régimen desconocido: ${{regimen}}`);
+  ambitoFeriados(region);
 
   let fInicio = fActo;
   if (notificacion === "carta-admin") {{
@@ -577,10 +588,11 @@ export function calcularFiniquito({{
     `Indemnización por años de servicio (Art. 163): ${{toUF(indemnizacionAniosCent).toFixed(2)}} UF.`,
     `Sustitutiva del aviso previo (Art. 162/163): ${{toUF(avisoPrevioCent).toFixed(2)}} UF.`,
     `Recargo judicial Art. 168 (${{recargoPorc}}% — ${{infoCausal.label}}): ${{toUF(recargoCent).toFixed(2)}} UF.`,
-    `Total Finiquito: ${{totalUF.toFixed(2)}} UF ($${{Math.round(totalUF * valorUFCLP).toLocaleString("es-CL")}} CLP).`,
+    `Subtotal de indemnizaciones: ${{totalUF.toFixed(2)}} UF ($${{Math.round(totalUF * valorUFCLP).toLocaleString("es-CL")}} CLP).`,
   ];
 
-  const advertencias = [];
+  const alcance = "El subtotal incluye años de servicio, aviso previo y eventual recargo judicial. Las remuneraciones pendientes, el feriado legal o proporcional, los pactos individuales o colectivos y los descuentos se revisan por separado.";
+  const advertencias = [alcance];
   if (sueldoCent > 9000) {{
     advertencias.push("Se aplicó el tope legal de 90 UF a la remuneración base (Art. 172 inc. final Código del Trabajo).");
   }}
@@ -595,14 +607,19 @@ export function calcularFiniquito({{
     aviso_previo_uf: toUF(avisoPrevioCent),
     recargo_porcentaje: recargoPorc,
     recargo_uf: toUF(recargoCent),
+    subtotal_indemnizaciones_uf: totalUF,
+    subtotal_indemnizaciones_clp: Math.round(totalUF * valorUFCLP),
+    alcance,
+    // Alias históricos del subtotal.
     total_uf: totalUF,
     total_clp: Math.round(totalUF * valorUFCLP),
     certificado: {{
-      titulo: "Certificado de Explicabilidad — Finiquito Laboral (Código del Trabajo)",
+      titulo: "Desglose del subtotal de indemnizaciones",
       normaPrincipal: "Código del Trabajo Arts. 162, 163, 168 y 172",
       bcnUrl: BCN_URLS.codigoTrabajo,
       referencias: [
         {{ label: "Código del Trabajo (Arts. 162, 163, 168, 172)", url: BCN_URLS.codigoTrabajo }},
+        {{ label: "Dirección del Trabajo: pagos pendientes en una renuncia", url: "https://www.dt.gob.cl/portal/1628/w3-article-120673.html" }},
       ],
       justificacion_interna: `Deducción en centésimos de UF: base ${{toUF(sueldoTopeCent).toFixed(2)}} UF × ${{aniosComputables}} años + aviso ${{toUF(avisoPrevioCent).toFixed(2)}} UF + recargo ${{recargoPorc}}% (${{toUF(recargoCent).toFixed(2)}} UF) = ${{totalUF.toFixed(2)}} UF.`,
       eleccion_hermeneutica: `Se aplica el requisito de >= 1 año completo (Art. 163 inc. 1° CT), tope de 90 UF (Art. 172), tope de 11 años=${{conTope11Anios ? "sí" : "no"}} y recargo Art. 168 solo sobre años de servicio.`,

@@ -21,6 +21,7 @@ BENCHMARK_PATH = REPO_ROOT / "benchmarks" / "casos_ciegos_v1.json"
 WEB_ENGINE_PATH = REPO_ROOT / "web" / "engine" / "calculadoras.js"
 
 REQUIRED_INSTITUTIONS = {"CS", "TC", "CGR", "SII"}
+VALID_GROUPS = REQUIRED_INSTITUTIONS | {"Normativa"}
 VALID_MOTORS = {"plazo", "igc", "prescripcion", "finiquito", "vigencia"}
 VALID_EVAL_TYPES = {"determinista", "precondicion_abierta"}
 
@@ -48,7 +49,7 @@ def validate_schema(data: dict[str, Any]) -> list[str]:
             seen_ids.add(cid)
 
         inst = c.get("institucion")
-        if inst not in REQUIRED_INSTITUTIONS:
+        if inst not in VALID_GROUPS:
             errors.append(f"{cid}: institución inválida {inst!r}.")
         else:
             insts.add(inst)
@@ -265,8 +266,9 @@ def main() -> int:
         return 1
 
     cases = data["casos"]
+    groups = sorted({c["institucion"] for c in cases})
     if args.validate_schema:
-        counts = {i: sum(1 for c in cases if c["institucion"] == i) for i in sorted(REQUIRED_INSTITUTIONS)}
+        counts = {i: sum(1 for c in cases if c["institucion"] == i) for i in groups}
         print(f"SCHEMA_OK: {len(cases)} casos válidos {counts}")
         return 0
 
@@ -337,7 +339,7 @@ def main() -> int:
                     1 for c in cases if c["institucion"] == i and c["id"] not in {f["id"] for f in failed}
                 ),
             }
-            for i in sorted(REQUIRED_INSTITUTIONS)
+            for i in groups
         },
         "detalles_fallos": failed[:20],
     }

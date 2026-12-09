@@ -1,7 +1,7 @@
 # Reporte de Benchmark Ciego Jurisprudencial y Administrativo (`v1.0.0`)
 
 **Autor:** Abogado Chileno Experto (`abogado-experto`)  
-**Dataset:** [`benchmarks/casos_ciegos_v1.json`](file:///C:/Users/56989/.gemini/antigravity/scratch/ley-chilena-lean/benchmarks/casos_ciegos_v1.json) (`110` casos reales documentados)  
+**Dataset:** [110 escenarios de regresión](../benchmarks/casos_ciegos_v1.json).
 **Evaluador:** [`scripts/run_blind_benchmark.py`](file:///C:/Users/56989/.gemini/antigravity/scratch/ley-chilena-lean/scripts/run_blind_benchmark.py)  
 
 ---
@@ -14,9 +14,10 @@ Ejecución directa contra el binario Lean 4 (`.lake/build/bin/leychilena.exe`) y
 - **Explicitud de Precondiciones Abiertas:** **`29 / 29` (`100,0%`)** *(umbral objetivo: `100%`)*
 - **Desglose por Institución:**
   - **Corte Suprema (CS):** **`35 / 35`** (`100,0%`) — Finiquito CT (`10/10`), Plazos procesales/TTA sábado hábil (`6/6`), Prescripción comparada/cambiaria Ley N° 18.092 vs CCom Art. 822 vs suspensión civil Art. 2520 CC (`11/11`), Prescripción laboral Art. 510 inc. 1°/2°/4° (`8/8`).
-  - **Contraloría General de la República (CGR):** **`25 / 25`** (`100,0%`) — Ley N° 19.880 (Arts. 25, 46, 53 con reforma Ley N° 21.850, 59, 64), Ley N° 20.285 (Arts. 14 y 24), Ley N° 19.886 / Ley N° 21.634, feriados regionales (Arica/Ñuble), bancario (Art. 38 LGB), Art. 35 ter CT y Ley N° 20.983.
+  - **Contraloría General de la República (CGR):** **`24 / 24`** (`100,0%`) — Ley N° 19.880 (Arts. 25, 46, 53 con reforma Ley N° 21.850, 59, 64), Ley N° 20.285 (Arts. 14 y 24), Ley N° 19.886 / Ley N° 21.634, feriados territoriales (Arica y Parinacota), bancario (Art. 38 LGB), Art. 35 ter CT y Ley N° 20.983.
   - **Servicio de Impuestos Internos (SII):** **`30 / 30`** (`100,0%`) — IGC DL 824 Art. 52 (8 tramos) y Art. 52 bis letra b) + crédito 5%, NGA (Arts. 4 bis–quinquies CT) / Art. 14 A N° 9 LIR, Art. 10 inc. 3° y Art. 11 CT, Art. 53 CT (Ley N° 21.713), Art. 123 bis, 124, 126 y 200 CT.
-  - **Tribunal Constitucional (TC):** **`20 / 20`** (`100,0%`) — Vigencias *point-in-time* y vacancias legales (Leyes N° 21.850, 21.719/21.855, 21.561 gradualidad 45→44→42→40h, 21.634, 21.713, 21.398) y requerimientos de inaplicabilidad con precondiciones abiertas explícitas.
+  - **Tribunal Constitucional (TC):** **`18 / 18`** (`100,0%`) — Vigencias *point-in-time* y vacancias legales (Leyes N° 21.850, 21.719/21.855, 21.561 gradualidad 45→44→42→40h, 21.634, 21.713) y requerimientos de inaplicabilidad con precondiciones abiertas explícitas.
+  - **Normativa:** `3 / 3`. Los IDs históricos `TC-VIG-15`, `TC-VIG-16` y `CGR-ADM-08` identifican dos límites temporales de la garantía legal y el alcance del feriado de Chillán y Chillán Viejo.
 
 ---
 

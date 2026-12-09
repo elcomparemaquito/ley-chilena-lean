@@ -59,7 +59,7 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
                     "type": "string",
                     "enum": list(ALLOWED_REGIONES),
                     "default": "nacional",
-                    "description": "Ámbito territorial de feriados aplicables.",
+                    "description": "En Ñuble indique chillan, chillan-viejo o resto-nuble según la comuna. El feriado del 20 de agosto rige en Chillán y Chillán Viejo (Ley 20.768).",
                 },
             },
             "required": ["desde"],
