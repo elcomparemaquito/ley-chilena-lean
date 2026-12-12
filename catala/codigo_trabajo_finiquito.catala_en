@@ -1,9 +1,9 @@
 # Código del Trabajo (DFL N° 1 / 2002) — Indemnizaciones por Término de Contrato (Arts. 162, 163, 168 y 172)
 
-> **Fuente BCN (`idNorma: 207436`, `data/corpus/207436.json`):**
-> - **Art. 163 inc. 2°**: «el empleador deberá pagar al trabajador una indemnización equivalente a treinta días de la última remuneración mensual devengada por cada año de servicio y fracción superior a seis meses, prestados continuamente a dicho empleador. Esta indemnización tendrá un límite máximo de trescientos treinta días de remuneración.» (11 años).
-> - **Art. 172 inc. final**: Tope mensual de **90 Unidades de Fomento (UF)** para el cálculo de las indemnizaciones de los Arts. 162 inc. 4°, 163 y 168.
-> - **Art. 168**: Recargos sobre la indemnización por años de servicio (`30%` Art. 161 improcedente, `50%` Art. 159 o sin causal, `80%` Art. 160 injustificado, `100%` Art. 160 N° 1, 5 ó 6 sin motivo plausible).
+**Fuente BCN (`idNorma: 207436`, `data/corpus/207436.json`):**
+- **Art. 163 inc. 2°**: «el empleador deberá pagar al trabajador una indemnización equivalente a treinta días de la última remuneración mensual devengada por cada año de servicio y fracción superior a seis meses, prestados continuamente a dicho empleador. Esta indemnización tendrá un límite máximo de trescientos treinta días de remuneración.» (11 años).
+- **Art. 172 inc. final**: Tope mensual de **90 Unidades de Fomento (UF)** para el cálculo de las indemnizaciones de los Arts. 162 inc. 4°, 163 y 168.
+- **Art. 168**: Recargos sobre la indemnización por años de servicio (`30%` Art. 161 improcedente, `50%` Art. 159 o sin causal, `80%` Art. 160 injustificado, `100%` Art. 160 N° 1, 5 ó 6 sin motivo plausible).
 
 ---
 
@@ -23,6 +23,8 @@ declaration structure TrabajadorFiniquito:
   data valor_uf_clp content money
   data anios_completos content integer
   data meses_fraccion content integer
+  data dias_adicionales content boolean
+  data simular_art168 content boolean
   data causal content CausalTermino
   data con_tope_11_anios content boolean
   data sin_aviso_previo content boolean
@@ -31,6 +33,8 @@ declaration structure TrabajadorFiniquito:
 ---
 
 ## 2. Declaración del ámbito de cálculo (Scope)
+
+La simulación del artículo 168 requiere una opción explícita. Una causal invocada por sí sola no establece el recargo.
 
 El subtotal comprende los años de servicio, el aviso previo y el eventual recargo judicial. El feriado pendiente, las remuneraciones adeudadas y los descuentos se liquidan por separado. Los campos históricos `total_finiquito_uf` y `total_finiquito_clp` son alias del subtotal.
 
@@ -71,6 +75,12 @@ scope CalculoFiniquito:
 
 ```catala
 scope CalculoFiniquito:
+  assertion trabajador.anios_completos >= 0
+  assertion trabajador.meses_fraccion >= 0 and trabajador.meses_fraccion < 12
+  assertion trabajador.sueldo_mensual_uf >= 0.0
+  assertion not (trabajador.simular_art168 and trabajador.causal = RenunciaVoluntaria)
+  assertion trabajador.simular_art168 or trabajador.causal = Art161Necesidades or trabajador.causal = RenunciaVoluntaria
+
   # Fracción superior a 6 meses suma 1 año si ya existe al menos 1 año completo
   label regla_anios_brutos definition anios_brutos equals trabajador.anios_completos
 
@@ -78,7 +88,8 @@ scope CalculoFiniquito:
   definition anios_brutos
     under condition
       trabajador.anios_completos >= 1 and
-      trabajador.meses_fraccion > 6
+      (trabajador.meses_fraccion > 6 or
+       (trabajador.meses_fraccion = 6 and trabajador.dias_adicionales))
     consequence equals trabajador.anios_completos + 1
 
   # Regla general: años brutos, con excepción de tope de 11 años (330 días)
@@ -86,8 +97,8 @@ scope CalculoFiniquito:
   # renuncia voluntaria o < 1 año de servicio (evita ConflictError en Dcalc).
   label regla_anios_computables definition anios_computables equals anios_brutos
 
-  exception regla_anios_computables
   label exc_tope_11
+  exception regla_anios_computables
   definition anios_computables
     under condition
       trabajador.con_tope_11_anios and
@@ -127,24 +138,24 @@ scope CalculoFiniquito:
 
   exception regla_recargo
   definition recargo_porcentaje
-    under condition trabajador.causal = Art161Necesidades
+    under condition trabajador.simular_art168 and trabajador.causal = Art161Necesidades
     consequence equals 30%
 
   exception regla_recargo
   definition recargo_porcentaje
     under condition
-      trabajador.causal = Art159Vencimiento or
-      trabajador.causal = SinCausal
+      trabajador.simular_art168 and
+      (trabajador.causal = Art159Vencimiento or trabajador.causal = SinCausal)
     consequence equals 50%
 
   exception regla_recargo
   definition recargo_porcentaje
-    under condition trabajador.causal = Art160Injustificado
+    under condition trabajador.simular_art168 and trabajador.causal = Art160Injustificado
     consequence equals 80%
 
   exception regla_recargo
   definition recargo_porcentaje
-    under condition trabajador.causal = Art160GraveSinMotivo
+    under condition trabajador.simular_art168 and trabajador.causal = Art160GraveSinMotivo
     consequence equals 100%
 
   definition recargo_art168_uf equals indemnizacion_anios_uf * recargo_porcentaje
@@ -163,6 +174,32 @@ scope CalculoFiniquito:
 
 ```catala
 #[test]
+declaration scope TestBaseSinSentencia:
+  output res content CalculoFiniquito
+
+scope TestBaseSinSentencia:
+  definition res equals output of CalculoFiniquito with {
+    -- trabajador: TrabajadorFiniquito {
+      -- sueldo_mensual_uf: 120.0
+      -- valor_uf_clp: $38000
+      -- anios_completos: 14
+      -- meses_fraccion: 0
+      -- dias_adicionales: false
+      -- simular_art168: false
+      -- causal: Art161Necesidades
+      -- con_tope_11_anios: true
+      -- sin_aviso_previo: true
+    }
+  }
+  # 90.0 * 11 = 990.0 UF (años) + 90.0 UF (aviso) = 1080.0 UF
+  assertion res.sueldo_base_uf = 90.0
+  assertion res.anios_computables = 11
+  assertion res.indemnizacion_anios_uf = 990.0
+  assertion res.indemnizacion_aviso_previo_uf = 90.0
+  assertion res.recargo_art168_uf = 0.0
+  assertion res.total_finiquito_uf = 1080.0
+
+#[test]
 declaration scope TestTope90UFy11AniosArt161:
   output res content CalculoFiniquito
 
@@ -173,6 +210,8 @@ scope TestTope90UFy11AniosArt161:
       -- valor_uf_clp: $38000
       -- anios_completos: 14
       -- meses_fraccion: 0
+      -- dias_adicionales: false
+      -- simular_art168: true
       -- causal: Art161Necesidades
       -- con_tope_11_anios: true
       -- sin_aviso_previo: true
@@ -197,6 +236,8 @@ scope TestFraccionMayor6MesesYRecargo100:
       -- valor_uf_clp: $38000
       -- anios_completos: 3
       -- meses_fraccion: 7
+      -- dias_adicionales: false
+      -- simular_art168: true
       -- causal: Art160GraveSinMotivo
       -- con_tope_11_anios: true
       -- sin_aviso_previo: false
@@ -219,6 +260,8 @@ scope TestRenunciaVoluntaria:
       -- valor_uf_clp: $38000
       -- anios_completos: 5
       -- meses_fraccion: 8
+      -- dias_adicionales: false
+      -- simular_art168: false
       -- causal: RenunciaVoluntaria
       -- con_tope_11_anios: true
       -- sin_aviso_previo: true
@@ -238,6 +281,8 @@ scope TestRenunciaCon15Anios:
       -- valor_uf_clp: $38000
       -- anios_completos: 15
       -- meses_fraccion: 0
+      -- dias_adicionales: false
+      -- simular_art168: false
       -- causal: RenunciaVoluntaria
       -- con_tope_11_anios: true
       -- sin_aviso_previo: false

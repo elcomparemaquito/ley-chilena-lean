@@ -640,6 +640,11 @@ def main() -> int:
     OUT_JS_PATH.parent.mkdir(parents=True, exist_ok=True)
     content = generate_calculadoras_js()
     OUT_JS_PATH.write_text(content, encoding="utf-8")
+    # Copia autocontenida para la vista sin servidor. Misma aritmética que el módulo.
+    tramo = content[content.index("export const TRAMOS_ART52 ="):content.index("// DL 824 Art. 52 bis letra b)")]
+    calc = content[content.index("export function calcularIGCEscalaExacta"):content.index("function diezmilesimosToUTA")]
+    escala = "// Generado por scripts/compile_catala_web.py\n" + (tramo + calc).replace("export ", "")
+    OUT_JS_PATH.with_name("escala52.js").write_text(escala.rstrip() + "\n", encoding="utf-8")
     # Archivo clásico para file://. Excluye el calendario bancario.
     dates: dict[str, list[str]] = {}
     for item in json.loads(FERIADOS_PATH.read_text(encoding="utf-8"))["feriados"]:

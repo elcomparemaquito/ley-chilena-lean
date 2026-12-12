@@ -55,6 +55,26 @@ def estadoEnFecha (fechaHecho : Fecha) (i : IntervaloVigencia) : EstadoVigencia 
     | some hasta =>
       if Fecha.le fechaHecho hasta then .vigente else .derogada
 
+inductive Seleccion (α : Type) where
+  | falta
+  | unica (regla : α)
+  | superpuesta
+  deriving Repr, DecidableEq
+
+/-- Solo una versión aplicable permite usar el parámetro. El orden no decide. -/
+def seleccionarVersion (id : String) (f : Fecha) (rs : List ReglaTemporal) :
+    Seleccion ReglaTemporal :=
+  match rs.filter (fun r => r.idRegla == id && estadoEnFecha f r.intervalo == .vigente) with
+  | [] => .falta
+  | [r] => .unica r
+  | _ => .superpuesta
+
+theorem duplicada_no_decide (r : ReglaTemporal) (f : Fecha)
+    (h : estadoEnFecha f r.intervalo = .vigente) :
+    seleccionarVersion r.idRegla f [r, r] = .superpuesta := by
+  simp [seleccionarVersion, List.filter, h]
+  rfl
+
 /-- Catálogo verificado de versiones históricas de reglas chilenas reformadas. -/
 def reglasHistoricas : Array ReglaTemporal := #[
   -- Ley N° 19.880 Art. 53: 2 años -> 1 año (Ley N° 21.850 Art. 4)

@@ -73,33 +73,37 @@ def tasaMarginalArt52 (rentaMilliUTA : MilliUTA) : TasaDiezmilesimos :=
   Cálculo exacto del Impuesto Global Complementario (Art. 52 LIR) por tramos marginales.
   Retorna el impuesto en diezmilésimos de MilliUTA (`impuesto_real_UTA = resultado / 10_000_000`).
 -/
+def aporteArt52 (renta : MilliUTA) (t : TramoIGC) : Nat :=
+  let tope := match t.hastaMilliUTA with
+    | some h => min renta h
+    | none => renta
+  (tope - t.desdeMilliUTA) * t.tasaDiezmilesimos
+
 def calcularIGCArt52Escala (rentaMilliUTA : MilliUTA) : Nat :=
-  tramosArt52.foldl
-    (fun acc t =>
-      if rentaMilliUTA <= t.desdeMilliUTA then
-        acc
-      else
-        let tope := match t.hastaMilliUTA with
-          | some h => min rentaMilliUTA h
-          | none   => rentaMilliUTA
-        let baseTramo := tope - t.desdeMilliUTA
-        acc + baseTramo * t.tasaDiezmilesimos)
-    0
+  tramosArt52.foldl (fun acc t => acc + aporteArt52 rentaMilliUTA t) 0
+
+theorem aporte_monotono (t : TramoIGC) {a b : Nat} (h : a ≤ b) :
+    aporteArt52 a t ≤ aporteArt52 b t := by
+  unfold aporteArt52
+  apply Nat.mul_le_mul_right
+  cases t.hastaMilliUTA <;> simp <;> omega
+
+theorem escala_monotona {a b : Nat} (h : a ≤ b) :
+    calcularIGCArt52Escala a ≤ calcularIGCArt52Escala b := by
+  have aux (ts : List TramoIGC) (x y : Nat) (hxy : x ≤ y) :
+      ts.foldl (fun z t => z + aporteArt52 a t) x ≤
+      ts.foldl (fun z t => z + aporteArt52 b t) y := by
+    induction ts generalizing x y with
+    | nil => exact hxy
+    | cons t _ ih => exact ih _ _ (Nat.add_le_add hxy (aporte_monotono t h))
+  exact aux tramosArt52 0 0 (Nat.le_refl 0)
 
 /-- Art. 52 LIR: Toda renta que no exceda de 13,5 UTA (13.500 mUTA) está exenta (impuesto = 0). -/
 theorem renta_hasta_13_5_uta_exenta (r : MilliUTA) (h : r ≤ 13500) :
     tasaMarginalArt52 r = 0 ∧ calcularIGCArt52Escala r = 0 := by
   constructor
   · simp [tasaMarginalArt52, h]
-  · unfold calcularIGCArt52Escala tramosArt52
-    have h0 : min r 13500 = r := Nat.min_eq_left h
-    have h1 : r ≤ 30000 := Nat.le_trans h (by decide)
-    have h2 : r ≤ 50000 := Nat.le_trans h (by decide)
-    have h3 : r ≤ 70000 := Nat.le_trans h (by decide)
-    have h4 : r ≤ 90000 := Nat.le_trans h (by decide)
-    have h5 : r ≤ 120000 := Nat.le_trans h (by decide)
-    have h6 : r ≤ 310000 := Nat.le_trans h (by decide)
-    simp [List.foldl, h, h1, h2, h3, h4, h5, h6]
+  · exact Nat.eq_zero_of_le_zero (Nat.le_trans (escala_monotona h) (by decide))
 
 /--
   Asimetría práctica de *splitting* en Art. 52 LIR:

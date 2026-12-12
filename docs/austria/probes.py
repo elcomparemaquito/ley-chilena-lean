@@ -1,4 +1,4 @@
-"""Check four deliberate mutations and the corrected CLI and JavaScript examples.
+"""Check five deliberate mutations and the corrected CLI and JavaScript examples.
 Run after lake build leychilena. For the original baseline use commit 369cfa0.
 """
 import json
@@ -16,8 +16,9 @@ def mutation_experiments():
     mutations = [
         ("Codigos/CodigoTrabajoFiniquito", "if mesesFraccion > 6 ||", "if mesesFraccion >= 6 ||"),
         ("Constitucion/CPR", "| .organica => .mayoriaAbsoluta", "| .organica => .cuatroSeptimos"),
-        ("Codigos/Plazo177", "if dia ≤ vence ∧ dia ≤ corte", "if dia < vence ∧ dia ≤ corte"),
-        ("Codigos/Plazo177", "| .desconocida => abierto", "| .desconocida => no"),
+        ("Kernel/Evidencia", "if dia ≤ vence ∧ dia ≤ corte", "if dia < vence ∧ dia ≤ corte"),
+        ("Kernel/Evidencia", "| .desconocida => abierto", "| .desconocida => no"),
+        ("Kernel/Evidencia", "if dia ≤ d.conocido ∧ d.conocido ≤ corte then", "if dia ≤ d.conocido then"),
     ]
     with tempfile.TemporaryDirectory(dir=".lake") as tmp:
         probe = Path(tmp) / "Probe.lean"

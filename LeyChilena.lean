@@ -57,6 +57,8 @@ import LeyChilena.Analisis.CasosPracticos
 import LeyChilena.Analisis.PruebasCiegas
 import LeyChilena.Analisis.PruebasCalendario
 import LeyChilena.Analisis.Temporalidad
+import LeyChilena.Analisis.Expediente
+import LeyChilena.Codigos.Cotejo
 import LeyChilena.Analisis.NuevasDiscordancias
 import LeyChilena.LintBoletines.AstIndicacion
 import LeyChilena.LintBoletines.SimuladorBoletin

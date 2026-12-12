@@ -1,12 +1,14 @@
 # Regímenes de Cómputo de Plazos en el Derecho Chileno
 
-> **Fuentes BCN (`LeyChilena/Kernel/Calendario.lean`):**
-> - **Código Civil Art. 50** (`idNorma: 172986`): Todos los plazos de días serán completos y correrán hasta la medianoche del último día (días corridos, sin prórroga por feriado final).
-> - **Código Procesal Penal Art. 14** (`idNorma: 176595`): Días corridos, pero si el vencimiento recae en día feriado se prorroga hasta el día siguiente hábil.
-> - **CPC Art. 66** (`idNorma: 22740`): Los términos de días se entienden suspendidos durante los feriados (sábado es hábil; excluye domingos y feriados legales).
-> - **Ley N° 19.880 Art. 25 / CT Art. 10 inc. 3°** (`idNorma: 210676` / `6374`): Días hábiles administrativos y tributarios (inhábiles los sábados, domingos y festivos), con prórroga al día hábil siguiente y presunción de notificación por carta certificada (+3 días hábiles administrativos, Art. 46 inc. 2°).
-> - **Ley N° 21.325 Art. 141** (`idNorma: 1158549`): Recurso de reclamación contra medida de expulsión en **10 días corridos**, excluyendo la vía de la Ley N° 19.880.
-> - El calendario que proporciona `es_feriado` aplica el 20 de agosto en las comunas de Chillán y Chillán Viejo. [Ley N° 20.768, artículo único](https://www.bcn.cl/leychile/navegar?idNorma=1065534).
+Experimento de clasificación de un día aislado. No establece una notificación eficaz ni calcula una fecha final.
+
+**Fuentes BCN (`LeyChilena/Kernel/Calendario.lean`):**
+- **Código Civil Art. 50** (`idNorma: 172986`): Todos los plazos de días serán completos y correrán hasta la medianoche del último día (días corridos, sin prórroga por feriado final).
+- **Código Procesal Penal Art. 14** (`idNorma: 176595`): Días corridos, pero si el vencimiento recae en día feriado se prorroga hasta el día siguiente hábil.
+- **CPC Art. 66** (`idNorma: 22740`): Los términos de días se entienden suspendidos durante los feriados (sábado es hábil; excluye domingos y feriados legales).
+- **Ley N° 19.880 Art. 25 / CT Art. 10 inc. 3°** (`idNorma: 210676` / `6374`): Días hábiles administrativos y tributarios (inhábiles los sábados, domingos y festivos), con prórroga al día hábil siguiente y presunción de notificación por carta certificada (+3 días hábiles administrativos, Art. 46 inc. 2°).
+- **Ley N° 21.325 Art. 141** (`idNorma: 1158549`): Recurso de reclamación contra medida de expulsión en **10 días corridos**, excluyendo la vía de la Ley N° 19.880.
+- El calendario que proporciona `es_feriado` aplica el 20 de agosto en las comunas de Chillán y Chillán Viejo. [Ley N° 20.768, artículo único](https://www.bcn.cl/leychile/navegar?idNorma=1065534).
 
 ---
 

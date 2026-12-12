@@ -10,6 +10,8 @@
 -/
 
 import LeyChilena
+import LeyChilena.Analisis.Expediente
+import LeyChilena.Codigos.Cotejo
 
 open LeyChilena.Kernel
 open LeyChilena.Kernel.Lint
@@ -49,9 +51,18 @@ private def formatDiezMilesimasUTA (val : Nat) : String :=
   let fracStr := if frac < 10 then s!"0{frac}" else s!"{frac}"
   s!"{entero}.{fracStr}"
 
+private def runEscala52 (args : List String) : IO UInt32 := do
+  let ["--mili-uta", s] := args | return 2
+  let some r := s.toNat? | return 2
+  let aportes := tramosArt52.map (aporteArt52 r)
+  IO.println s!"\{\"impuesto\":{calcularIGCArt52Escala r},\"tasa\":{tasaMarginalArt52 r},\"tramos\":{aportes}}"
+  return 0
+
 private def runIgc (args : List String) : IO UInt32 := do
-  let uta := (getOpt args "--uta").bind String.toNat? |>.getD 0
-  let socios := max 1 ((getOpt args "--socios").bind String.toNat? |>.getD 1)
+  let some uta := (getOpt args "--uta").bind String.toNat? | return 2
+  let some socios := if hasFlag args "--socios" then (getOpt args "--socios").bind String.toNat?
+                     else some 1 | return 2
+  if socios == 0 then return 2
   let json := hasFlag args "--json"
   let totalMilli := uta * 1000
   let igcTotal := calcularIGCArt52Escala totalMilli
@@ -505,7 +516,9 @@ private def runAuditar (args : List String) : IO UInt32 := do
 private def printHelp : IO Unit := do
   IO.println "leychilena — CLI formal del Derecho Chileno en Lean 4"
   IO.println "Subcomandos:"
+  IO.println "  expediente | cotejo  (una línea JSON por caso desde stdin)"
   IO.println "  igc --uta <N> [--socios <K>] [--json]"
+  IO.println "  escala52 --mili-uta <N>  (JSON exacto, impuesto y tramos en 10⁻⁷ UTA)"
   IO.println "  prescripcion --materia <civil|comercial|laboral|tributario|penal|cambiaria> --meses <M> [--derecho-minimo-legal] [--acreedor-incapaz] [--json]"
   IO.println "  plazo --regimen <corridos|cpp|judicial|admin|tributario|migracion> --dias <D> [--desde YYYY-MM-DD] [--notificacion <directa|carta-admin|carta-sii>] [--region <nacional|arica|chillan|chillan-viejo|resto-nuble|bancario>] [--json]"
   IO.println "  silencio-admin [--patrimonio-fiscal] [--json]"
@@ -518,7 +531,17 @@ private def printHelp : IO Unit := do
 def main (args : List String) : IO UInt32 := do
   match args with
   | [] | ["--help"] | ["-h"] => printHelp; return 0
+  | ["expediente"] | ["cotejo"] =>
+    let cmd := args.headD ""
+    let entrada ← IO.getStdin
+    repeat
+      let linea ← entrada.getLine
+      if linea.isEmpty then break
+      let f := if cmd == "expediente" then LeyChilena.Expediente.procesar else LeyChilena.Codigos.Cotejo.procesar
+      IO.println (f linea).compress
+    return 0
   | "igc" :: rest => runIgc rest
+  | "escala52" :: rest => runEscala52 rest
   | "prescripcion" :: rest => runPrescripcion rest
   | "plazo" :: rest => runPlazo rest
   | "silencio-admin" :: rest => runSilencioAdmin rest

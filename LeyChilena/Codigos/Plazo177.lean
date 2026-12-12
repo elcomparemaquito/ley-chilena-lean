@@ -1,3 +1,4 @@
+import LeyChilena.Kernel.Evidencia
 import LeyChilena.Kernel.Calendario
 
 /- Código del Trabajo, BCN 207436, art. 177 inciso primero.
@@ -9,51 +10,13 @@ set_option autoImplicit false
 namespace Plazo177
 open LeyChilena.Kernel
 
-inductive Evidencia where
-  | consta (dia : Nat)           -- documented occurrence
-  | sinActoHasta (dia : Nat)    -- independently established absence through end of day
-  | desconocida
-  deriving DecidableEq
-
-inductive Valor where
-  | si | no | abierto
-  deriving DecidableEq
-
+-- API histórica del primer piloto. Conserva los nombres usados en los estudios.
+export LeyChilena.Kernel.PruebaTemporal
+  (Valor Evidencia evaluar ambos refina estable exige_ambos no_anticipar futuro)
+namespace Valor
+export LeyChilena.Kernel.PruebaTemporal.Valor (si no abierto)
+end Valor
 open Valor
-
-/-- Evaluate only evidence available at the cut-off. A later document alone
-    cannot exclude an earlier event. The deadline day itself is still open. -/
-def evaluar (vence corte : Nat) : Evidencia → Valor
-  | .consta dia => if dia ≤ vence ∧ dia ≤ corte then si else abierto
-  | .sinActoHasta dia => if vence < corte ∧ vence ≤ dia ∧ dia ≤ corte then no else abierto
-  | .desconocida => abierto
-
-def ambos : Valor → Valor → Valor
-  | no, _ | _, no => no
-  | si, si => si
-  | _, _ => abierto
-
-def refina (a b : Valor) : Prop := a = abierto ∨ a = b
-
-theorem estable {a b c d : Valor} (ha : refina a c) (hb : refina b d)
-    (h : ambos a b ≠ abierto) : ambos a b = ambos c d := by
-  rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
-  · contradiction
-  · cases b <;> cases c <;> first | rfl | contradiction
-  · cases a <;> cases d <;> first | rfl | contradiction
-  · rfl
-
-theorem exige_ambos (a b : Valor) : ambos a b = si ↔ a = si ∧ b = si := by
-  cases a <;> cases b <;> decide
-
-theorem no_anticipar (vence corte : Nat) (h : corte ≤ vence) (e : Evidencia) :
-    evaluar vence corte e ≠ no := by
-  cases e <;> simp [evaluar, Nat.not_lt.mpr h] <;> split <;> decide
-
-theorem futuro (vence corte dia : Nat) (h : corte < dia) :
-    evaluar vence corte (.consta dia) = abierto ∧
-    evaluar vence corte (.sinActoHasta dia) = abierto := by
-  simp [evaluar, Nat.not_le.mpr h]
 
 inductive Fase where
   | acreditado | pendiente | faltaEvidencia | omisionAcreditada

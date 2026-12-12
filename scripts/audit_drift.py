@@ -44,7 +44,9 @@ DRIFT_RULES: list[dict[str, Any]] = [
         "idNorma": 207436,
         "articulo": "177",
         "bcnPatterns": [r"otorgado por el empleador y puesto su pago a disposición del trabajador dentro de diez días hábiles"],
-        "leanRequiredPatterns": [r"plazoConCobertura \.finiquitoArt177 10 separacion", r"theorem exige_ambos"],
+        "leanRequiredPatterns": [r"plazoConCobertura \.finiquitoArt177 10 separacion",
+                                 r"import LeyChilena\.Kernel\.Evidencia", r"ambos \(evaluar"],
+        "dependencies": {"LeyChilena/Kernel/Evidencia.lean": [r"theorem exige_ambos"]},
         "descripcion": "Código del Trabajo art. 177 inciso primero, vía presencial ordinaria",
     },
     {
@@ -296,6 +298,11 @@ def check_drift_rules(
             errors.append(f"{rule['leanFile']}: archivo Lean no encontrado")
             continue
         lean_text = lean_path.read_text(encoding="utf-8", errors="replace")
+        for relative, patterns in rule.get("dependencies", {}).items():
+            dep = root / relative
+            for pattern in patterns:
+                if not dep.is_file() or not re.search(pattern, dep.read_text(encoding="utf-8")):
+                    errors.append(f"{rule['descripcion']}: falta {pattern} en {relative}")
 
         key = (int(rule["idNorma"]), re.sub(r"[°º.\s]", "", rule["articulo"]).lower())
         hash_entry = hash_index.get(key)
