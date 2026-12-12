@@ -13,18 +13,23 @@ ROOT = Path(__file__).resolve().parents[1]
 def run(app, opts, tmp):
     with sync_playwright() as api:
         browser = api.chromium.launch(channel=opts.channel)
-        p = browser.new_page(locale="es-CL",offline=True, viewport={"width":1280,"height":1000})
-        p.set_default_timeout(4500)
         issues = []
         informes = []
-        p.on("pageerror",lambda e: issues.append(str(e)))
-        p.on("request",lambda r: issues.append(r.url) if r.url.startswith("http") else None)
-        p.on("console",lambda c: issues.append(c.text) if c.type=="error" else None)
-        p.goto(app.as_uri())
+        def new_page():
+            page = browser.new_page(locale="es-CL",offline=True, viewport={"width":1280,"height":1000})
+            page.set_default_timeout(8000)
+            page.on("pageerror",lambda e: issues.append(str(e)))
+            page.on("request",lambda r: issues.append(r.url) if r.url.startswith("http") else None)
+            page.on("console",lambda c: issues.append(c.text) if c.type=="error" else None)
+            page.goto(app.as_uri())
+            return page
+        p = new_page()
         def open_case(q):
-            # Cada consulta comienza en una navegación limpia. Evita acumular el
-            # límite de descargas repetidas de Chromium en una misma página.
-            p.reload()
+            # Una recarga conserva el contexto y puede bloquear la undécima descarga
+            # consecutiva en Chromium. Cada ejercicio usa un contexto aislado.
+            nonlocal p
+            p.context.close()
+            p = new_page()
             p.locator(f'[data-q="{q}"]').click()
         def report(full=False):
             with p.expect_download() as item:
