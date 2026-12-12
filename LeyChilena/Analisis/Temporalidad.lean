@@ -16,14 +16,14 @@ theorem ley19880_art53_en_2025_es_2_anios :
     (evaluarReglaHistorica "ley19880-art53" { anio := 2025, mes := 6, dia := 1 }).map
       (fun (est, r) => (est, r.valorParametro, r.valorNumerico)) =
       some (.vigente, "2 años", some 24) := by
-  native_decide
+  decide
 
 /-- 2. Ley 19.880 Art. 53 en 2026-11-01 (tras Ley 21.850): plazo reducido a 1 año (12 meses). -/
 theorem ley19880_art53_en_2026_11_es_1_anio :
     (evaluarReglaHistorica "ley19880-art53" { anio := 2026, mes := 11, dia := 1 }).map
       (fun (est, r) => (est, r.valorParametro, r.valorNumerico)) =
       some (.vigente, "1 año", some 12) := by
-  native_decide
+  decide
 
 /--
   3. Ley 19.628 Art. 16 vs. Ley 21.719 en 2026-12-08:
@@ -34,7 +34,7 @@ theorem ley19628_vigente_y_ley21719_en_vacancia_2026_12_08 :
     let f : Fecha := { anio := 2026, mes := 12, dia := 8 }
     (evaluarReglaHistorica "ley19628-art16" f).map Prod.fst = some .vigente ∧
     (evaluarReglaHistorica "ley21719-datos" f).map Prod.fst = some .enVacanciaLegal := by
-  native_decide
+  decide
 
 /--
   4. Transición completa de datos personales en 2027-10-15:
@@ -44,7 +44,7 @@ theorem transicion_ley21719_2027_10_15 :
     let f : Fecha := { anio := 2027, mes := 10, dia := 15 }
     (evaluarReglaHistorica "ley19628-art16" f).map Prod.fst = some .derogada ∧
     (evaluarReglaHistorica "ley21719-datos" f).map Prod.fst = some .vigente := by
-  native_decide
+  decide
 
 /--
   5. Gradualidad jornada laboral Art. 22 CT (Ley N° 21.561):
@@ -59,7 +59,7 @@ theorem gradualidad_jornada_ley21561 :
       (fun (_, r) => r.valorNumerico) = some 42 ∧
     (evaluarReglaHistorica "ctrab-art22-jornada" { anio := 2028, mes := 5, dia := 1 }).bind
       (fun (_, r) => r.valorNumerico) = some 40 := by
-  native_decide
+  decide
 
 /-- 6. Ley 19.886 Art. 24: antes y después de la Ley N° 21.634 (2024-12-12). -/
 theorem ley19886_art24_antes_y_despues_ley21634 :
@@ -67,7 +67,7 @@ theorem ley19886_art24_antes_y_despues_ley21634 :
       (fun (_, r) => r.valorParametro) = some "sin suspensión" ∧
     (evaluarReglaHistorica "ley19886-art24" { anio := 2024, mes := 12, dia := 12 }).map
       (fun (_, r) => r.valorParametro) = some "suspensión por reposición" := by
-  native_decide
+  decide
 
 /-- 7. Código Tributario Art. 53: interés penal antes y después de Ley N° 21.713 (2025-01-01). -/
 theorem ct_art53_antes_y_despues_ley21713 :
@@ -75,7 +75,7 @@ theorem ct_art53_antes_y_despues_ley21713 :
       (fun (_, r) => r.valorParametro) = some "1,5% mensual" ∧
     (evaluarReglaHistorica "ct-art53-interes" { anio := 2025, mes := 1, dia := 1 }).map
       (fun (_, r) => r.valorParametro) = some "diario CMF + 3,5%" := by
-  native_decide
+  decide
 
 /-- 8. Garantía legal general según fecha de compra, Ley 21.398 art. quinto transitorio. -/
 theorem ley19496_art21_garantia_3_a_6_meses :
@@ -87,7 +87,7 @@ theorem ley19496_art21_garantia_3_a_6_meses :
     (evaluarReglaHistorica "ley19496-art21" { anio := 2022, mes := 3, dia := 24 }).map
       (fun (est, r) => (est, r.valorParametro, r.valorNumerico)) =
       some (.vigente, "6 meses", some 6) := by
-  native_decide
+  decide
 
 /-- 9. Alias cortos de `vigencias_historicas.json` (`ctrab-art22`, `ct-art53`) resuelven idénticamente. -/
 theorem alias_cortos_vigencias_historicas :
@@ -95,6 +95,6 @@ theorem alias_cortos_vigencias_historicas :
       (fun (_, r) => r.valorNumerico) = some 42 ∧
     (evaluarReglaHistorica "ct-art53" { anio := 2025, mes := 1, dia := 1 }).map
       (fun (_, r) => r.valorParametro) = some "diario CMF + 3,5%" := by
-  native_decide
+  decide
 
 end LeyChilena.Analisis.Temporalidad

@@ -6,6 +6,7 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  workflow_call:
 
 jobs:
   build:
@@ -17,9 +18,19 @@ jobs:
       - name: Build Lean 4 project
         uses: leanprover/lean-action@v1
 
-      - name: Verify zero sorry or axiom in Lean 4 modules
+      - name: Check compiled theorem dependencies and research models
         run: |
-          if grep -rnE '\b(sorry|axiom)\b' LeyChilena/; then
+          lake build leychilena
+          lake env lean docs/austria/Audit.lean
+          lake env lean docs/austria/ImputacionAFC.lean
+          lake env lean docs/austria/Plazo177.lean
+          python3 docs/austria/probes.py
+          python3 scripts/test_fuentes.py
+          python3 scripts/test_plazo177.py
+
+      - name: Verify prohibited commands in Lean modules
+        run: |
+          if grep -rnE '\b(sorry|axiom|native_decide)\b' LeyChilena/; then
             echo "ERROR: Se detectó 'sorry' o 'axiom' en módulos Lean."
             exit 1
           fi
@@ -37,7 +48,7 @@ jobs:
       - name: Run MCP server unit & integration tests
         run: python3 -m unittest discover -s mcp/tests -v
 
-      - name: Run Web engine & Lean <-> JS/Catala differential tests (1,000 vectors)
+      - name: Run Web engine & Lean <-> JS differential tests (1,000 vectors)
         run: |
           node web/tests/test_web_engine.mjs
           node --test web/tests/test_revisor_finiquito.mjs web/tests/test_extraer_finiquito.mjs
@@ -47,7 +58,10 @@ jobs:
         run: |
           python3 -m pip install playwright==1.58.0
           python3 -m playwright install --with-deps chromium
-          python3 scripts/test_importacion_finiquito.py
+          python3 scripts/compile_catala_web.py
+          git diff --exit-code -- web/engine/
+          python3 scripts/preview.py
+          python3 scripts/test_importacion_finiquito.py --paquete
 
       - name: Run Sprint 4 bill-linting, radar & sharded Lake gates
         run: |
@@ -57,7 +71,7 @@ jobs:
           python3 scripts/radar_diario_oficial.py --offline-test
           lake --file lakefile.sharded.toml build LeyChilena_Shard_000
 
-      - name: Run Sprint 5 blind jurisprudential benchmark (v1.0.0)
+      - name: Check regression fixtures and declared preconditions
         run: |
           python3 scripts/run_blind_benchmark.py --validate-schema
           python3 scripts/run_blind_benchmark.py

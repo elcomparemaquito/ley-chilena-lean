@@ -4,6 +4,8 @@
 
 This report compares *Austrian Law in Lean 4* by Harald Schilly and collaborators, edition 1.6, with *Ley Chilena en Lean 4* at local commit `51a2981`.
 
+> **Version note.** This audit describes the historical baseline. Use commit `369cfa0` to repeat the original experiments on that product version. The [research preview](../piloto-finiquito.md) now includes a limited [Article 177 evaluator](../../LeyChilena/Codigos/Plazo177.lean). The updated checks reject the quorum, boundary and coverage failures described below. The current probes require rejection of four deliberate mutations. The compiled check now fails on unapproved theorem dependencies. The Austrian comparison and original counts are preserved for reference.
+
 ## Decision
 
 **Publish the research as a bounded, reproducible study of Chilean employment termination once the release conditions below pass. Hold the current broad legal-verification claim.** The most promising contribution is an evidence-aware finiquito review. Given a dated rule and a set of confirmed documents, it should show what can be established, what depends on a judgment, and what single missing fact would change a result. The same mechanism can later serve other areas of Chilean law.

@@ -7,6 +7,8 @@ Requiere Playwright para Python y el navegador indicado.
 
 from argparse import ArgumentParser
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 import re
 
 from playwright.sync_api import expect, sync_playwright
@@ -88,7 +90,6 @@ def probar_edicion(pagina):
 
 
 def probar_caso_real(pagina, captura):
-    pagina.goto(REVISOR)
     filas = leer(pagina, "finiquito-real-mmdh.pdf", "propuesta")
     expect(pagina.locator("#pdf-estado")).to_contain_text("OCR local en páginas 1")
     # El escaneo dice 'Total'. Verificar el monto ANTES de confirmar su alcance.
@@ -97,6 +98,8 @@ def probar_caso_real(pagina, captura):
     assert pesos(total.locator(".pdf-monto").input_value()) == 353257
     total.locator(".pdf-destino").select_option("liquido")
     aplicar(pagina)
+    expect(pagina.locator("#via-177")).to_have_value("")
+    expect(pagina.locator("#otorgamiento-fuente")).to_have_value("")
     esperados = {"anios": 0, "aviso": 0, "feriado": 353257, "otraIndemnizacion": 0}
     assert columna_aplicada(pagina, "Propuesta") == esperados
     assert pesos(pagina.locator("#liquido").input_value()) == 353257
@@ -118,11 +121,87 @@ def probar_caso_real(pagina, captura):
     print("Caso real: propuesta y cálculo del empleador leídos de PDF distintos, cuatro partidas cotejadas. Líquido $353.257.", flush=True)
 
 
+def probar_indemnizaciones(navegador):
+    """Carga los módulos ES de la web desde el disco mediante un origen de prueba aislado."""
+    origen = "https://ejemplo.invalid/"
+    recursos = {"index.html": "text/html", "app.js": "text/javascript",
+                "engine/calculadoras.js": "text/javascript", "styles.css": "text/css"}
+    pagina = navegador.new_page(locale="es-CL")
+
+    def servir(ruta):
+        archivo = ruta.request.url.removeprefix(origen)
+        if archivo in recursos:
+            ruta.fulfill(path=RAIZ / "web" / archivo, content_type=recursos[archivo] + "; charset=utf-8")
+        else:
+            ruta.abort()
+
+    pagina.route("**/*", servir)
+    pagina.goto(origen + "index.html")
+    pagina.locator('[data-tab="finiquito"]').click()
+    pagina.locator("#fin-sueldo").fill("60")
+    pagina.locator("#fin-anios").fill("5")
+    pagina.locator("#fin-meses").fill("0")
+    boton = pagina.locator("#form-finiquito button[type=submit]")
+    boton.click()
+    expect(pagina.locator("#result-summary")).to_contain_text("300.0000 UF")
+    pagina.locator("#fin-injustificado").check()
+    expect(pagina.locator("#result-summary")).to_be_empty()
+    boton.click()
+    expect(pagina.locator("#result-summary")).to_contain_text("390.0000 UF")
+    pagina.locator("#fin-injustificado").uncheck()
+    pagina.locator("#fin-causal").select_option("art159")
+    boton.click()
+    expect(pagina.locator("#certificado-box")).to_contain_text("Fuera de alcance")
+    pagina.close()
+    print("Calculadora web: 300 UF base, 390 UF con simulación y rechazo fuera de alcance.", flush=True)
+
+
+def probar_plazo(pagina, captura):
+    pagina.goto(REVISOR + "?ejemplo=plazo#plazo-177")
+    informe = pagina.locator("#informe-177")
+    expect(informe).to_have_attribute("data-fase", "faltaEvidencia")
+    expect(informe).to_contain_text("13/05/2025")
+    expect(informe.locator("li")).to_have_count(10)
+    if captura:
+        pagina.locator("#plazo-177").screenshot(path=captura)
+    pagina.locator("#disponibilidad-tipo").select_option("consta")
+    pagina.locator("#disponibilidad-fecha").fill("2025-05-13")
+    expect(informe).to_contain_text("pendiente de confirmar")
+    pagina.locator("#disponibilidad-fuente").fill("Carta de pago, pág. 2")
+    expect(informe).to_have_attribute("data-fase", "acreditado")
+    pagina.locator("#disponibilidad-tipo").select_option("ausente")
+    expect(informe).to_have_attribute("data-fase", "omisionAcreditada")
+    pagina.locator("#corte-177").fill("2025-05-13")
+    expect(informe).to_have_attribute("data-fase", "pendiente")
+    pagina.locator("#via-177").select_option("otra")
+    expect(informe).to_contain_text("Fuera del alcance")
+    pagina.locator("#via-177").select_option("ordinaria")
+    pagina.set_viewport_size({"width": 390, "height": 844})
+    assert pagina.locator("#plazo-177").evaluate("(el) => el.scrollWidth <= el.clientWidth")
+    pagina.set_viewport_size({"width": 1180, "height": 930})
+    print("Art. 177: cuatro estados, alcance, referencia obligatoria y vista móvil.", flush=True)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--channel", help="Canal de Chromium instalado, por ejemplo msedge o chrome.")
     parser.add_argument("--captura", type=Path, help="Guardar el resultado visible del caso real en PNG.")
+    parser.add_argument("--captura-plazo", type=Path)
+    parser.add_argument("--paquete", action="store_true", help="Prueba la copia local creada por scripts/preview.py")
     args = parser.parse_args()
+    if args.paquete:
+        global REVISOR, EJEMPLOS
+        with TemporaryDirectory() as tmp:
+            with ZipFile(RAIZ / ".lake/preview/finiquito-investigacion.zip") as z:
+                z.extractall(tmp)
+            REVISOR = (Path(tmp) / "revisor-finiquito.html").as_uri()
+            EJEMPLOS = Path(tmp) / "ejemplos-pdf"
+            ejecutar(args)
+    else:
+        ejecutar(args)
+
+
+def ejecutar(args):
     with sync_playwright() as playwright:
         navegador = playwright.chromium.launch(channel=args.channel)
         pagina = navegador.new_page(locale="es-CL", viewport={"width": 1180, "height": 930}, device_scale_factor=1.2)
@@ -131,8 +210,10 @@ def main():
         pagina.route("http://**/*", lambda ruta: ruta.abort())
         pagina.route("https://**/*", lambda ruta: ruta.abort())
         try:
+            probar_indemnizaciones(navegador)
             for formato, conceptos, liquido in FORMATOS:
                 probar_formato(pagina, formato, conceptos, liquido)
+            probar_plazo(pagina, args.captura_plazo)
             probar_caso_real(pagina, args.captura)
         finally:
             navegador.close()

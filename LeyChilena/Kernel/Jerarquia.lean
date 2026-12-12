@@ -16,7 +16,7 @@ namespace LeyChilena.Kernel
 inductive JerarquiaNormativa where
   | constitucion          -- Constitución Política de la República (CPR)
   | tratadoDDHH           -- Tratados Internacionales de Derechos Humanos (Art. 5° inc. 2° CPR)
-  | leyOrganicaConst      -- Ley Orgánica Constitucional (LOC, quórum 4/7 + control TC)
+  | leyOrganicaConst      -- Ley Orgánica Constitucional (LOC, quórum según art. 66 CPR vigente)
   | leyQuorumCalificado   -- Ley de Quórum Calificado (LQC, mayoría absoluta)
   | leyOrdinaria          -- Ley Ordinaria, DFL, DL y Códigos con rango legal
   | reglamento            -- Decretos Supremos, Reglamentos, Ordenanzas

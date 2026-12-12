@@ -18,12 +18,10 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from articulos_bcn import ART_NUM_FROM_TEXT_RE as ART_HEADER_NUM_RE, buscar_texto
+
 ID_NORMA_URL_RE = re.compile(r"idNorma=(\d+)")
 LEY_CITE_RE = re.compile(r"Ley\s+N[°º]?\s*([\d.]+)", re.IGNORECASE)
-ART_HEADER_NUM_RE = re.compile(
-    r"^(?:Art[íi]culo|ART[ÍI]CULO|Art\.?)\s+([0-9]+(?:\s*(?:bis|ter|qu[aá]ter|quinquies|sexies|septies|octies))?|[A-Za-z0-9°º]+)",
-    re.IGNORECASE,
-)
 DEROGADO_RE = re.compile(
     r"^(?:Art[íi]culo|ART[ÍI]CULO|Art\.?)?\s*[0-9A-Za-z°º.\-]*\s*[\-–—.]?\s*(?:DEROGAD[OA]|Suprimid[oa])\b",
     re.IGNORECASE,
@@ -191,17 +189,12 @@ def ingest_act(
     }
 
 
-def find_article_in_json(json_path: Path, articulo: str) -> str | None:
+def find_article_in_json(json_path: Path, articulo: str, huella: str | None = None) -> str | None:
     """Busca el texto de un artículo en un JSON de `corpus_chile_law` o `corpus`."""
     if not json_path.is_file():
         return None
     data = json.loads(json_path.read_text(encoding="utf-8"))
-    target = re.sub(r"[°º.\s]", "", articulo).lower()
-    for art in data.get("articulos", []):
-        num = re.sub(r"[°º.\s]", "", str(art.get("numero", ""))).lower()
-        if num == target:
-            return str(art.get("texto", ""))
-    return None
+    return buscar_texto(data, articulo, huella)
 
 
 def build_bcn_hashes(
@@ -210,6 +203,10 @@ def build_bcn_hashes(
     out_hashes_path: Path,
 ) -> dict[str, Any]:
     """Genera `data/bcn_hashes.json` con hashes SHA-256 y snippets de todos los artículos Nivel B."""
+    anteriores = {}
+    if out_hashes_path.is_file():
+        old = json.loads(out_hashes_path.read_text(encoding="utf-8"))
+        anteriores = {(a["idNorma"], a["articulo"]): a["sha256"] for a in old["articles"]}
     entries: list[dict[str, Any]] = []
     known_ids: set[int] = set()
 
@@ -232,10 +229,11 @@ def build_bcn_hashes(
         bcn_json = corpus_bcn_dir / f"{nid}.json"
 
         for art_num in spec["articulos"]:
-            txt = find_article_in_json(bcn_json, art_num)
+            previo = anteriores.get((nid, art_num))
+            txt = find_article_in_json(bcn_json, art_num, previo)
             source = f"bcn/{nid}"
             if txt is None:
-                txt = find_article_in_json(cl_json, art_num)
+                txt = find_article_in_json(cl_json, art_num, previo)
                 source = f"chile-law/{spec['slug']}"
             if txt is None:
                 print(f"[WARN] No encontrado Art. {art_num} de {spec['norma']} ({nid})", file=sys.stderr)
@@ -244,7 +242,7 @@ def build_bcn_hashes(
             entries.append(
                 {
                     "norma": spec["norma"],
-                    "leanFile": spec["leanFile"],
+                    "leanFile": "LeyChilena/Codigos/Plazo177.lean" if (nid, art_num) == (207436, "177") else spec["leanFile"],
                     "idNorma": nid,
                     "articulo": art_num,
                     "source": source,
@@ -253,6 +251,9 @@ def build_bcn_hashes(
                 }
             )
 
+    faltantes = set(anteriores) - {(a["idNorma"], a["articulo"]) for a in entries}
+    if faltantes:
+        raise ValueError(f"No se reemplaza el inventario con una lectura parcial. Revisar {sorted(faltantes)}")
     payload = {
         "schemaVersion": 1,
         "knownIdNormas": sorted(known_ids),

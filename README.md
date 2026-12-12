@@ -1,24 +1,29 @@
 # Ley Chilena en Lean 4 (`ley-chilena-lean`)
 
-Infraestructura abierta para la **formalización, verificación deductiva, higiene legislativa (*bill-linting*) y explicación hermenéutica del Derecho Chileno** en **Lean 4** y **Catala**.
+**Versión de investigación.** Este repositorio combina reglas ejecutables en Lean 4, un catálogo de textos y herramientas de revisión en JavaScript. Cada demostración depende de la regla implementada y sus supuestos. Está pendiente una validación jurídica independiente.
 
-`ley-chilena-lean` une la certeza matemática de los demostradores interactivos de teoremas (`0 sorry`, `0 axiom`) con la teoría contemporánea de la argumentación jurídica: audita proyectos de ley del Congreso Nacional antes de su votación (**CBO Lógico Legislativo**) y provee motores ejecutables (CLI, Servidor MCP para agentes de IA y Calculadoras Web 100% *client-side*) que separan explícitamente la **justificación interna** verificada en Lean 4, la **elección hermenéutica** adoptada y las **cuestiones críticas derrotantes** en litigación real.
+## Probar el revisor de finiquito
 
----
+Abre [el revisor local](web/revisor-finiquito.html) desde tu equipo. Puedes comparar dos PDF, corregir el borrador y revisar el plazo del art. 177 por separado. El botón **Probar finiquito real** carga un extracto anonimizado de un expediente público. **Ver ejemplo en otra pestaña** muestra un caso de fechas ficticio que no corresponde a ese expediente.
 
-## Estado y Métricas Verificadas (`v1.0.0` / Arquitectura Epistémica `v1.1`)
+[Guía del piloto](docs/piloto-finiquito.md) · [Protocolo de revisión independiente](docs/revision-independiente.md) · [Captura de la revisión del plazo](docs/plazo177-revisor.png) · [Caso real y fuentes](web/ejemplos-pdf/caso-mmdh.md) · [Auditoría metodológica frente a Austria](docs/austria/README.md)
 
-| Indicador | Resultado Verificado | Comando / Fuente de Verificación |
+Para crear una copia portátil ejecuta **`python scripts/preview.py`**. El ZIP queda en `.lake/preview/finiquito-investigacion.zip`. Descomprime todos sus archivos antes de abrir el HTML. La generación usa una lista cerrada de ejemplos.
+
+## Qué comprueban las pruebas
+
+| Evidencia | Alcance | Comando |
 |---|---|---|
-| **Módulos Lean 4 compilados** | **`151` módulos** bajo `LeyChilena/` (`153` archivos `.lean` con `LeyChilena.lean` y `Main.lean`), **`0 sorry` y `0 axiom`** | `lake build && lake build leychilena` |
-| **Cobertura Nivel B sellada (SHA-256)** | **`313` artículos críticos** sellados criptográficamente contra XML oficial BCN + **`6.623` `idNormas`** indexados (`15` reglas anti-deriva, `0` deriva) | `python scripts/audit_drift.py --ci` |
-| **Cobertura Nivel A (Catálogo Nacional)** | Constitución, **14 Códigos de la República**, **90 leyes citadas** (`8.768` arts. en 12 cuerpos nucleares) y manifiesto sharded de **`22.811` normas** | `lake --file lakefile.sharded.toml build LeyChilena_Shard_000` |
-| **Pruebas de regresión** | **110 escenarios** agrupados como CS (35), SII (30), CGR (24), TC (18) y normativa (3). En 29 fichas se declaran precondiciones. | `python scripts/run_blind_benchmark.py` |
-| **Paridad Diferencial Lean 4 ↔ Catala/JS** | **`1.000 / 1.000` vectores** idénticos (`0` discrepancias entre binario Lean 4 y motor Web/Catala) | `python scripts/test_differential.py` |
-| **Calendario y vigencia** | 215 feriados en el catálogo 2020–2030 y 57 escenarios de CLI. Para Ñuble se distingue Chillán, Chillán Viejo y las demás comunas. | `python scripts/test_cli_plazos.py` |
-| **Servidor MCP y web** | 18 pruebas MCP, una de ellas requiere el corpus local opcional. Pruebas de calculadoras, revisión por partida e importación PDF. | `python -m unittest discover -s mcp/tests` / `node --test web/tests/test_web_engine.mjs web/tests/test_revisor_finiquito.mjs web/tests/test_extraer_finiquito.mjs` |
+| Biblioteca y CLI | 152 archivos bajo LeyChilena. Compilación y comprobación de las dependencias de los teoremas importados por la raíz. El control de auxiliares del compilador es informativo. | `lake build`, `lake build leychilena`, `lake env lean docs/austria/Audit.lean` |
+| Fuentes | Inventario de 313 huellas y 6.623 identificadores. Se contrastan patrones de 17 reglas. Sin corpus local se usan extractos guardados. | `python scripts/audit_drift.py --ci`, `python scripts/test_fuentes.py` |
+| Escenarios | 110 resultados de regresión con 29 listas de precondiciones abiertas. Sin estimación de precisión jurídica. | `python scripts/run_blind_benchmark.py` |
+| Implementaciones | 1.000 entradas Lean y JavaScript. El IGC tiene tolerancia de 0,011 UTA en dos campos. Se comparan fechas y los componentes del subtotal laboral. | `python scripts/test_differential.py` |
+| Plazo del finiquito | 83 escenarios y 6 rechazos en Lean y JS. El usuario confirma la vía, los hechos y sus respaldos. | `python scripts/test_plazo177.py` |
+| Calendario | 57 escenarios de CLI y controles adicionales del límite 2020–2030. | `python scripts/test_cli_plazos.py` |
+| Navegador | Tres modelos con importes ficticios, extracto real, control de edición y cuatro estados del art. 177. Requiere Playwright y Chromium. | `python scripts/test_importacion_finiquito.py --paquete` |
+| MCP y JS | La prueba de corpus de MCP requiere datos opcionales. | `python -m unittest discover -s mcp/tests`, `node --test web/tests/test_web_engine.mjs web/tests/test_revisor_finiquito.mjs web/tests/test_extraer_finiquito.mjs` |
 
----
+El control compilado permite `propext`, `Classical.choice` y `Quot.sound` en dependencias de teoremas. Once ejemplos antes comprobados por evaluación nativa se demuestran con `decide`. Otros 16 se ejecutan como pruebas de regresión `#guard`. Los motores del navegador, el OCR y los archivos Catala quedan fuera de esa garantía.
 
 ## Fundamentos Intelectuales, Jurídicos y Técnicos
 
@@ -37,18 +42,16 @@ Un sistema serio de *Law as Code* no puede caer en el deductivismo ingenuo de fi
 - **Douglas Walton (*Esquemas Argumentativos y Cuestiones Críticas*):** El razonamiento jurídico es estructuralmente **derrotable (*defeasible*)**. Toda conclusión deductiva *prima facie* puede revertirse en litigio si concurre una excepción de *lex specialis*, una cláusula antielusiva (como la NGA tributaria), una causal fáctica de suspensión/interrupción o una inaplicabilidad constitucional (**Cuestiones Críticas de Walton**).
 
 Por ello, **cada salida de `ley-chilena-lean` en la CLI, en el servidor MCP y en los Certificados Web separa explícitamente tres capas**:
-1. **`justificacion_interna`:** El cálculo y teorema verificado en Lean 4 / Catala (`0 sorry`, cero alucinación aritmética o de calendario).
+1. **`justificacion_interna`** describe las operaciones efectuadas por el motor seleccionado.
 2. **`eleccion_hermeneutica`:** Qué premisa interpretativa construyó la regla aplicada (p. ej., tesis de Unificación de la Cuarta Sala de la Corte Suprema en el Art. 510 inc. 1° CT vs. regla contractual de 6 meses del inc. 2°).
 3. **`cuestiones_criticas_walton`:** Lista accionable de preguntas fácticas, probatorias, constitucionales o de especialidad capaces de derrotar el cálculo en un juicio real.
 
 ### 4. Catala / Inria (Denis Merigoux et al. y Sarah Lawsky): *Literate Programming* y *Default Logic*
-Adoptamos la metodología del lenguaje **[Catala](https://catala-lang.org)** —desarrollado en **Inria** por **Denis Merigoux**, Nicolas Chataing, Jonathan Protzenko y **Sarah Lawsky**— en nuestras especificaciones ejecutables (`catala/*.catala_en`):
-- **Programación literaria (*literate programming*):** El código lógico se escribe intercalado inciso por inciso debajo del texto literal de la ley chilena, permitiendo que abogados y desarrolladores auditen exactamente el mismo documento.
-- **Lógica por defecto (*default logic*):** Modela fielmente la estructura de **regla general → excepción → contraexcepción** característica del derecho tributario, laboral y procesal (en espejo con `ReglaDerrotable` en `LeyChilena/Kernel/Reglas.lean`), validada mediante **1.000 vectores de verificación diferencial** contra Lean 4 (`0` discrepancias).
+Los archivos de `catala/` son especificaciones experimentales. El generador de JavaScript registra sus huellas. Las pruebas diferenciales ejecutan el CLI Lean y una implementación JavaScript escrita por separado. La ejecución independiente de Catala sigue pendiente.
 
 ### 5. Fuentes Normativas Oficiales: BCN / Ley Chile y Contraste Histórico con `legalize-cl`
-- **Fuente primaria oficial en vivo — [Biblioteca del Congreso Nacional de Chile (BCN / Ley Chile)](https://www.bcn.cl/leychile):** Toda referencia normativa utiliza el identificador canónico `idNorma` de Ley Chile y su servicio XML oficial. Los `313` artículos Nivel B están sellados con hashes SHA-256 en `data/bcn_hashes.json` y monitoreados frente a reformas del Diario Oficial mediante `scripts/radar_diario_oficial.py` y `scripts/audit_drift.py --ci`.
-- **Contraste histórico en Git — [`legalize-cl`](https://github.com/legalize-dev/legalize-cl) y [`lexifina/chile-law`](https://github.com/lexifina/chile-law):** Utilizados para validación cruzada de textos consolidados (`CL-{idNorma}.md`, `6.401` normas en `legalize-cl`) y trazabilidad histórica de vigencias *point-in-time*. *(Nota de transparencia documental: ni `data/legalize-cl` ni `data/chile-law` incluyen carpetas o archivos de jurisprudencia judicial/administrativa; los `110` casos jurisprudenciales evaluados en el proyecto provienen del dataset curado [`benchmarks/casos_ciegos_v1.json`](benchmarks/casos_ciegos_v1.json)).*
+- **Fuente primaria oficial en vivo — [Biblioteca del Congreso Nacional de Chile (BCN / Ley Chile)](https://www.bcn.cl/leychile):** Toda referencia normativa utiliza el identificador canónico `idNorma` de Ley Chile y su servicio XML oficial. Los `313` artículos Nivel B están sellados con hashes SHA-256 en `data/bcn_hashes.json` y comparados con XML de BCN en las ejecuciones en línea mediante `scripts/radar_diario_oficial.py` y `scripts/audit_drift.py --ci`.
+- **Contraste histórico en Git — [`legalize-cl`](https://github.com/legalize-dev/legalize-cl) y [`lexifina/chile-law`](https://github.com/lexifina/chile-law):** Utilizados para validación cruzada de textos consolidados (`CL-{idNorma}.md`, `6.401` normas en `legalize-cl`) y trazabilidad histórica de vigencias *point-in-time*. *(Nota de transparencia documental: ni `data/legalize-cl` ni `data/chile-law` incluyen carpetas o archivos de jurisprudencia judicial/administrativa; los `110` escenarios de regresión evaluados en el proyecto provienen del dataset curado [`benchmarks/casos_ciegos_v1.json`](benchmarks/casos_ciegos_v1.json)).*
 
 ---
 
@@ -62,9 +65,9 @@ flowchart TB
         HIST["lexifina/chile-law<br/>y legalize-cl"] --> HASH
     end
 
-    subgraph S2["2. Núcleo Formal Verificado"]
+    subgraph S2["2. Implementaciones"]
         direction LR
-        LEAN["Lean 4 (151 módulos)<br/>0 sorry · 0 axiom"] <-->|"1.000/1.000<br/>Diff Test"| CAT["Catala (3 specs)<br/>Default Logic"]
+        LEAN["Lean 4 · biblioteca y CLI"] <-->|"1.000/1.000<br/>Diff Test"| CAT["JavaScript · navegador"]
     end
 
     HASH --> S2
@@ -75,7 +78,7 @@ flowchart TB
 
     subgraph S4["3B. Vía Forense y Ciudadana (Müller / Alexy / Walton)"]
         direction TB
-        CLI["CLI leychilena<br/>8 subcomandos"] --> MCP["Servidor MCP<br/>Agentes IA"]
+        CLI["CLI leychilena<br/>9 subcomandos"] --> MCP["Servidor MCP<br/>Agentes IA"]
         WEB["Web Client-Side<br/>Calculadoras JS"]
         OUT["Salida Tripartita:<br/>Justificación Interna · Elección Hermenéutica · Walton"]
         MCP --> OUT
@@ -95,7 +98,7 @@ flowchart TB
 
 ## 11 Casos de Uso, Asimetrías y Trampas Reales del Derecho Chileno Detectadas
 
-Todos estos casos están demostrados formalmente en `LeyChilena/Analisis/*.lean` y explicados con profundidad práctica para abogados y ciudadanos en **[`docs/explicacion-casos-abogado.md`](docs/explicacion-casos-abogado.md)**:
+Los siguientes ejemplos corresponden a los supuestos documentados en `LeyChilena/Analisis/*.lean` y explicados con profundidad práctica para abogados y ciudadanos en **[`docs/explicacion-casos-abogado.md`](docs/explicacion-casos-abogado.md)**:
 
 1. **El "Sábado Mágico" en Fiestas Patrias 2026 (`2026-09-14 + 15 días`):** Un mismo plazo de 15 días vence el **sábado `2026-10-03`** en juicio tributario ante el **TTA** o sede civil (`CPC Art. 66`, aplicable al TTA por `CT Arts. 131 y 148`: **el sábado es hábil**), pero recién el **martes `2026-10-06`** en etapa administrativa ante el **SII** o la Administración (`CT Art. 10` y `Ley 19.880 Art. 25`: **el sábado es inhábil**), y el **`2026-09-29`** en días corridos (`CC Art. 50`). Confundir sede SII con sede TTA cuesta perder el juicio por 3 días de extemporaneidad.
 2. **Temporalidad *Point-in-Time* y Vacancia Legal (`--fecha-hecho`):**
@@ -113,11 +116,11 @@ Todos estos casos están demostrados formalmente en `LeyChilena/Analisis/*.lean`
 
 ---
 
-## Benchmark Ciego Jurisprudencial y Administrativo (`110 / 110 = 100,0%`)
+## Regresión de escenarios jurídicos
 
-El evaluador compara los resultados del CLI y del motor web con las salidas esperadas de 110 escenarios. Las etiquetas institucionales son las del conjunto de ejemplos. Las regresiones normativas se cuentan aparte. [Casos](benchmarks/casos_ciegos_v1.json) · [Informe](docs/reporte-benchmark-v1.md)
+El modo automático compara la salida de un motor por caso (107 CLI y 3 JS) con las salidas esperadas de 110 escenarios. Las etiquetas institucionales son las del conjunto de ejemplos. Las regresiones normativas se cuentan aparte. [Casos](benchmarks/casos_ciegos_v1.json) · [Informe](docs/reporte-benchmark-v1.md)
 
-| Institución | Casos | Precisión | Materias Evaluadas |
+| Etiqueta de la ficha | Casos | Coincidencias | Materias Evaluadas |
 |---|---|---|---|
 | **Corte Suprema (CS)** | `35` | **`35 / 35` (`100,0%`)** | Unificación Art. 510 CT (24m vs. 6m), Finiquitos Arts. 162/163/168/172 y pre-1981, TTA sábado hábil (Art. 66 CPC), Pagaré Ley 18.092 vs. CCom Art. 822 vs. CC Art. 2520, Prórroga CPP Art. 14 y Expulsión Art. 141 Ley 21.325 |
 | **Servicio de Impuestos Internos (SII)** | `30` | **`30 / 30` (`100,0%`)** | Escala IGC Art. 52 (8 tramos) y autoridades Art. 52 bis b), *Income splitting* + NGA / Art. 14 A N° 9 / Soc. Profesionales / Art. 53 LIR, Plazos Art. 10 y Carta Art. 11 CT, Interés diario Ley 21.713, RAV Art. 123 bis, Reclamo 1 año Art. 124 inc. 3°, Art. 126 N° 2 y Art. 200 CT |
@@ -128,7 +131,7 @@ El evaluador compara los resultados del CLI y del motor web con las salidas espe
 
 ---
 
-## Interfaces de Uso: CLI (8 Subcomandos), Servidor MCP y Web
+## Interfaces de Uso: CLI (9 Subcomandos), Servidor MCP y Web
 
 ### 1. CLI Ejecutable (`lake exe leychilena`)
 
@@ -146,7 +149,13 @@ lake exe leychilena prescripcion --materia civil --meses 72 --acreedor-incapaz -
 lake exe leychilena prescripcion --materia cambiaria --meses 12 --json
 
 # 4. Subtotal de indemnizaciones en centésimos de UF (arts. 162, 163, 168 y 172 CT)
-lake exe leychilena finiquito --causal art161 --sueldo-uf 120 --anios 14 --sin-aviso --json
+# Sin recargo por defecto. Añade --simular-art168 solo para simular la decisión judicial.
+lake exe leychilena finiquito --causal art161 --sueldo-uf 60 --anios 5 --json
+lake exe leychilena finiquito --causal art161 --sueldo-uf 120 --anios 14 --sin-aviso --simular-art168 --json
+# Los meses se entienden exactos. --dias-adicionales permite distinguir 6 meses y un día.
+# subtotal_diezmilesimas_uf conserva la precisión. Los alias cent_uf se truncan.
+lake exe leychilena plazo177 --presencial-ordinario --separacion 2025-04-30 --corte 2025-05-14 --otorgamiento consta/2025-05-09 --json
+# --disponibilidad consta/AAAA-MM-DD o ausente/AAAA-MM-DD solo con evidencia afirmativa.
 
 # 5. Vigencia normativa Point-in-Time y vacancia legal (--fecha-hecho YYYY-MM-DD)
 lake exe leychilena vigencia --regla ley19880-art53 --fecha-hecho 2026-11-01 --json
@@ -209,7 +218,7 @@ En la consulta `ley19496-art21`, usa la fecha de compra en `--fecha-hecho`. El p
 ```
 
 ### 2. Servidor MCP para Agentes de IA (`mcp/` — `ley-chilena-mcp`)
-Conecta asistentes como Claude Desktop, Cursor o Antigravity por `stdio` (JSON-RPC 2.0) para eliminar alucinaciones normativas y aritméticas mediante 5 herramientas verificadas (`calcular_plazo`, `simular_igc`, `auditar_prescripcion`, `verificar_vigencia` y `consultar_norma_bcn`), devolviendo citas canónicas a BCN, hashes SHA-256, `justificacion_interna`, `eleccion_hermeneutica` y `cuestiones_criticas_walton`. Ver **[`mcp/README.md`](mcp/README.md)**.
+Conecta asistentes como Claude Desktop, Cursor o Antigravity por `stdio` (JSON-RPC 2.0) para consultar cinco herramientas locales (`calcular_plazo`, `simular_igc`, `auditar_prescripcion`, `verificar_vigencia` y `consultar_norma_bcn`), devolviendo citas canónicas a BCN, hashes SHA-256, `justificacion_interna`, `eleccion_hermeneutica` y `cuestiones_criticas_walton`. Ver **[`mcp/README.md`](mcp/README.md)**.
 
 ### 3. Calculadoras Web 100% Client-Side (`web/index.html`)
 Interfaz estática sin backend ni envío de datos sensibles de clientes a terceros: calcula Plazos Chilenos (2020–2030), IGC (Art. 52 y Art. 52 bis) y el subtotal de indemnizaciones por término de contrato emitiendo **Certificados de Explicabilidad** con enlaces directos a Ley Chile y separación visual entre Justificación Interna, Elección Hermenéutica y Cuestiones Críticas de Walton.
@@ -247,7 +256,7 @@ ley-chilena-lean/
 - **[`docs/filosofia-y-utilidad-practica.md`](docs/filosofia-y-utilidad-practica.md):** Síntesis teórico-práctica sobre el *CBO Lógico* de Bommarito y la arquitectura hermenéutica explícita (Müller, Alexy y Walton / Pizani).
 - **[`docs/explicacion-casos-abogado.md`](docs/explicacion-casos-abogado.md):** Guía jurídica exhaustiva de los 11 casos, asimetrías y trampas legales en Chile (qué ocurre en la práctica, fundamento legal/jurisprudencial y qué debe hacer el abogado o ciudadano).
 - **[`docs/guia-juristas.md`](docs/guia-juristas.md):** Ruta **Zero-Lean** para que abogados, jueces, académicos y estudiantes auditen reglas o aporten casos sin programar en Lean 4.
-- **[`docs/reporte-benchmark-v1.md`](docs/reporte-benchmark-v1.md):** Resultados detallados del Benchmark Ciego (`110/110 = 100,0%`).
+- **[`docs/reporte-benchmark-v1.md`](docs/reporte-benchmark-v1.md):** Resultados de regresión (`110/110 = 100,0%`).
 - **[`docs/discrepancias-practicas.md`](docs/discrepancias-practicas.md), [`docs/validacion-abogado-experto.md`](docs/validacion-abogado-experto.md) y [`docs/validacion-nuevas-discordancias.md`](docs/validacion-nuevas-discordancias.md):** Auditorías adversariales contra doctrina, reformas recientes y jurisprudencia chilena.
 
 ---
@@ -262,7 +271,7 @@ ley-chilena-lean/
 lake build
 lake build leychilena
 
-# 2. Auditoría anti-deriva SHA-256 BCN vs. Lean 4 (313 artículos Nivel B, 15 reglas)
+# 2. Auditoría anti-deriva SHA-256 BCN vs. Lean 4 (313 artículos Nivel B, 17 reglas)
 python scripts/audit_drift.py --ci
 
 # 3. Calendario, vigencia y validación de entradas (57 escenarios CLI)
@@ -274,8 +283,10 @@ python -m unittest discover -s mcp/tests -v
 # 5. Calculadoras web, revisor de finiquitos y comparación Lean ↔ JS
 node --test web/tests/test_web_engine.mjs web/tests/test_revisor_finiquito.mjs web/tests/test_extraer_finiquito.mjs
 python scripts/test_differential.py
+python scripts/test_plazo177.py
+python scripts/test_fuentes.py
 
-# 6. Benchmark Ciego Jurisprudencial CS / SII / CGR / TC (110/110 = 100%)
+# 6. conjunto de regresión Jurisprudencial CS / SII / CGR / TC (110/110 = 100%)
 python scripts/run_blind_benchmark.py
 ```
 
@@ -285,7 +296,7 @@ python scripts/run_blind_benchmark.py
 
 ¡Las contribuciones de abogados/as, jueces/as, asesores legislativos, académicos/as e ingenieros/as en métodos formales son bienvenidas!
 
-- **Si eres jurista y no programas en Lean 4:** Revisa la **[Guía para Juristas (`docs/guia-juristas.md`)](docs/guia-juristas.md)** y utiliza nuestros 3 formularios guiados de GitHub Issues (*Reforma o Deriva BCN*, *Discordancia Jurídica / Lex Specialis* y *Nuevo Caso para el Benchmark Ciego*).
+- **Si eres jurista y no programas en Lean 4:** Revisa la **[Guía para Juristas (`docs/guia-juristas.md`)](docs/guia-juristas.md)** y utiliza nuestros 3 formularios guiados de GitHub Issues (*Reforma o Deriva BCN*, *Discordancia Jurídica / Lex Specialis* y *Nuevo Caso para el conjunto de regresión*).
 - **Si envías código o Pull Requests:** Consulta **[`CONTRIBUTING.md`](CONTRIBUTING.md)**. Todo cambio normativo está sujeto a nuestra política de **revisión dual (*dual sign-off*)** en `.github/CODEOWNERS`: validación técnica (`0 sorry`, `0` deriva, paridad diferencial) + validación jurídica (fidelidad al *Normtext* BCN y explicitación hermenéutica).
 
 ---

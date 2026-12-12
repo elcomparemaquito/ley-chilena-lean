@@ -1,7 +1,7 @@
 # Auditoría Jurídica Sprint 4: Linter de Boletines del Congreso Nacional (`LintBoletines/`)
 
 **Auditor:** Abogado Chileno Experto / Auditor Jurídico (`abogado-experto`)  
-**Alcance:** Validación jurídica de [`AstIndicacion.lean`](file:///C:/Users/56989/.gemini/antigravity/scratch/ley-chilena-lean/LeyChilena/LintBoletines/AstIndicacion.lean), [`SimuladorBoletin.lean`](file:///C:/Users/56989/.gemini/antigravity/scratch/ley-chilena-lean/LeyChilena/LintBoletines/SimuladorBoletin.lean), [`CasosBoletines.lean`](file:///C:/Users/56989/.gemini/antigravity/scratch/ley-chilena-lean/LeyChilena/LintBoletines/CasosBoletines.lean), [`scripts/parse_boletin.py`](file:///C:/Users/56989/.gemini/antigravity/scratch/ley-chilena-lean/scripts/parse_boletin.py) y [`data/ejemplos_boletines/boletin_prueba.json`](file:///C:/Users/56989/.gemini/antigravity/scratch/ley-chilena-lean/data/ejemplos_boletines/boletin_prueba.json), en su correspondencia con la técnica legislativa chilena (Manuales SEGPRES / Comisiones del Congreso Nacional / Ley N° 18.918 LOC del Congreso Nacional).
+**Alcance:** Validación jurídica de [`AstIndicacion.lean`](../LeyChilena/LintBoletines/AstIndicacion.lean), [`SimuladorBoletin.lean`](../LeyChilena/LintBoletines/SimuladorBoletin.lean), [`CasosBoletines.lean`](../LeyChilena/LintBoletines/CasosBoletines.lean), [`scripts/parse_boletin.py`](../scripts/parse_boletin.py) y [`data/ejemplos_boletines/boletin_prueba.json`](../data/ejemplos_boletines/boletin_prueba.json), en su correspondencia con la técnica legislativa chilena (Manuales SEGPRES / Comisiones del Congreso Nacional / Ley N° 18.918 LOC del Congreso Nacional).
 
 ---
 

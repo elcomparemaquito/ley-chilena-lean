@@ -132,6 +132,7 @@ test("Finiquito: 120 UF, 14 anios, Art. 161 sin aviso previo = 1377.00 UF exacto
     mesesFraccion: 0,
     causal: "art161Necesidades",
     conAvisoPrevio: false,
+    despidoDeclaradoInjustificado: true,
     conTope11Anios: true,
   });
   assert.equal(res.sueldo_base_tope_uf, 90);
@@ -163,4 +164,29 @@ test("Renuncia: el subtotal de indemnizaciones es cero y deja pendientes otras p
   assert.match(renuncia.alcance, /remuneraciones pendientes/);
   assert.match(renuncia.alcance, /feriado legal o proporcional/);
   assert.ok(renuncia.certificado.advertencias.includes(renuncia.alcance));
+});
+
+test("Cobertura cerrada incluso durante la notificación y la prórroga", () => {
+  for (const args of [
+    { desde: "2019-12-31", dias: 1 },
+    { desde: "2030-12-31", dias: 1 },
+    { desde: "2030-12-30", dias: 0, notificacion: "carta-admin" },
+    { desde: "2030-12-30", dias: 1, regimen: "cpp", region: "bancario" },
+  ]) assert.throws(() => calcularPlazoChileno(args), /cobertura/);
+  assert.equal(calcularPlazoChileno({ desde: "2030-12-30", dias: 1 }).fecha_vencimiento, "2030-12-31");
+});
+
+test("Art. 168 requiere simulación expresa y conserva diezmilésimas de UF", () => {
+  const caso = { sueldoUF: 60, aniosCompletos: 5 };
+  const base = calcularFiniquito(caso);
+  assert.equal(base.escenario, "base");
+  assert.equal(base.subtotal_indemnizaciones_uf, 300);
+  assert.equal(base.recargo_uf, 0);
+  assert.equal(calcularFiniquito({ ...caso, despidoDeclaradoInjustificado: true }).total_uf, 390);
+  assert.equal(calcularFiniquito({ ...caso, sueldoUF: 60.01, aniosCompletos: 1, despidoDeclaradoInjustificado: true }).total_uf, 78.013);
+  assert.throws(() => calcularFiniquito({ ...caso, causal: "art159" }), /alcance/);
+  assert.throws(() => calcularFiniquito({ ...caso, mesesFraccion: 12 }), /11/);
+  assert.throws(() => calcularFiniquito({ ...caso, despidoDeclaradoInjustificado: "false" }), /supuestos/);
+  assert.equal(aniosComputablesArt163(3, 6, true, false), 3);
+  assert.equal(aniosComputablesArt163(3, 6, true, true), 4);
 });

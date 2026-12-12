@@ -12,6 +12,7 @@
 import LeyChilena.Kernel.TiposBasicos
 import LeyChilena.Kernel.Jerarquia
 import LeyChilena.Kernel.Reglas
+import LeyChilena.Kernel.Calendario
 
 namespace LeyChilena.Constitucion
 
@@ -101,33 +102,65 @@ theorem art13_ciudadano_requiere_18_y_sin_pena_aflictiva
     esCiudadano d edad false = true := by
   simp [esCiudadano, hCh, hEdad]
 
-/--
-  Art. 66 CPR (quórum de aprobación legislativa según rango normativo).
--/
+/-- Art. 66 CPR. Clasificación de la materia independiente del rango normativo. -/
+inductive Materia66 where
+  | interpretativa | organica | calificada | ordinaria
+  deriving Repr, DecidableEq
+
 inductive QuorumAprobacion where
-  | cuatroSeptimos    -- 4/7 en ejercicio (LOC)
-  | mayoriaAbsoluta   -- > 50% en ejercicio (LQC)
-  | mayoriaPresentes  -- > 50% de los presentes (Ley Ordinaria)
-  | noAplica          -- Normas no aprobadas por el Congreso (ej. Reglamento)
+  | cuatroSeptimos    -- miembros en ejercicio
+  | mayoriaAbsoluta   -- miembros en ejercicio
+  | mayoriaPresentes  -- regla general, salvo arts. 68 y siguientes
+  | noAplica
   deriving Repr, DecidableEq, BEq
 
-/-- Quórum exigido por el Art. 66 CPR según el tipo de norma legal. -/
-def quorumExigido : JerarquiaNormativa → QuorumAprobacion
-  | .leyOrganicaConst    => .cuatroSeptimos
-  | .leyQuorumCalificado => .mayoriaAbsoluta
-  | .leyOrdinaria        => .mayoriaPresentes
-  | _                    => .noAplica
+/-- BCN 242302, art. 66 incs. 1–3, desde la Ley 21.535 de 27-01-2023. -/
+def quorumVigente66 : Materia66 → QuorumAprobacion
+  | .interpretativa => .cuatroSeptimos
+  | .organica => .mayoriaAbsoluta
+  | .calificada => .mayoriaAbsoluta
+  | .ordinaria => .mayoriaPresentes
 
-/--
-  Teorema (Art. 6° y 66 CPR): Toda Ley Orgánica Constitucional tiene jerarquía
-  superior a una Ley Ordinaria y exige quórum de 4/7.
--/
-theorem loc_superior_a_ley_ordinaria :
-    JerarquiaNormativa.superiorA .leyOrganicaConst .leyOrdinaria ∧
-    quorumExigido .leyOrganicaConst = .cuatroSeptimos := by
-  constructor
-  · decide
-  · rfl
+/-- Ventana histórica revisada desde la Ley 21.481. Texto anterior en BCN
+    242302, versión 2023-01-17. Fechas previas o inválidas quedan sin evaluar. -/
+def quorumEnFecha66 (m : Materia66) (fecha : Fecha) : Option QuorumAprobacion :=
+  if !fecha.esValida || fecha.lt ⟨2022, 8, 23⟩ then none
+  else if fecha.lt ⟨2023, 1, 27⟩ ∧ m = .organica then some .cuatroSeptimos
+  else some (quorumVigente66 m)
+
+/-- Adaptador actual para categorías expresables en el catálogo anterior. -/
+def quorumExigido : JerarquiaNormativa → QuorumAprobacion
+  | .leyOrganicaConst => quorumVigente66 .organica
+  | .leyQuorumCalificado => quorumVigente66 .calificada
+  | .leyOrdinaria => quorumVigente66 .ordinaria
+  | _ => .noAplica
+
+/-- Umbral por cámara. El denominador corresponde al quórum aplicado.
+    No evalúa el quórum para sesionar ni las reglas especiales de insistencia. -/
+def alcanzaQuorum (q : QuorumAprobacion) (votos miembros : Nat) : Bool :=
+  miembros > 0 && votos ≤ miembros &&
+    match q with
+    | .cuatroSeptimos => decide (7 * votos ≥ 4 * miembros)
+    | .mayoriaAbsoluta | .mayoriaPresentes => decide (2 * votos > miembros)
+    | .noAplica => false
+
+theorem quorum_actual_loc_y_calificada :
+    quorumExigido .leyOrganicaConst = .mayoriaAbsoluta ∧
+    quorumExigido .leyQuorumCalificado = .mayoriaAbsoluta ∧
+    quorumVigente66 .interpretativa = .cuatroSeptimos := by decide
+
+theorem reforma_21535 :
+    quorumEnFecha66 .organica ⟨2023,1,26⟩ = some .cuatroSeptimos ∧
+    quorumEnFecha66 .organica ⟨2023,1,27⟩ = some .mayoriaAbsoluta ∧
+    quorumEnFecha66 .interpretativa ⟨2023,1,27⟩ = some .cuatroSeptimos ∧
+    quorumEnFecha66 .calificada ⟨2023,1,26⟩ = some .mayoriaAbsoluta ∧
+    quorumEnFecha66 .organica ⟨2022,8,22⟩ = none := by decide
+
+theorem umbrales_distintos :
+    alcanzaQuorum (quorumVigente66 .organica) 50 100 = false ∧
+    alcanzaQuorum (quorumVigente66 .organica) 51 100 = true ∧
+    alcanzaQuorum (quorumVigente66 .interpretativa) 57 100 = false ∧
+    alcanzaQuorum (quorumVigente66 .interpretativa) 58 100 = true := by decide
 
 -- ============================================================================
 -- Nivel B Sprint 5: Preceptos Constitucionales Adicionales

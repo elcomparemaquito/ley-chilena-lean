@@ -36,7 +36,8 @@ run_cmd do
   logInfo m!"Modules including root: {modules}. Declarations: {total}. Outside policy: {flagged}."
   logInfo m!"Theorem declarations: {theorems}. Outside policy: {flaggedTheorems}."
   logInfo m!"Theorem dependencies: {proofDeps.toList}"
+  if flaggedTheorems > 0 then throwError "Theorems outside the three-axiom policy"
 
 #print axioms LeyChilena.Analisis.Temporalidad.ley19880_art53_en_2025_es_2_anios
-#print axioms LeyChilena.Constitucion.loc_superior_a_ley_ordinaria
+#print axioms LeyChilena.Constitucion.quorum_actual_loc_y_calificada
 #eval LeyChilena.Constitucion.quorumExigido .leyOrganicaConst

@@ -21,22 +21,13 @@ import time
 from pathlib import Path
 from typing import Any
 
-from fetch_bcn import fetch_xml, parse_bcn_xml
+from articulos_bcn import buscar_texto as find_article_text_in_parsed
+from fetch_bcn import BCN_XML_URL, parse_bcn_xml
+from sync_bcn_completo import http_get_with_backoff
 
 
-def find_article_text_in_parsed(parsed: dict[str, Any], articulo_num: str) -> str | None:
-    """Busca un artículo por número normalizado dentro de una norma parseada desde BCN XML."""
-    target = re.sub(r"[°º.\s]", "", articulo_num).lower()
-    for art in parsed.get("articulos", []):
-        num = re.sub(r"[°º.\s]", "", str(art.get("numero", ""))).lower()
-        if num == target:
-            return str(art.get("texto", ""))
-        # BCN XML a veces deja `numero` vacío o `#N` y pone el número al inicio del texto
-        txt = str(art.get("texto", "")).strip()
-        m = re.match(r"^(?:Art[íi]culo|ART[ÍI]CULO|Art\.?)\s+([0-9]+(?:\s*(?:bis|ter|qu[aá]ter))?)", txt, re.I)
-        if m and re.sub(r"[°º.\s]", "", m.group(1)).lower() == target:
-            return txt
-    return None
+def fetch_xml(nid):
+    return http_get_with_backoff(BCN_XML_URL.format(id_norma=nid), rate_limit=0)
 
 
 def run_offline_test(hashes_path: Path) -> dict[str, Any]:
@@ -93,6 +84,8 @@ def run_live_radar(
     for entry in data.get("articles", []):
         by_norm.setdefault(int(entry["idNorma"]), []).append(entry)
 
+    if not by_norm:
+        raise ValueError("Inventario de artículos vacío")
     reformas: list[dict[str, Any]] = []
     errores: list[dict[str, Any]] = []
     sin_cambios = 0
@@ -106,15 +99,17 @@ def run_live_radar(
         try:
             xml_bytes = fetch_xml(nid)
             parsed = parse_bcn_xml(xml_bytes, fallback_id=nid)
+            if str(parsed.get("idNorma")) != str(nid):
+                raise ValueError("El idNorma recibido no corresponde a la solicitud")
         except Exception as exc:
             errores.append({"idNorma": nid, "error": str(exc)})
             continue
 
         for entry in by_norm[nid]:
-            art_txt = find_article_text_in_parsed(parsed, str(entry["articulo"]))
+            art_txt = find_article_text_in_parsed(parsed, str(entry["articulo"]), entry["sha256"])
             if art_txt is None:
                 errores.append(
-                    {"idNorma": nid, "articulo": entry["articulo"], "error": "Artículo no hallado en XML"}
+                    {"idNorma": nid, "articulo": entry["articulo"], "error": "Artículo ausente o ambiguo en XML"}
                 )
                 continue
             live_sha = hashlib.sha256(art_txt.encode("utf-8")).hexdigest()
@@ -170,6 +165,9 @@ def main() -> int:
         print(f"[OK] Reporte radar escrito en {args.out_report}")
     else:
         print(text)
+    if report["errores"]:
+        print("Radar incompleto. Revisar los errores del informe.", file=sys.stderr)
+        return 1
     return 0
 
 

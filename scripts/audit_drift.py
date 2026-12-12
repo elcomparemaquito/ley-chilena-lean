@@ -26,9 +26,11 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from articulos_bcn import buscar_texto
+
 ID_NORMA_RE = re.compile(r"idNorma\s*:=\s*some\s+(\d+)")
 EXTERNAL_ID_NORMA_RE = re.compile(r"idNorma\s*(?:=|:)\s*[\"']?(\d+)")
-SORRY_AXIOM_RE = re.compile(r"\b(sorry|axiom)\b")
+SORRY_AXIOM_RE = re.compile(r"\b(sorry|axiom|native_decide)\b")
 
 # Alias de idNorma históricos cuyo texto refundido vigente está en `data/corpus/`
 HISTORICAL_ID_ALIASES: dict[int, int] = {
@@ -37,6 +39,27 @@ HISTORICAL_ID_ALIASES: dict[int, int] = {
 
 # Reglas críticas a contrastar contra `data/bcn_hashes.json` y el corpus local
 DRIFT_RULES: list[dict[str, Any]] = [
+    {
+        "leanFile": "LeyChilena/Codigos/Plazo177.lean",
+        "idNorma": 207436,
+        "articulo": "177",
+        "bcnPatterns": [r"otorgado por el empleador y puesto su pago a disposición del trabajador dentro de diez días hábiles"],
+        "leanRequiredPatterns": [r"plazoConCobertura \.finiquitoArt177 10 separacion", r"theorem exige_ambos"],
+        "descripcion": "Código del Trabajo art. 177 inciso primero, vía presencial ordinaria",
+    },
+    {
+        "leanFile": "LeyChilena/Constitucion/CPR.lean",
+        "idNorma": 242302,
+        "articulo": "66",
+        "bcnPatterns": [
+            r"interpreten preceptos constitucionales[^.]*cuatro séptimas",
+            r"ley orgánica constitucional y las leyes de quórum calificado[^.]*mayoría absoluta",
+        ],
+        "leanRequiredPatterns": [r"\.interpretativa\s*=>\s*\.cuatroSeptimos",
+                                 r"\.organica\s*=>\s*\.mayoriaAbsoluta",
+                                 r"\.calificada\s*=>\s*\.mayoriaAbsoluta"],
+        "descripcion": "Constitución art. 66, incisos 1 y 2 tras Ley 21.535",
+    },
     {
         "leanFile": "LeyChilena/Leyes/Ley19880.lean",
         "idNorma": 210676,
@@ -243,17 +266,12 @@ def check_id_normas(
     return errors
 
 
-def find_article_text(json_path: Path, articulo_num: str) -> str | None:
+def find_article_text(json_path: Path, articulo_num: str, huella: str | None = None) -> str | None:
     """Obtiene el texto completo de un artículo desde un JSON de corpus."""
     if not json_path.is_file():
         return None
     data = json.loads(json_path.read_text(encoding="utf-8"))
-    target = re.sub(r"[°º.\s]", "", articulo_num).lower()
-    for art in data.get("articulos", []):
-        num = re.sub(r"[°º.\s]", "", str(art.get("numero", ""))).lower()
-        if num == target:
-            return str(art.get("texto", ""))
-    return None
+    return buscar_texto(data, articulo_num, huella)
 
 
 def check_drift_rules(
@@ -268,6 +286,8 @@ def check_drift_rules(
     hash_index: dict[tuple[int, str], dict[str, Any]] = {}
     for entry in hashes_data.get("articles", []):
         key = (int(entry["idNorma"]), re.sub(r"[°º.\s]", "", str(entry["articulo"])).lower())
+        if key in hash_index:
+            errors.append(f"Referencia duplicada en el inventario: {key}")
         hash_index[key] = entry
 
     for rule in DRIFT_RULES:
@@ -290,10 +310,13 @@ def check_drift_rules(
         src = str(hash_entry.get("source", ""))
         if src.startswith("chile-law/") and corpus_chile_law_dir.is_dir():
             slug = src.split("/", 1)[1]
-            art_text = find_article_text(corpus_chile_law_dir / f"{slug}.json", rule["articulo"])
+            art_text = find_article_text(corpus_chile_law_dir / f"{slug}.json", rule["articulo"], hash_entry["sha256"])
         if art_text is None and corpus_bcn_dir.is_dir():
-            art_text = find_article_text(corpus_bcn_dir / f"{rule['idNorma']}.json", rule["articulo"])
+            art_text = find_article_text(corpus_bcn_dir / f"{rule['idNorma']}.json", rule["articulo"], hash_entry["sha256"])
 
+        if art_text is None and (corpus_bcn_dir / f"{rule['idNorma']}.json").is_file():
+            errors.append(f"Artículo ausente o ambiguo en corpus BCN: {rule['descripcion']}")
+            continue
         if art_text is not None:
             live_sha = hashlib.sha256(art_text.encode("utf-8")).hexdigest()
             if live_sha != hash_entry["sha256"]:
@@ -372,7 +395,7 @@ def main() -> int:
             print(f"  - {err}")
         return 1
 
-    print("\nAUDITORIA COMPLETADA: 0 deriva, 0 sorry/axiom.")
+    print("\nAUDITORIA COMPLETADA: sin discrepancias en las reglas examinadas ni comandos prohibidos en la biblioteca.")
     return 0
 
 

@@ -18,6 +18,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from articulos_bcn import numero_articulo
+
 LOC_IDS = {191865, 25563}
 
 
@@ -112,7 +114,7 @@ def compile_json_to_lean(
             comma = "," if i + 1 < len(chunk) else ""
             citas = ", ".join(str(int(c)) for c in art.get("citasNormas", []))
             lines.append(
-                f"  {{ numero := {lean_str(str(art.get('numero', '')))}, "
+                f"  {{ numero := {lean_str(numero_articulo(art))}, "
                 f"tituloLibro := {lean_str(str(art.get('tituloLibro', '')))}, "
                 f"estado := {map_estado(str(art.get('estado', 'vigente')))}, "
                 f"resumen := {lean_str(str(art.get('resumen', '')))}, "

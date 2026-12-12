@@ -46,11 +46,11 @@ inductive CausalTermino where
 -/
 def aniosComputablesArt163
     (aniosCompletos mesesFraccion : Nat)
-    (conTope11Anios : Bool := true) : Nat :=
+    (conTope11Anios : Bool := true) (diasAdicionales : Bool := false) : Nat :=
   if aniosCompletos == 0 then
     0
   else
-    let brutos := aniosCompletos + (if mesesFraccion > 6 then 1 else 0)
+    let brutos := aniosCompletos + (if mesesFraccion > 6 || (mesesFraccion == 6 && diasAdicionales) then 1 else 0)
     if conTope11Anios then min brutos topeAniosServicio else brutos
 
 /-- Art. 172 inc. final CT: Aplica el tope legal de 90,00 UF (`9000 CentUF`) al sueldo base. -/
@@ -73,7 +73,8 @@ structure ResultadoFiniquito where
   aniosComputables : Nat
   indemnizacionAnios : CentUF
   avisoPrevio : CentUF
-  recargo : CentUF
+  recargo : CentUF -- campo histórico truncado al centésimo
+  recargoDiezMilesimas : Nat
   /-- Campo histórico del subtotal de estas tres partidas. -/
   totalCentUF : CentUF
   referencias : List ReferenciaBCN
@@ -83,15 +84,30 @@ structure ResultadoFiniquito where
 def ResultadoFiniquito.subtotalIndemnizacionesCentUF (res : ResultadoFiniquito) : CentUF :=
   res.totalCentUF
 
+/-- La simulación supone los presupuestos del art. 168, incluyendo el pronunciamiento
+    que corresponda a la causal. No certifica la existencia de una sentencia. -/
+inductive Escenario where
+  | base | simulacionArt168
+  deriving DecidableEq, BEq, Repr
+
+/-- El escenario base se limita al art. 161 y la renuncia. -/
+def escenarioAdmitido (causal : CausalTermino) (esc : Escenario) : Bool :=
+  match causal with
+  | .renuncia => esc == .base
+  | .art161Necesidades => true
+  | _ => esc == .simulacionArt168
+
 /--
   Calcula las indemnizaciones de los Arts. 162, 163, 168 y 172 del Código del Trabajo.
-  Las causales de despido de este escenario suponen la declaración judicial de improcedencia.
+  Precondición para el cálculo aritmético: escenarioAdmitido y fracción validada.
 -/
 def calcularFiniquitoCentUF
     (causal : CausalTermino)
     (sueldoCentUF aniosCompletos mesesFraccion : Nat)
+    (escenario : Escenario)
     (conTope11Anios : Bool := true)
-    (sinAvisoPrevio : Bool := false) : ResultadoFiniquito :=
+    (sinAvisoPrevio : Bool := false)
+    (diasAdicionales : Bool := false) : ResultadoFiniquito :=
   let refs :=
     [ refCT "162" (some "4")
     , refCT "163"
@@ -105,14 +121,15 @@ def calcularFiniquitoCentUF
       indemnizacionAnios := 0
       avisoPrevio := 0
       recargo := 0
+      recargoDiezMilesimas := 0
       totalCentUF := 0
       referencias := refs }
   | _ =>
     let base := sueldoBaseTope90UFCent sueldoCentUF
-    let anios := aniosComputablesArt163 aniosCompletos mesesFraccion conTope11Anios
+    let anios := aniosComputablesArt163 aniosCompletos mesesFraccion conTope11Anios diasAdicionales
     let indem := base * anios
     let aviso := if sinAvisoPrevio then base else 0
-    let recargoPct := recargoPorcentajeArt168 causal
+    let recargoPct := if escenario = .simulacionArt168 then recargoPorcentajeArt168 causal else 0
     let recargo := (indem * recargoPct) / 100
     { causal := causal
       sueldoBaseCentUF := base
@@ -120,6 +137,7 @@ def calcularFiniquitoCentUF
       indemnizacionAnios := indem
       avisoPrevio := aviso
       recargo := recargo
+      recargoDiezMilesimas := indem * recargoPct
       totalCentUF := indem + aviso + recargo
       referencias := refs }
 
@@ -154,7 +172,7 @@ theorem contrato_pre_1981_sin_tope_11 :
      9000 * 11 + 9000 + (9000 * 11) * 30 / 100 = 99000 + 9000 + 29700 = 137700 CentUF (1377,00 UF).
 -/
 theorem finiquito_ejemplo_120uf_14anios_art161 :
-    let res := calcularFiniquitoCentUF .art161Necesidades 12000 14 0 true true
+    let res := calcularFiniquitoCentUF .art161Necesidades 12000 14 0 .simulacionArt168 true true
     res.sueldoBaseCentUF = 9000 ∧
     res.aniosComputables = 11 ∧
     res.indemnizacionAnios = 99000 ∧
@@ -166,12 +184,26 @@ theorem finiquito_ejemplo_120uf_14anios_art161 :
 /-- 7. La renuncia voluntaria no devenga indemnización por años, aviso previo ni recargo. -/
 theorem renuncia_sin_indemnizacion
     (sueldo anios meses : Nat) (tope sinAviso : Bool) :
-    (calcularFiniquitoCentUF .renuncia sueldo anios meses tope sinAviso).subtotalIndemnizacionesCentUF = 0 := by
+    (calcularFiniquitoCentUF .renuncia sueldo anios meses .base tope sinAviso).subtotalIndemnizacionesCentUF = 0 := by
   rfl
 
 /-- 8. Art. 163 inc. 1° CT: Menos de 1 año de vigencia (e.g., 0 años y 7 meses) no devenga años de servicio. -/
 theorem menos_de_1_anio_no_devenga_art163 :
     aniosComputablesArt163 0 7 true = 0 := by
   decide
+
+/-- Frontera estricta del art. 163, incluye la fracción de un día. -/
+theorem exactamente_seis_y_un_dia :
+    aniosComputablesArt163 3 6 true false = 3 ∧
+    aniosComputablesArt163 3 6 true true = 4 := by decide
+
+theorem base_sin_recargo (c : CausalTermino) (s a m : Nat) (t av d : Bool) :
+    (calcularFiniquitoCentUF c s a m .base t av d).recargoDiezMilesimas = 0 := by
+  cases c <;> simp [calcularFiniquitoCentUF]
+
+theorem escenarios_art161 :
+    (calcularFiniquitoCentUF .art161Necesidades 6000 5 0 .base).totalCentUF = 30000 ∧
+    (calcularFiniquitoCentUF .art161Necesidades 6000 5 0 .simulacionArt168).totalCentUF = 39000 ∧
+    (calcularFiniquitoCentUF .art161Necesidades 6001 1 0 .simulacionArt168).recargoDiezMilesimas = 180030 := by decide
 
 end LeyChilena.Codigos.Finiquito

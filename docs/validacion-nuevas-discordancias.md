@@ -1,7 +1,7 @@
 # Auditoría Jurídica Experta: 5 Nuevas Discordancias Normativas (`NuevasDiscordancias.lean`)
 
 **Auditor:** Abogado Chileno Experto / Auditor Jurídico (`abogado-experto`)  
-**Alcance:** Revisión adversarial de los 5 nuevos casos propuestos en `#119` y formalizados en [`LeyChilena/Analisis/NuevasDiscordancias.lean`](file:///C:/Users/56989/.gemini/antigravity/scratch/ley-chilena-lean/LeyChilena/Analisis/NuevasDiscordancias.lean), contrastados con `data/corpus/*.json`, reformas vigentes (Leyes N° 21.563, 21.634, 21.655, 21.719 y 21.855) y jurisprudencia (CS, CPLT, TCP, SII).
+**Alcance:** Revisión adversarial de los 5 nuevos casos propuestos en `#119` y formalizados en [`LeyChilena/Analisis/NuevasDiscordancias.lean`](../LeyChilena/Analisis/NuevasDiscordancias.lean), contrastados con `data/corpus/*.json`, reformas vigentes (Leyes N° 21.563, 21.634, 21.655, 21.719 y 21.855) y jurisprudencia (CS, CPLT, TCP, SII).
 
 ---
 

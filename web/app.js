@@ -45,10 +45,10 @@ function renderOutput(metrics, certificado) {
   certEl.innerHTML = `
     <h3>${escapeHtml(certificado.titulo)}</h3>
     <div><strong>Norma principal:</strong> ${escapeHtml(certificado.normaPrincipal)}</div>
-    <p><strong>Justificación Interna (Lean/Catala):</strong> ${escapeHtml(certificado.justificacion_interna || "")}</p>
+    <p><strong>Cálculo local (JavaScript):</strong> ${escapeHtml(certificado.justificacion_interna || "")}</p>
     <ol>${pasosHtml}</ol>
-    <p><strong>Elección Hermenéutica (Alexy):</strong> ${escapeHtml(certificado.eleccion_hermeneutica || "")}</p>
-    ${waltonHtml ? `<div><strong>Cuestiones Críticas que derrotan este cálculo (Walton):</strong><ul>${waltonHtml}</ul></div>` : ""}
+    <p><strong>Supuestos del cálculo:</strong> ${escapeHtml(certificado.eleccion_hermeneutica || "")}</p>
+    ${waltonHtml ? `<div><strong>Preguntas pendientes:</strong><ul>${waltonHtml}</ul></div>` : ""}
     ${warnsHtml}
     <div class="cert-links">${linksHtml}</div>
   `;
@@ -56,9 +56,9 @@ function renderOutput(metrics, certificado) {
   lastCertificadoText = [
     certificado.titulo,
     `Norma: ${certificado.normaPrincipal} (${certificado.bcnUrl})`,
-    `Justificación Interna (Lean/Catala): ${certificado.justificacion_interna || ""}`,
+    `Cálculo local (JavaScript): ${certificado.justificacion_interna || ""}`,
     ...certificado.pasos.map((p, idx) => `${idx + 1}. ${p}`),
-    `Elección Hermenéutica (Alexy): ${certificado.eleccion_hermeneutica || ""}`,
+    `Supuestos del cálculo: ${certificado.eleccion_hermeneutica || ""}`,
     "Cuestiones Críticas (Walton):",
     ...(certificado.cuestiones_criticas_walton || []).map((q) => `- ${q}`),
     ...(certificado.advertencias || []).map((w) => `[AVISO] ${w}`),
@@ -128,16 +128,17 @@ function runFiniquito() {
       mesesFraccion: Number(document.getElementById("fin-meses").value),
       causal: document.getElementById("fin-causal").value,
       valorUFCLP: Number(document.getElementById("fin-valor-uf").value),
+      diasAdicionales: document.getElementById("fin-dias-extra").checked,
       conAvisoPrevio: document.getElementById("fin-aviso").checked,
       conTope11Anios: document.getElementById("fin-tope11").checked,
       despidoDeclaradoInjustificado: document.getElementById("fin-injustificado").checked,
     });
     renderOutput(
       [
-        { label: "Subtotal de indemnizaciones", value: `${res.subtotal_indemnizaciones_uf.toFixed(2)} UF` },
+        { label: "Subtotal de indemnizaciones", value: `${res.subtotal_indemnizaciones_uf.toFixed(4)} UF` },
         { label: "Años Art. 163", value: `${res.anios_computables} años` },
         { label: "Aviso previo", value: `${res.aviso_previo_uf.toFixed(2)} UF` },
-        { label: "Recargo Art. 168", value: `${res.recargo_uf.toFixed(2)} UF (${res.recargo_porcentaje}%)` },
+        { label: "Recargo Art. 168", value: `${res.recargo_uf.toFixed(4)} UF (${res.recargo_porcentaje}%)` },
       ],
       res.certificado
     );
@@ -176,6 +177,11 @@ function setupUI() {
   document.getElementById("form-igc").addEventListener("submit", (e) => {
     e.preventDefault();
     runIGC();
+  });
+  document.getElementById("form-finiquito").addEventListener("input", () => {
+    lastCertificadoText = "";
+    document.getElementById("result-summary").replaceChildren();
+    document.getElementById("certificado-box").textContent = "Vuelve a calcular para aplicar los cambios.";
   });
   document.getElementById("form-finiquito").addEventListener("submit", (e) => {
     e.preventDefault();

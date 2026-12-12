@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluador del Benchmark Ciego Jurisprudencial y Administrativo (v1.0.0).
+"""Evaluador de escenarios de regresión (v1.0.0).
 
 Uso:
   python scripts/run_blind_benchmark.py --validate-schema
@@ -146,6 +146,7 @@ for (const c of cases) {{
       mesesFraccion: inp.meses_fraccion,
       conTope11Anios: inp.con_tope_11,
       conAvisoPrevio: !inp.sin_aviso,
+      despidoDeclaradoInjustificado: inp.simular_art168 ?? false,
     }});
     out[c.id] = {{
       sueldo_base_cent_uf: Math.round(r.sueldo_base_tope_uf * 100),
@@ -234,6 +235,8 @@ def _eval_case_cli(bin_cmd: list[str], c: dict[str, Any]) -> dict[str, Any]:
         ]
         if not inp.get("con_tope_11", True):
             args.append("--sin-tope-11")
+        if inp.get("simular_art168", False):
+            args.append("--simular-art168")
         if inp.get("sin_aviso", False):
             args.append("--sin-aviso")
         res = _run_cli(bin_cmd, args)
@@ -249,7 +252,7 @@ def _eval_case_cli(bin_cmd: list[str], c: dict[str, Any]) -> dict[str, Any]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Benchmark ciego jurisprudencial (v1.0.0)")
+    parser = argparse.ArgumentParser(description="Regresión de escenarios documentados (v1.0.0)")
     parser.add_argument("--validate-schema", action="store_true", help="Solo valida el esquema JSON.")
     parser.add_argument("--engine", choices=["auto", "cli", "js"], default="auto")
     parser.add_argument("--json", action="store_true")

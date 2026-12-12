@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-test_differential.py - Verificación diferencial Lean 4 <-> JS/Catala sobre
+test_differential.py - Verificación diferencial Lean 4 <-> JS sobre
 1.000 vectores (IGC DL 824 Art. 52, Plazos Chilenos 2020–2030, y Finiquito CT).
 Exige 0 discrepancias entre el binario verificado en Lean 4 (`leychilena`)
 y el motor web client-side (`web/engine/calculadoras.js`).
@@ -64,11 +64,22 @@ def run_js_batch(payload: list[dict]) -> list[dict]:
           aniosCompletos: it.anios,
           mesesFraccion: it.meses,
           conAvisoPrevio: !it.sin_aviso,
-          conTope11Anios: !it.sin_tope_11
+          conTope11Anios: !it.sin_tope_11,
+          despidoDeclaradoInjustificado: it.simular_art168,
+          diasAdicionales: it.dias_adicionales
         });
         return {
           anios_computables: r.anios_computables,
-          total_cent_uf: Math.round(r.total_uf * 100)
+          escenario: r.escenario,
+          dias_adicionales: r.dias_adicionales,
+          sin_aviso: r.sin_aviso,
+          sueldo_base_uf: r.sueldo_base_tope_uf,
+          indemnizacion_anios_uf: r.indemnizacion_anios_uf,
+          aviso_previo_uf: r.aviso_previo_uf,
+          recargo_uf: r.recargo_uf,
+          recargo_diezmilesimas_uf: r.recargo_diezmilesimas_uf,
+          subtotal_diezmilesimas_uf: r.subtotal_diezmilesimas_uf,
+          subtotal_indemnizaciones_uf: r.subtotal_indemnizaciones_uf
         };
       }
     });
@@ -137,13 +148,20 @@ def main() -> int:
         meses = rng.randint(0, 11)
         sin_aviso = rng.choice([False, True])
         sin_tope_11 = rng.choice([False, True])
-        args = ["finiquito", "--causal", causal, "--sueldo-uf", str(sueldo_uf), "--anios", str(anios), "--meses", str(meses), "--json"]
+        sueldo_cent = sueldo_uf * 100 + (i % 100 if i >= 20 else 0)
+        args = ["finiquito", "--causal", causal, "--sueldo-cent-uf", str(sueldo_cent), "--anios", str(anios), "--meses", str(meses), "--json"]
+        simular = causal != "renuncia" and (causal != "art161" or i % 2 == 0)
+        dias_adicionales = i % 3 == 0
+        if simular:
+            args.append("--simular-art168")
+        if dias_adicionales:
+            args.append("--dias-adicionales")
         if sin_aviso:
             args.append("--sin-aviso")
         if sin_tope_11:
             args.append("--sin-tope-11")
         vectors.append((
-            {"kind": "finiquito", "causal": causal, "sueldo_uf": sueldo_uf, "anios": anios, "meses": meses, "sin_aviso": sin_aviso, "sin_tope_11": sin_tope_11},
+            {"kind": "finiquito", "causal": causal, "sueldo_uf": sueldo_cent / 100, "anios": anios, "meses": meses, "sin_aviso": sin_aviso, "sin_tope_11": sin_tope_11, "simular_art168": simular, "dias_adicionales": dias_adicionales},
             args,
         ))
 
@@ -173,16 +191,13 @@ def main() -> int:
                 if mismatches <= 5:
                     print(f"MISMATCH #{idx} PLAZO {spec}: JS={js_r} vs LEAN={lean_r}")
         else:
-            if (
-                js_r["anios_computables"] != lean_r["anios_computables"]
-                or js_r["total_cent_uf"] != lean_r["total_cent_uf"]
-            ):
+            if any(lean_r[key] != value for key, value in js_r.items()):
                 mismatches += 1
                 if mismatches <= 5:
                     print(f"MISMATCH #{idx} FINIQUITO {spec}: JS={js_r} vs LEAN={lean_r}")
 
     assert mismatches == 0, f"Se detectaron {mismatches} discrepancias en 1000 vectores!"
-    print("DIFFERENTIAL_OK: 1000/1000 vectores Lean 4 <-> JS/Catala coinciden (0 discrepancias).")
+    print("DIFFERENTIAL_OK: 1000/1000 vectores Lean 4 <-> JS coinciden (0 discrepancias).")
     return 0
 
 

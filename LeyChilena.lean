@@ -17,6 +17,7 @@ import LeyChilena.Codigos.CodigoCivil_Completo
 import LeyChilena.Codigos.CodigoTrabajo
 import LeyChilena.Codigos.CodigoTrabajo_Completo
 import LeyChilena.Codigos.CodigoTrabajoFiniquito
+import LeyChilena.Codigos.Plazo177
 import LeyChilena.Codigos.CodigoComercio
 import LeyChilena.Codigos.CodigoComercio_Completo
 import LeyChilena.Codigos.CodigoProcedimientoCivil

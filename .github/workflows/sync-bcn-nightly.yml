@@ -12,7 +12,7 @@ on:
       rate_limit:
         description: "Pausa entre peticiones HTTP a BCN (segundos)"
         required: false
-        default: "0.3"
+        default: "1.0"
 
 permissions:
   contents: write
@@ -30,24 +30,57 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run Radar Diario Oficial (BCN SHA-256 reform detection)
+      - name: Compare article digests against BCN XML
+        env:
+          RATE: ${{ github.event.inputs.rate_limit || '1.0' }}
         run: |
           python3 scripts/radar_diario_oficial.py \
             --out-report /tmp/radar_report.json \
-            --rate-limit "${{ github.event.inputs.rate_limit || '0.3' }}"
+            --rate-limit "$RATE"
 
       - name: Upload Radar report artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: radar-diario-oficial-report
           path: /tmp/radar_report.json
 
+      - name: Restore incremental corpus
+        uses: actions/cache/restore@v4
+        with:
+          path: data/corpus
+          key: bcn-corpus-v2-${{ github.run_id }}
+          restore-keys: bcn-corpus-v2-
+
+      - name: Refresh the identifiers flagged by the radar
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0, "scripts")
+          from sync_bcn_completo import download_and_parse_norm
+          report = json.loads(Path("/tmp/radar_report.json").read_text())
+          for nid in sorted({int(r["idNorma"]) for r in report["reformasDetectadas"]}):
+              download_and_parse_norm(Path("data/corpus"), id_norma=nid, resume=False, rate_limit=1)
+          PY
+
       - name: Sync incremental BCN norms (--resume)
+        id: sync
+        env:
+          LIMIT: ${{ github.event.inputs.batch_limit || '200' }}
+          RATE: ${{ github.event.inputs.rate_limit || '1.0' }}
         run: |
           python3 scripts/sync_bcn_completo.py \
-            --fetch-cited \
+            --fetch-cited --max-cited "$LIMIT" \
             --resume \
-            --rate-limit "${{ github.event.inputs.rate_limit || '0.3' }}"
+            --rate-limit "$RATE"
+
+      - name: Save partial progress for resume
+        if: always() && steps.sync.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: data/corpus
+          key: bcn-corpus-v2-${{ github.run_id }}
 
       - name: Compile newly downloaded or reformed norms to Lean 4 & update shards
         run: |

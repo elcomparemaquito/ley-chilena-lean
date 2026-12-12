@@ -119,3 +119,8 @@ test("el cálculo auxiliar valida la base y la precisión de los días del feria
     assert.throws(() => estimarFeriadoFijo(base, 1), /base mensual|pesos enteros/);
   }
 });
+
+test("un respaldo en cero no convierte la ausencia en una partida explícita", () => {
+  const r = revisar({ partidas: [{ nombre: "Aviso", tipo: "haber", propuesta: null, respaldo: 0 }], transcripcionCompleta: true });
+  assert.equal(r.resultados[0].estado, "ausenteConCero");
+});

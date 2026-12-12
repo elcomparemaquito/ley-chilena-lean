@@ -64,7 +64,7 @@ const RevisorFiniquito = (() => {
       else if (referencia === null) estado = "sinRespaldo";
       else {
         diferencia = (tipo === "haber" ? 1 : -1) * (montoComparable - referencia) || 0;
-        if (faltaEnPropuesta && referencia > 0) estado = "omitido";
+        if (faltaEnPropuesta) estado = referencia > 0 ? "omitido" : "ausenteConCero";
         else estado = diferencia === 0 ? "coincide" : "diferencia";
       }
       return { nombre, tipo, ofertado, referencia, estado, diferencia };

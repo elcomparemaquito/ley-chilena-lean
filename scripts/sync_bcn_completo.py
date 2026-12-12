@@ -28,6 +28,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from articulos_bcn import numero_articulo
 from fetch_bcn import BCN_XML_URL, USER_AGENT, parse_bcn_xml
 from parse_md import extract_id_norma, parse_frontmatter
 
@@ -36,10 +37,6 @@ BCN_XML_BY_LEY_URL = "https://www.leychile.cl/Consulta/obtxml?opt=7&idLey={id_le
 BCN_REST_ALL_IDS_URL = "https://www.bcn.cl/leychile/api/v1/servicio/39/"
 
 LEY_CITE_RE = re.compile(r"Ley\s+N[°º]?\s*([\d.]+)", re.IGNORECASE)
-ART_NUM_FROM_TEXT_RE = re.compile(
-    r"^(?:Art[íi]culo|ART[ÍI]CULO|Art\.?)\s+([0-9]+(?:\s*(?:bis|ter|quáter|quater))?|[A-Za-z0-9°º]+)",
-    re.IGNORECASE,
-)
 DEROGADO_TEXT_RE = re.compile(
     r"^(?:Art[íi]culo|ART[ÍI]CULO|Art\.?)?\s*[0-9A-Za-z°º.\-]*\s*[\-–—.]?\s*(?:DEROGAD[OA]|Suprimid[oa])\b",
     re.IGNORECASE,
@@ -94,7 +91,11 @@ def http_get_with_backoff(
                 return resp.read()
         except urllib.error.HTTPError as exc:
             if exc.code in (429, 500, 502, 503, 504) and attempt < max_retries:
-                wait = delay * (2**attempt)
+                retry = (exc.headers or {}).get("Retry-After", "")
+                if retry.isdecimal() and int(retry) > 300:
+                    raise
+                wait = max(delay * (2**attempt), int(retry) if retry.isdecimal() else 0,
+                           5 * (2**attempt) if exc.code == 429 else 0)
                 print(f"[WARN] HTTP {exc.code} en {url}; reintentando en {wait:.2f}s...", file=sys.stderr)
                 time.sleep(wait)
                 continue
@@ -299,11 +300,7 @@ def index_legalize_cl(
 def classify_article(art: dict[str, Any]) -> tuple[str, str, str, list[int]]:
     """Extrae número limpio, estado (vigente/derogado/transitorio), resumen y citas a Ley N°."""
     texto = str(art.get("texto", "")).strip()
-    numero = str(art.get("numero", "")).strip()
-    if numero.startswith("#") or not numero:
-        m = ART_NUM_FROM_TEXT_RE.match(texto)
-        if m:
-            numero = m.group(1).strip()
+    numero = numero_articulo(art)
 
     derogado_attr = str(art.get("derogado", "")).lower()
     ruta_str = " ".join(art.get("ruta", [])).lower()
@@ -369,6 +366,8 @@ def download_and_parse_norm(
 
     xml_bytes = http_get_with_backoff(url, rate_limit=rate_limit)
     parsed = parse_bcn_xml(xml_bytes, fallback_id=id_norma)
+    if not parsed.get("articulos") or (id_norma is not None and str(parsed.get("idNorma")) != str(id_norma)):
+        raise ValueError("Respuesta incompleta o identificador BCN discordante")
     resolved_id = parsed.get("idNorma") or id_norma
     if resolved_id is None:
         return None
@@ -418,6 +417,7 @@ def download_and_parse_norm(
 
     norm_payload = {
         "idNorma": resolved_id,
+        "leyConsultada": id_ley,
         "slug": slug or f"norma_{resolved_id}",
         "nombre": nombre or parsed["titulo"],
         "tituloOficial": parsed["titulo"],
@@ -506,6 +506,7 @@ def fetch_cited_norms(
     cited_laws: list[tuple[int, int]],
     resume: bool = True,
     rate_limit: float = 0.25,
+    max_new: int | None = None,
 ) -> dict[str, Any]:
     """Descarga todas las leyes citadas por los 12 cuerpos + normas prioritarias de Fase 1."""
     ley_num_to_id: dict[int, int] = {}
@@ -516,6 +517,13 @@ def fetch_cited_norms(
                 num_clean = re.sub(r"\D", "", str(item.get("numero", "")))
                 if num_clean:
                     ley_num_to_id.setdefault(int(num_clean), int(item["idNorma"]))
+
+    if resume:
+        for cached in out_corpus_dir.glob("*.json"):
+            if cached.stem.isdigit():
+                ley = json.loads(cached.read_text(encoding="utf-8")).get("leyConsultada")
+                if ley:
+                    ley_num_to_id.setdefault(int(ley), int(cached.stem))
 
     downloaded: list[dict[str, Any]] = []
     failed: list[dict[str, Any]] = []
@@ -550,10 +558,15 @@ def fetch_cited_norms(
             failed.append({"target": extra, "error": str(exc)})
 
     # 2. Todas las leyes citadas por los 12 cuerpos nucleares
+    intentos = 0
     for ley_num, _cnt in cited_laws:
         nid = ley_num_to_id.get(ley_num)
         if nid in seen_ids:
             continue
+        if not (resume and nid and (out_corpus_dir / f"{nid}.json").is_file()):
+            if max_new is not None and intentos >= max_new:
+                break
+            intentos += 1
         try:
             res = download_and_parse_norm(
                 out_corpus_dir,
@@ -601,6 +614,7 @@ def main() -> int:
         action="store_true",
         help="Descarga todas las leyes citadas por los 12 cuerpos + prioritarias de Fase 1",
     )
+    parser.add_argument("--max-cited", type=int, help="Tope de solicitudes a leyes citadas, sin incluir núcleo ni prioritarias")
     args = parser.parse_args()
 
     if args.fetch_sparql_legislative:
@@ -623,6 +637,7 @@ def main() -> int:
             args.out_corpus,
             args.out_legislative_catalog,
             core_audit["allCitedLaws"],
+            max_new=args.max_cited,
             resume=args.resume,
             rate_limit=args.rate_limit,
         )
@@ -653,6 +668,9 @@ def main() -> int:
     args.out_catalog.write_text(
         json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8"
     )
+    if cited_summary and cited_summary["failed"]:
+        print(f"Sincronización parcial. Revisar {args.out_catalog}", file=sys.stderr)
+        return 1
     print(f"[OK] Catálogo BCN + auditoría guardado en {args.out_catalog}")
     return 0
 

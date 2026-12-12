@@ -65,25 +65,27 @@ def boletinCorregido : BoletinProyecto :=
       , { idIndicacion := "Ind-7", autor := "Moción", operacion := .agregarNumeral "53" "2°" "Regla especial de audiencia previa" }
       ] }
 
-/-- 1. El boletín defectuoso produce exactamente 2 referencias colgantes, 1 contradicción y 1 duplicación. -/
-theorem boletin_defectuoso_detecta_4_fallas :
+-- Casos ejecutables del compilador. No se incorporan como teoremas.
+/- 1. El boletín defectuoso produce exactamente 2 referencias colgantes, 1 contradicción y 1 duplicación. -/
+-- boletin_defectuoso_detecta_4_fallas
+#guard decide (
     let hs := simularBoletin cuerpoLey19880Base boletinDefectuoso catalogoDemoBoletin
     hs.length = 4 ∧
     contarTipo hs .referenciaColgante = 2 ∧
     contarTipo hs .contradiccion = 1 ∧
-    contarTipo hs .designacionDuplicada = 1 := by
-  native_decide
+    contarTipo hs .designacionDuplicada = 1)
 
-/-- 2. La versión corregida del boletín aprueba el linter con 0 hallazgos (`[]`). -/
-theorem boletin_corregido_cero_hallazgos :
-    simularBoletin cuerpoLey19880Base boletinCorregido catalogoDemoBoletin = [] := by
-  native_decide
+/- 2. La versión corregida del boletín aprueba el linter con 0 hallazgos (`[]`). -/
+-- boletin_corregido_cero_hallazgos
+#guard decide (
+    simularBoletin cuerpoLey19880Base boletinCorregido catalogoDemoBoletin = [])
 
-/--
+/-
   3. Citar `"inciso 2°"` de otra norma externa válida (`6374`) tras derogar `"inciso 2°"`
      de `210676` NO genera falso positivo `.referenciaColgante`.
 -/
-theorem cita_externa_mismo_inciso_sin_falso_positivo :
+-- cita_externa_mismo_inciso_sin_falso_positivo
+#guard decide (
     let boletinExterno : BoletinProyecto :=
       { boletin := "16999-07-ext"
         titulo := "Cita a inciso 2° de norma externa distinta"
@@ -92,7 +94,6 @@ theorem cita_externa_mismo_inciso_sin_falso_positivo :
           [ { idIndicacion := "Ind-1", autor := "Moción", operacion := .derogarInciso "25" "inciso 2°" }
           , { idIndicacion := "Ind-2", autor := "Moción", operacion := .citarNorma "26" 6374 (some "inciso 2°") }
           ] }
-    simularBoletin cuerpoLey19880Base boletinExterno catalogoDemoBoletin = [] := by
-  native_decide
+    simularBoletin cuerpoLey19880Base boletinExterno catalogoDemoBoletin = [])
 
 end LeyChilena.LintBoletines

@@ -1,16 +1,16 @@
-# Reporte de Benchmark Ciego Jurisprudencial y Administrativo (`v1.0.0`)
+# Registro de escenarios de regresión (`v1.0.0`)
 
-**Autor:** Abogado Chileno Experto (`abogado-experto`)  
+El informe original se atribuyó a `abogado-experto`. Esa etiqueta no acredita una revisión humana independiente. Los resultados indican coincidencia con las salidas previstas por el proyecto.
 **Dataset:** [110 escenarios de regresión](../benchmarks/casos_ciegos_v1.json).
-**Evaluador:** [`scripts/run_blind_benchmark.py`](file:///C:/Users/56989/.gemini/antigravity/scratch/ley-chilena-lean/scripts/run_blind_benchmark.py)  
+**Evaluador:** [`scripts/run_blind_benchmark.py`](../scripts/run_blind_benchmark.py)
 
 ---
 
 ## 1. Resultados Medidos en Vivo
 
-Ejecución directa contra el binario Lean 4 (`.lake/build/bin/leychilena.exe`) y el motor JS/Catala (`web/engine/calculadoras.js`):
+Ejecución directa contra el binario Lean 4 (`.lake/build/bin/leychilena.exe`) y el motor JavaScript (`web/engine/calculadoras.js`):
 
-- **Precisión Global:** **`110 / 110` (`100,0%`)** *(umbral objetivo: `≥ 95%`)*
+- **Coincidencias en la regresión:** **`110 / 110` (`100,0%`)** *(umbral objetivo: `≥ 95%`)*
 - **Explicitud de Precondiciones Abiertas:** **`29 / 29` (`100,0%`)** *(umbral objetivo: `100%`)*
 - **Desglose por Institución:**
   - **Corte Suprema (CS):** **`35 / 35`** (`100,0%`) — Finiquito CT (`10/10`), Plazos procesales/TTA sábado hábil (`6/6`), Prescripción comparada/cambiaria Ley N° 18.092 vs CCom Art. 822 vs suspensión civil Art. 2520 CC (`11/11`), Prescripción laboral Art. 510 inc. 1°/2°/4° (`8/8`).
@@ -23,7 +23,7 @@ Ejecución directa contra el binario Lean 4 (`.lake/build/bin/leychilena.exe`) y
 
 ## 2. Cierre de las 2 Brechas Iniciales (`108/110` → `110/110`)
 
-En la primera corrida del benchmark ciego (`108/110 = 98,18%`), se detectaron **2 brechas reales** de parametrización en `leychilena prescripcion` (`Main.lean`), ya resueltas:
+En la primera corrida del conjunto de pruebas (`108/110 = 98,18%`), se detectaron **2 brechas reales** de parametrización en `leychilena prescripcion` (`Main.lean`), ya resueltas:
 
 1. **`CS-LAB-510-05` (Unificación Cuarta Sala CS, Art. 510 inc. 1° vs. inc. 2° CT):**
    - Agregado `--derecho-minimo-legal` en `Main.lean`: distingue los **24 meses** para derechos mínimos legales irrenunciables (Art. 510 inc. 1° CT) frente a los **6 meses** post-término para acciones contractuales (Art. 510 inc. 2° CT).

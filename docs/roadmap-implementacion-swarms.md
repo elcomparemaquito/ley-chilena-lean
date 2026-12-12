@@ -2,7 +2,7 @@
 
 **Autor:** Abogado Chileno Senior & Product Manager (`@abogado-pm`)  
 **Línea Base Verificada:** `v0.5` (P0 completado: **136 archivos `.lean` bajo `LeyChilena/`** + `LeyChilena.lean` + `Main.lean` = **138 archivos `.lean` totales**, `lake exe leychilena` con 5 subcomandos, `LeyChilena/Kernel/Lint.lean`, `lexifina/chile-law` con 382 actos y 14 Códigos compilados, `data/bcn_hashes.json` con 59 artículos Nivel B y 6.623 `idNormas`, `scripts/audit_drift.py --ci` con cero `SKIP`, `0 sorry`, `0 axiom`).  
-**Especificación legible por máquina acompañante:** [`docs/sprints.json`](file:///C:/Users/56989/.gemini/antigravity/scratch/ley-chilena-lean/docs/sprints.json)
+**Especificación legible por máquina acompañante:** [`docs/sprints.json`](sprints.json)
 
 ---
 

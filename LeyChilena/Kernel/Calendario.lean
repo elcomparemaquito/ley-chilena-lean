@@ -137,6 +137,7 @@ def esFeriadoEnAmbito (ambito : Option AmbitoFeriado) (f : Fecha) : Bool :=
 inductive RegimenPlazoReal where
   | corridosCivilArt50        -- Art. 50 CC: días corridos, sin prórroga por feriado final
   | corridosPenalCPPArt14     -- Art. 14 CPP: días corridos, con prórroga inc. 3° si vence en feriado
+  | finiquitoArt177          -- Art. 177 CT. Incluye sábados salvo festivos.
   | habilesJudicialesCPCArt66 -- Art. 66 CPC / TTA: sábado hábil; excluye domingos y feriados
   | habilesAdminLey19880Art25 -- Art. 25 Ley 19.880: excluye sábados, domingos y feriados + prórroga
   | habilesTributarioSIIArt10 -- Art. 10 inc. 3° CT: excluye sábados, domingos y feriados + prórroga
@@ -149,6 +150,8 @@ def referenciaRegimen : RegimenPlazoReal → ReferenciaBCN
     { idNorma := some 172986, nombreNorma := "Código Civil", articulo := "50", jerarquia := .leyOrdinaria }
   | .corridosPenalCPPArt14 =>
     { idNorma := some 176595, nombreNorma := "Código Procesal Penal", articulo := "14", jerarquia := .leyOrdinaria }
+  | .finiquitoArt177 =>
+    { idNorma := some 207436, nombreNorma := "Código del Trabajo", articulo := "177", inciso := some "1", jerarquia := .leyOrdinaria }
   | .habilesJudicialesCPCArt66 =>
     { idNorma := some 22740, nombreNorma := "Código de Procedimiento Civil", articulo := "66", jerarquia := .leyOrdinaria }
   | .habilesAdminLey19880Art25 =>
@@ -163,7 +166,7 @@ def esDiaHabilReal (regimen : RegimenPlazoReal) (ambito : Option AmbitoFeriado :
   match regimen with
   | .corridosCivilArt50 | .corridosPenalCPPArt14 | .migracionExpulsionArt141 =>
     true
-  | .habilesJudicialesCPCArt66 =>
+  | .finiquitoArt177 | .habilesJudicialesCPCArt66 =>
     let dia := diaSemanaDeFecha f
     dia != .domingo && !esFeriadoEnAmbito ambito f
   | .habilesAdminLey19880Art25 | .habilesTributarioSIIArt10 =>
@@ -188,7 +191,7 @@ def prorrogarSiInhabil
     | .corridosPenalCPPArt14 =>
       let dia := diaSemanaDeFecha cur
       dia == .domingo || esFeriadoEnAmbito ambito cur
-    | .habilesJudicialesCPCArt66 | .habilesAdminLey19880Art25 | .habilesTributarioSIIArt10 =>
+    | .finiquitoArt177 | .habilesJudicialesCPCArt66 | .habilesAdminLey19880Art25 | .habilesTributarioSIIArt10 =>
       !esDiaHabilReal regimen ambito cur
   let rec loop (cur : Fecha) (prorrogado : Bool) : Nat → Fecha × Bool
     | 0 => (cur, prorrogado)
@@ -248,9 +251,10 @@ def calcularVencimientoPlazo
         if esDiaHabilReal regimen ambito nxt then
           avanzar nxt (restantes - 1) (calTotales + 1) sabados domingos feriados fuel'
         else
-          let sab' := if dia == .sabado && regimen != .habilesJudicialesCPCArt66 then sabados + 1 else sabados
+          let sabadoHabil := regimen == .habilesJudicialesCPCArt66 || regimen == .finiquitoArt177
+          let sab' := if dia == .sabado && !sabadoHabil then sabados + 1 else sabados
           let dom' := if dia == .domingo then domingos + 1 else domingos
-          let fer' := if esFer && dia != .domingo && (dia != .sabado || regimen == .habilesJudicialesCPCArt66) then feriados + 1 else feriados
+          let fer' := if esFer && dia != .domingo && (dia != .sabado || sabadoHabil) then feriados + 1 else feriados
           avanzar nxt restantes (calTotales + 1) sab' dom' fer' fuel'
   let fuelTotal := dias * 4 + 365
   let (fechaBruta, calTot, sab, dom, fer) := avanzar fechaInicio dias 0 0 0 0 fuelTotal
@@ -289,5 +293,22 @@ def fechaInicioPorNotificacion
     (calcularVencimientoPlazo .habilesAdminLey19880Art25 3 fechaActo ambito).fechaVencimiento
   | .cartaCertificadaSIIArt11 =>
     (calcularVencimientoPlazo .habilesTributarioSIIArt10 3 fechaActo ambito).fechaVencimiento
+
+/-- Cobertura temporal del catálogo distribuido. -/
+def calendarioDisponible (f : Fecha) : Bool :=
+  f.esValida && f.anio ≥ 2020 && f.anio ≤ 2030
+
+/-- Interfaz para usuarios. La notificación y el avance son crecientes, por lo
+    que verificar ambos extremos incluye prórrogas y todos los días recorridos.
+    El catálogo cubre menos de 4.100 días incluso en el régimen corrido. -/
+def plazoConCobertura (reg : RegimenPlazoReal) (dias : Nat) (acto : Fecha)
+    (ambito : Option AmbitoFeriado) (modo : ModoNotificacion) : Option ResultadoComputoPlazo :=
+  if !calendarioDisponible acto || dias > 4100 then none
+  else
+    let inicio := fechaInicioPorNotificacion modo acto ambito
+    if !calendarioDisponible inicio then none
+    else
+      let resultado := calcularVencimientoPlazo reg dias inicio ambito
+      if calendarioDisponible resultado.fechaVencimiento then some resultado else none
 
 end LeyChilena.Kernel

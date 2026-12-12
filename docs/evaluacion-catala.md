@@ -1,5 +1,7 @@
 # Evaluación Técnica de Catala (`catala-lang.org`) para `ley-chilena-lean`
 
+> Estado del repositorio · La comparación automatizada actual ejecuta Lean y JavaScript. La compilación y ejecución de Catala requiere validación aparte.
+
 ## Resumen Ejecutivo
 
 **Catala** (`catala-lang.org` / `CatalaLang/catala`, desarrollado por Inria / Denis Merigoux et al.) es un lenguaje de programación específico de dominio (DSL) diseñado para traducir legislación socio-fiscal en código ejecutable auditable mediante *literate programming* y *lógica por defecto (default logic)* con excepciones priorizadas.
@@ -8,7 +10,7 @@ Tras evaluar su arquitectura, casos de uso reales, ecosistema de verificación (
 - **Catala** sobresale como **capa ejecutable / calculadora ciudadana** para normas con reglas generales y excepciones (impuestos, beneficios sociales, subsidios, plazos administrativos), compilando directamente a **OCaml, Python, JavaScript, C, Rust y Java**.
 - **Lean 4** sobresale como **capa de teoremas, jerarquía normativa y consistencia sistémica**, permitiendo demostrar propiedades universales ($\forall x$, no solo casos concretos), contradicciones entre cuerpos legales y jerarquía constitucional.
 
-Se incluye un **PoC completo** del Impuesto Global Complementario (DL 824 Art. 52 y Art. 52 bis) en [catala/dl824_art52_igc.catala_en](file:///C:/Users/56989/.gemini/antigravity/scratch/ley-chilena-lean/catala/dl824_art52_igc.catala_en).
+Se incluye un **PoC completo** del Impuesto Global Complementario (DL 824 Art. 52 y Art. 52 bis) en [catala/dl824_art52_igc.catala_en](../catala/dl824_art52_igc.catala_en).
 
 ---
 
@@ -96,7 +98,7 @@ Se recomienda adoptar una **arquitectura híbrida de dos capas** para `ley-chile
 
 ## 6. PoC Realizado (`DL 824 Art. 52 y Art. 52 bis`)
 
-El PoC completo se encuentra en [catala/dl824_art52_igc.catala_en](file:///C:/Users/56989/.gemini/antigravity/scratch/ley-chilena-lean/catala/dl824_art52_igc.catala_en) e incluye:
+El PoC completo se encuentra en [catala/dl824_art52_igc.catala_en](../catala/dl824_art52_igc.catala_en) e incluye:
 - Texto literal de BCN (`data/corpus/6368.json`) para Art. 52 y Art. 52 bis.
 - Escala exacta de los 8 tramos del IGC (hasta 13,5 UTA exento; 4% a 40%).
 - Excepción por *default logic* para el tramo exento (`RegimenExentoArt52`) y para altas autoridades del Art. 52 bis (`RegimenAutoridadArt52Bis` > 150 UTA).

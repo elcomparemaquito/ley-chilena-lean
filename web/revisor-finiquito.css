@@ -94,3 +94,18 @@ dd { margin: 0; font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabul
   input, select { appearance: none; }
   .check input { appearance: auto; }
 }
+
+#plazo-177 fieldset { min-width: 0; border: 1px solid var(--line); padding: 14px; }
+#plazo-177 legend { font-weight: 650; padding-inline: .3rem; }
+#plazo-177 fieldset label { display: block; margin: .5rem 0 .25rem; font-size: .9rem; }
+#plazo-177 .field { min-width: 0; }
+#plazo-177 small { display: block; margin-top: 1rem; }
+#informe-177 { margin-top: 18px; padding: 18px; background: #edf3f5; border-left: 4px solid #41677c; overflow-wrap: anywhere; }
+#informe-177[data-fase="faltaEvidencia"] { background: #fff3d8; border-color: #926000; }
+#informe-177[data-fase="acreditado"] { background: #e3f3e9; border-color: var(--teal); }
+#informe-177[data-fase="omisionAcreditada"] { background: #ffebe6; border-color: #923e28; }
+#informe-177 p { margin: .3rem 0; }
+#informe-177 ol { display: flex; gap: .32rem; flex-wrap: wrap; padding: 0; list-style: none; }
+#informe-177 li { padding: .28rem .48rem; background: #fff; font-size: .84rem; border-radius: 4px; }
+#informe-177 li:last-child { background: #183f3b; color: white; }
+@media print { #plazo-177 form { display: none; } #informe-177 { break-inside: avoid; } }

@@ -10,10 +10,10 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
-        <span class="brand-badge">Lean 4 + Catala</span>
+        <span class="brand-badge">Versión de investigación</span>
         <div>
           <h1>Ley Chilena Formal</h1>
-          <p class="subtitle">Calculadoras jurídicas 100% deterministas con trazabilidad BCN</p>
+          <p class="subtitle">Calculadoras locales con referencias jurídicas</p>
         </div>
       </div>
       <nav class="tabs" role="tablist" aria-label="Calculadoras">
@@ -89,7 +89,7 @@
           </label>
           <label>
             Valor UTA referencial (CLP)
-            <input type="number" id="igc-valor-uta" min="1" step="1000" value="800000" required />
+            <input type="number" id="igc-valor-uta" min="1" step="1" value="800000" required />
           </label>
           <label class="checkbox-label">
             <input type="checkbox" id="igc-art52bis" />
@@ -106,7 +106,7 @@
       <!-- Finiquito -->
       <form id="form-finiquito" class="calc-form" data-panel="finiquito">
         <h2>Indemnizaciones por término de contrato</h2>
-        <p class="hint">Estima el subtotal por años de servicio, aviso previo y eventual recargo judicial. Las remuneraciones pendientes, el feriado legal o proporcional y los descuentos se revisan por separado, incluso en una renuncia.</p>
+        <p class="hint">El escenario base admite el art. 161 y la renuncia. Para otros despidos solo se simula un fallo que habilite el recargo. Se parte de una base en UF ya determinada. Las remuneraciones pendientes, el feriado legal o proporcional y los descuentos se revisan por separado, incluso en una renuncia.</p>
         <div class="field-grid">
           <label>
             Última remuneración (UF)
@@ -133,10 +133,10 @@
           </label>
           <label>
             Valor UF referencial (CLP)
-            <input type="number" id="fin-valor-uf" min="1" step="100" value="38500" required />
+            <input type="number" id="fin-valor-uf" min="1" step="0.01" value="38500" required />
           </label>
           <label class="checkbox-label">
-            <input type="checkbox" id="fin-aviso" />
+            <input type="checkbox" id="fin-aviso" checked />
             Se dio aviso previo de 30 días
           </label>
           <label class="checkbox-label">
@@ -144,8 +144,12 @@
             Aplicar tope legal de 11 años (Art. 163)
           </label>
           <label class="checkbox-label">
+            <input type="checkbox" id="fin-dias-extra" />
+            Hay días adicionales tras los meses completos (importa al cumplir seis meses)
+          </label>
+          <label class="checkbox-label">
             <input type="checkbox" id="fin-injustificado" />
-            Despido declarado injustificado (aplica recargo Art. 168)
+            Simular sentencia que habilite el recargo del art. 168
           </label>
         </div>
         <button type="submit" class="btn-primary">Calcular indemnizaciones</button>
@@ -163,7 +167,7 @@
   </main>
 
   <footer class="container footer">
-    <span>Motor 100% client-side sin backend · Citas verificadas contra <a href="https://www.bcn.cl/leychile" target="_blank" rel="noopener noreferrer">BCN LeyChile</a></span>
+    <span>Simulaciones en JavaScript · Consulta las normas en <a href="https://www.bcn.cl/leychile" target="_blank" rel="noopener noreferrer">BCN LeyChile</a></span>
   </footer>
 
   <script type="module" src="./app.js"></script>

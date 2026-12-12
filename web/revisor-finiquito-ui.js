@@ -100,7 +100,8 @@
   function mensajeFila({ estado, diferencia, ofertado, referencia }) {
     if (estado === "sinTranscribir") return "Falta transcribir";
     if (estado === "sinRespaldo") return ofertado === null ? "No figura · revisar si aplica" : "Falta respaldo";
-    if (estado === "coincide") return ofertado === null ? "No figura · $0 respaldado" : "Coincide";
+    if (estado === "ausenteConCero") return "No figura · $0 en respaldo";
+    if (estado === "coincide") return "Coincide";
     const efecto = diferencia < 0 ? "menos" : "más";
     return `${estado === "omitido" ? "No figura" : "Diferencia"} · ${clp(Math.abs(diferencia))} ${efecto} en el líquido`;
   }
@@ -248,6 +249,7 @@
       byId("base-feriado").value = byId("dias-feriado").value = byId("detalle-feriado").textContent = "";
       ejemploActivo = false;
       archivoPropuesta = doc.nombre;
+      document.getElementById("form-177").reset();
     } else if (total) {
       controlLiquido = { monto: total.monto, archivo: doc.nombre };
     }

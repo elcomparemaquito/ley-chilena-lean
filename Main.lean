@@ -227,8 +227,9 @@ private def runPlazo (args : List String) : IO UInt32 := do
       if !fActo.esValida then
         IO.eprintln s!"Error: fecha calendario inexistente '{desdeStr}'."
         return 1
-      let fInicio := fechaInicioPorNotificacion modo fActo ambito
-      let res := calcularVencimientoPlazo reg dias fInicio ambito
+      let some res := plazoConCobertura reg dias fActo ambito modo
+        | IO.eprintln "Error: calendario fuera de cobertura (2020–2030), incluida notificación y prórroga."
+          return 1
       let cita := s!"{res.referencia.nombreNorma} Art. {res.referencia.articulo}"
       if json then
         let herm := s!"Cómputo bajo régimen '{regStr}' con notificación '{notifStr}' en ámbito '{regionStr}' sobre calendario oficial 2020–2030."
@@ -336,6 +337,68 @@ private def formatCentUF (c : Nat) : String :=
   let decStr := if dec < 10 then s!"0{dec}" else s!"{dec}"
   s!"{ent}.{decStr}"
 
+private def fecha177? (s : String) : Option Fecha := do
+  let f ← Fecha.parseISO? s
+  guard (f.esValida && f.formatISO == s)
+  return f
+
+private def evidencia177? (desde hasta : Fecha) (texto : String) :
+    Option Plazo177.Evidencia := do
+  if texto == "desconocida" then return .desconocida
+  let [tipo, fecha] := texto.splitOn "/" | none
+  let dia ← fecha177? fecha
+  guard (desde.le dia && dia.le hasta)
+  match tipo with
+  | "consta" => return .consta (Plazo177.clave dia)
+  | "ausente" => return .sinActoHasta (Plazo177.clave dia)
+  | _ => none
+
+private def estado177 (v : Plazo177.Valor) : String :=
+  match v with
+  | .si => "si"
+  | .no => "no"
+  | .abierto => "abierto"
+
+private def runPlazo177 (args : List String) : IO UInt32 := do
+  if !hasFlag args "--presencial-ordinario" then
+    IO.eprintln "Confirme la aplicabilidad del art. 177 inc. 1, vía presencial sin cuotas, mediante --presencial-ordinario."
+    return 1
+  let some sep := getOpt args "--separacion" >>= fecha177?
+    | IO.eprintln "Indique --separacion YYYY-MM-DD."; return 1
+  let some corte := getOpt args "--corte" >>= fecha177?
+    | IO.eprintln "Indique --corte YYYY-MM-DD."; return 1
+  if corte.lt sep then
+    IO.eprintln "El corte debe ser igual o posterior a la separación."
+    return 1
+  let zona := (getOpt args "--region").getD "nacional"
+  let some ambito := parseAmbitoRegion? zona
+    | IO.eprintln "Ámbito territorial desconocido."; return 1
+  if zona == "bancario" then
+    IO.eprintln "El calendario bancario no corresponde a este modelo."
+    return 1
+  let some plazo := Plazo177.vencimiento sep ambito
+    | IO.eprintln "Calendario fuera de cobertura (2020–2030)."; return 1
+  let leer := fun (flag : String) =>
+    evidencia177? sep corte ((getOpt args flag).getD (if hasFlag args flag then "" else "desconocida"))
+  let some otorgamiento := leer "--otorgamiento"
+    | IO.eprintln "Evidencia de otorgamiento inválida o fuera del período."; return 1
+  let some pago := leer "--disponibilidad"
+    | IO.eprintln "Evidencia de disponibilidad inválida o fuera del período."; return 1
+  let v := Plazo177.clave plazo
+  let c := Plazo177.clave corte
+  let fase := match Plazo177.fase v c otorgamiento pago with
+    | .acreditado => "acreditado"
+    | .pendiente => "pendiente"
+    | .faltaEvidencia => "faltaEvidencia"
+    | .omisionAcreditada => "omisionAcreditada"
+  let a := estado177 (Plazo177.evaluar v c otorgamiento)
+  let b := estado177 (Plazo177.evaluar v c pago)
+  if hasFlag args "--json" then
+    IO.println s!"\{\"vence\":\"{plazo.formatISO}\",\"fase\":\"{fase}\",\"otorgamiento\":\"{a}\",\"disponibilidad\":\"{b}\",\"regla\":\"CT-177-inc1-presencial-v1\"}"
+  else
+    IO.println s!"Art. 177 inc. 1, presencial sin cuotas. Vence {plazo.formatISO}. Otorgamiento en plazo: {a}. Disponibilidad en plazo: {b}. Estado: {fase}."
+  return 0
+
 private def runFiniquito (args : List String) : IO UInt32 := do
   let causalStr := (getOpt args "--causal").getD "art161"
   let causal ← match parseCausalFiniquito? causalStr with
@@ -361,23 +424,35 @@ private def runFiniquito (args : List String) : IO UInt32 := do
   let meses ← match (getOpt args "--meses").getD "0" |>.toNat? with
     | some m => pure m
     | none => IO.eprintln "Error: --meses inválido."; return 1
+  if meses > 11 then
+    IO.eprintln "Error: --meses debe estar entre 0 y 11."
+    return 1
+  let diasExtra := hasFlag args "--dias-adicionales"
+  let escenario := if hasFlag args "--simular-art168" then Escenario.simulacionArt168 else .base
+  if !escenarioAdmitido causal escenario then
+    IO.eprintln "Error: escenario fuera de alcance. Para otras causales de despido use --simular-art168. En renuncia omita esa opción."
+    return 1
   let conTope11 := !hasFlag args "--sin-tope-11"
   let sinAviso := hasFlag args "--sin-aviso"
   let json := hasFlag args "--json"
-  let res := calcularFiniquitoCentUF causal sueldoCent anios meses conTope11 sinAviso
+  let res := calcularFiniquitoCentUF causal sueldoCent anios meses escenario conTope11 sinAviso diasExtra
   let subtotal := res.subtotalIndemnizacionesCentUF
-  let alcance := "El subtotal incluye años de servicio, aviso previo y eventual recargo judicial. Las remuneraciones pendientes, el feriado legal o proporcional, los pactos individuales o colectivos y los descuentos se revisan por separado."
+  let exacto := (res.indemnizacionAnios + res.avisoPrevio) * 100 + res.recargoDiezMilesimas
+  let nombreEscenario := if escenario == .base then "base" else "simulacion_art168"
+  let formatoExacto := fun (n : Nat) => s!"{n / 10000}.{(toString (10000 + n % 10000)).drop 1}"
+  let alcance := "El subtotal incluye años de servicio, aviso previo y eventual recargo judicial. Los campos cent_uf se truncan al centésimo. Se asumen meses exactos salvo --dias-adicionales y aviso previo salvo --sin-aviso. Las remuneraciones pendientes, el feriado legal o proporcional, los pactos individuales o colectivos y los descuentos se revisan por separado."
   if json then
     let herm := if causal == .renuncia then
       "En la renuncia voluntaria, las tres indemnizaciones legales consideradas suman cero."
-      else s!"El escenario asume que el tribunal declaró injustificado o improcedente el despido por la causal '{causalStr}'."
+      else if escenario == .base then "Art. 161 bajo los supuestos ordinarios. Sin recargo judicial. No se evalúa la procedencia del despido."
+      else "Simulación condicionada a una declaración judicial que habilite el recargo del art. 168. No acredita sentencia."
     let walton := jsonStrArr
       [ "¿El tribunal declaró efectivamente injustificado o improcedente el despido (Art. 168 CT)?"
       , "¿Procede imputación del aporte del empleador al seguro de cesantía AFC (Art. 13 Ley N° 19.728)?"
       , "¿Existe nulidad del despido por cotizaciones previsionales impagas (Ley Bustos, Art. 162 inc. 5° CT)?" ]
-    IO.println s!"\{\"causal\": \"{causalStr}\", \"sueldo_base_uf\": {formatCentUF res.sueldoBaseCentUF}, \"anios_computables\": {res.aniosComputables}, \"indemnizacion_anios_uf\": {formatCentUF res.indemnizacionAnios}, \"aviso_previo_uf\": {formatCentUF res.avisoPrevio}, \"recargo_uf\": {formatCentUF res.recargo}, \"subtotal_indemnizaciones_uf\": {formatCentUF subtotal}, \"subtotal_indemnizaciones_cent_uf\": {subtotal}, \"alcance\": \"{jsonEsc alcance}\", \"total_uf\": {formatCentUF res.totalCentUF}, \"total_cent_uf\": {res.totalCentUF}, \"cita\": \"Código del Trabajo Arts. 162, 163, 168, 172 (idNorma 207436)\", \"eleccion_hermeneutica\": \"{jsonEsc herm}\", \"cuestiones_criticas_walton\": {walton}}"
+    IO.println s!"\{\"causal\": \"{causalStr}\", \"escenario\": \"{nombreEscenario}\", \"dias_adicionales\": {diasExtra}, \"sin_aviso\": {sinAviso}, \"subtotal_diezmilesimas_uf\": {exacto}, \"recargo_diezmilesimas_uf\": {res.recargoDiezMilesimas}, \"sueldo_base_uf\": {formatCentUF res.sueldoBaseCentUF}, \"anios_computables\": {res.aniosComputables}, \"indemnizacion_anios_uf\": {formatCentUF res.indemnizacionAnios}, \"aviso_previo_uf\": {formatCentUF res.avisoPrevio}, \"recargo_uf\": {formatoExacto res.recargoDiezMilesimas}, \"subtotal_indemnizaciones_uf\": {formatoExacto exacto}, \"subtotal_indemnizaciones_cent_uf\": {subtotal}, \"alcance\": \"{jsonEsc alcance}\", \"total_uf\": {formatoExacto exacto}, \"total_cent_uf\": {res.totalCentUF}, \"cita\": \"Código del Trabajo Arts. 162, 163, 168, 172 (idNorma 207436)\", \"eleccion_hermeneutica\": \"{jsonEsc herm}\", \"cuestiones_criticas_walton\": {walton}}"
   else
-    IO.println s!"Subtotal de indemnizaciones ({causalStr}): {formatCentUF subtotal} UF | Base={formatCentUF res.sueldoBaseCentUF} UF | Años={res.aniosComputables}"
+    IO.println s!"Subtotal de indemnizaciones ({causalStr}, {nombreEscenario}): {formatoExacto exacto} UF | Base={formatCentUF res.sueldoBaseCentUF} UF | Años={res.aniosComputables}"
     IO.println alcance
   return 0
 
@@ -435,7 +510,8 @@ private def printHelp : IO Unit := do
   IO.println "  plazo --regimen <corridos|cpp|judicial|admin|tributario|migracion> --dias <D> [--desde YYYY-MM-DD] [--notificacion <directa|carta-admin|carta-sii>] [--region <nacional|arica|chillan|chillan-viejo|resto-nuble|bancario>] [--json]"
   IO.println "  silencio-admin [--patrimonio-fiscal] [--json]"
   IO.println "  vigencia --regla <id> --fecha-hecho <YYYY-MM-DD> [--json]"
-  IO.println "  finiquito --causal <art159|art161|art160|art160-grave|sin-causal|renuncia> --sueldo-uf <N> --anios <A> [--meses <M>] [--sin-aviso] [--sin-tope-11] [--json]"
+  IO.println "  plazo177 --presencial-ordinario --separacion YYYY-MM-DD --corte YYYY-MM-DD [--region <zona>] [--otorgamiento <consta/FECHA|ausente/FECHA|desconocida>] [--disponibilidad <evidencia>] [--json]"
+  IO.println "  finiquito --causal <art159|art161|art160|art160-grave|sin-causal|renuncia> --sueldo-uf <N> --anios <A> [--meses <0-11>] [--dias-adicionales] [--simular-art168] [--sin-aviso] [--sin-tope-11] [--json]"
   IO.println "  auditar-boletin [--demo] [--corregido] [--json]  (alias: lint-boletin)"
   IO.println "  auditar [--json]"
 
@@ -447,6 +523,7 @@ def main (args : List String) : IO UInt32 := do
   | "plazo" :: rest => runPlazo rest
   | "silencio-admin" :: rest => runSilencioAdmin rest
   | "vigencia" :: rest => runVigencia rest
+  | "plazo177" :: rest => runPlazo177 rest
   | "finiquito" :: rest => runFiniquito rest
   | "auditar-boletin" :: rest | "lint-boletin" :: rest => runLintBoletin rest
   | "auditar" :: rest => runAuditar rest

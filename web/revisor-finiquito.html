@@ -6,6 +6,9 @@
   <title>Revisor de finiquito · Ley Chilena Formal</title>
   <link rel="stylesheet" href="./revisor-finiquito.css">
   <script defer src="./engine/revisor-finiquito.js"></script>
+  <script defer src="./engine/feriados177.js"></script>
+  <script defer src="./engine/plazo177.js"></script>
+  <script defer src="./plazo177-ui.js"></script>
   <script defer src="./engine/lector-pdf.js"></script>
   <script defer src="./engine/extraer-finiquito.js"></script>
   <script defer src="./importar-finiquito.js"></script>
@@ -17,6 +20,7 @@
     <div class="intro">
       <h1>Revisor de finiquito</h1>
       <p>Compara la propuesta del empleador con tus liquidaciones, contrato y registro de vacaciones. Todos los montos se revisan en pesos chilenos, en este navegador.</p>
+      <a href="#plazo-177">Revisar el plazo del art. 177 ↓</a>
       <a href="?ejemplo=renuncia" target="_blank" rel="noopener">Abrir ejemplo de renuncia ↗</a>
       <a href="?ejemplo=despido" target="_blank" rel="noopener">Abrir ejemplo por necesidades de la empresa ↗</a>
     </div>
@@ -27,7 +31,7 @@
       <p>Elige un finiquito o un respaldo del mismo caso. Revisa las líneas detectadas antes de aplicarlas a la comparación. El archivo se procesa en este equipo.</p>
       <div class="campos">
         <div class="field"><label for="pdf-columna">Usar el documento como</label>
-          <select id="pdf-columna"><option value="propuesta">Propuesta de finiquito</option><option value="respaldo">Respaldo independiente</option></select></div>
+          <select id="pdf-columna"><option value="propuesta">Propuesta de finiquito</option><option value="respaldo">Documento de respaldo</option></select></div>
         <div class="field"><label for="pdf-archivo">Seleccionar PDF</label><input id="pdf-archivo" type="file" accept=".pdf,application/pdf"></div>
       </div>
       <label class="check"><input id="pdf-ocr" type="checkbox"> Volver a reconocer toda la página con OCR (útil si faltan montos)</label>
@@ -97,6 +101,78 @@
         <dl class="totales"><div><dt>Haberes transcritos</dt><dd id="total-haberes">—</dd></div><div><dt>Descuentos transcritos</dt><dd id="total-descuentos">—</dd></div><div><dt>Líquido transcrito</dt><dd id="total-neto">—</dd></div></dl>
         <p id="cuadratura"></p><p id="cotejo-liquido"></p><div id="comparacion-pdf"></div><p id="hallazgos"></p><ul id="detalle-hallazgos"></ul>
       </div>
+    </section>
+    <section id="plazo-177" aria-labelledby="titulo-177">
+      <div class="resultado-head">
+        <h2 id="titulo-177">Plazo del finiquito presencial</h2>
+        <button id="ejemplo-177" type="button">Ver ejemplo en otra pestaña ↗</button>
+      </div>
+      <p>El empleador tiene diez días hábiles para otorgar el finiquito y poner el pago a disposición. Revisa ambos actos por separado. Los montos que coinciden en tus PDF no acreditan las fechas.</p>
+      <p id="aviso-177" class="callout" hidden>Ejemplo ficticio al 14 de mayo de 2025. Cambia los antecedentes para explorar el resultado.</p>
+      <form id="form-177" autocomplete="off">
+        <div class="campos">
+          <div class="field"><label for="via-177">Vía y condiciones aplicables</label>
+            <select id="via-177">
+              <option value="">Selecciona una opción</option>
+              <option value="ordinaria">Presencial, sin cuotas, contrato de más de 30 días</option>
+              <option value="otra">Electrónica, rechazo, cuotas o contrato corto</option>
+              <option value="duda">No tengo certeza</option>
+            </select>
+          </div>
+          <div class="field"><label for="zona-177">Calendario de feriados</label>
+            <select id="zona-177">
+              <option value="nacional">Nacional</option><option value="arica">Arica y Parinacota</option>
+              <option value="chillan">Chillán o Chillán Viejo</option><option value="otra">Otro feriado local o especial</option>
+            </select>
+          </div>
+        </div>
+        <div id="antecedentes-177" hidden>
+          <div class="campos">
+            <div class="field"><label for="separacion-177">Último día de servicios</label><input id="separacion-177" type="date"></div>
+            <div class="field"><label for="corte-177">Fecha de revisión</label><input id="corte-177" type="date"></div>
+          </div>
+          <p class="nota">Usa solo antecedentes que conocías a la fecha de revisión. Para afirmar que un acto faltó necesitas un respaldo que lo establezca. La ausencia de una línea en el PDF no basta.</p>
+          <div class="campos">
+          <fieldset>
+            <legend>Otorgamiento del finiquito</legend>
+            <label for="otorgamiento-tipo">¿Qué acredita el respaldo del finiquito?</label>
+            <select id="otorgamiento-tipo">
+              <option value="desconocida">Falta evidencia o hay contradicciones</option>
+              <option value="consta">Consta que ocurrió en esta fecha</option>
+              <option value="ausente">Consta que no ocurrió hasta el fin de este día</option>
+            </select>
+            <div id="otorgamiento-datos" hidden>
+              <label for="otorgamiento-fecha">Fecha acreditada</label>
+              <input id="otorgamiento-fecha" type="date">
+              <label for="otorgamiento-fuente">Respaldo y ubicación</label>
+              <input id="otorgamiento-fuente" autocomplete="off" maxlength="150" placeholder="Ej. Carta al trabajador, pág. 2">
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Disponibilidad del pago</legend>
+            <label for="disponibilidad-tipo">¿Qué acredita el respaldo del pago?</label>
+            <select id="disponibilidad-tipo">
+              <option value="desconocida">Falta evidencia o hay contradicciones</option>
+              <option value="consta">Consta que ocurrió en esta fecha</option>
+              <option value="ausente">Consta que no ocurrió hasta el fin de este día</option>
+            </select>
+            <div id="disponibilidad-datos" hidden>
+              <label for="disponibilidad-fecha">Fecha acreditada</label>
+              <input id="disponibilidad-fecha" type="date">
+              <label for="disponibilidad-fuente">Respaldo y ubicación</label>
+              <input id="disponibilidad-fuente" autocomplete="off" maxlength="150" placeholder="Ej. Comunicación de pago, pág. 1">
+            </div>
+          </fieldset>
+          </div>
+        </div>
+        <button type="reset">Limpiar fechas y respaldos</button>
+      </form>
+      <div id="informe-177" role="status" aria-live="polite"></div>
+      <small>Modelo experimental · CT-177-inc1-presencial-v1 · Calendario local 2020–2030.
+        <a href="https://www.bcn.cl/leychile/navegar?idNorma=207436">Código del Trabajo, art. 177</a> ·
+        <a href="https://www.dt.gob.cl/legislacion/1624/articles-124097_recurso_pdf.pdf#page=2">Cómputo de la DT, pág. 2</a> ·
+        <a href="https://www.dt.gob.cl/portal/1628/w3-article-60618.html">Contratos cortos y prórrogas</a>.
+        La revisión no determina la validez del finiquito ni recomienda firmar.</small>
     </section>
     <section id="fuentes" aria-labelledby="fuentes-titulo">
       <h2 id="fuentes-titulo">Cómo leer distintos formatos</h2>
