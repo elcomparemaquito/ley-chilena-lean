@@ -2,13 +2,21 @@
 
 **Versión de investigación.** Este repositorio combina reglas ejecutables en Lean 4, un catálogo de textos y herramientas de revisión en JavaScript. Cada demostración depende de la regla implementada y sus supuestos. Está pendiente una validación jurídica independiente.
 
-## Edición 0.2 · laboratorio sin conexión
+## Edición 0.3 · laboratorio sin conexión
 
-Abre [el laboratorio](web/estudio.html) y cambia el corte del 14 al 16 de marzo de 2026. El comprobante del día 13 pasa a estar disponible. Puedes revisar el cómputo, agregar un respaldo contradictorio y guardar un informe JSON. Hay seis preguntas de investigación sobre trabajo, procedimiento administrativo, consumo y tributación.
+**Actualización de seguridad del resultado.** Sustituye la edición 0.2 para revisar plazos. Podía acreditar un acto pese a otra constancia que negaba su ocurrencia hasta una fecha anterior al vencimiento. La edición 0.3 detecta ese conflicto y descarta filas futuras incompletas antes de validar sus demás campos.
 
-La [guía de verificación y estado por pregunta](docs/investigacion/v2/README.md) acompaña al [artículo 0.2](docs/investigacion/v2/paper.md) y al [plan](docs/chilean-law-in-lean-4-plan.md). El paquete de demostración usa datos ficticios. El flujo PDF de desarrollo se conserva aparte. La revisión independiente y el permiso de publicación continúan pendientes.
+[English research manuscript](docs/investigacion/v3/paper.md) · [Reproduction and limitations](docs/investigacion/v3/README.md) · [Source and proof register](docs/preguntas/registro.json)
 
-El [registro de la ejecución local](docs/investigacion/v2/ejecucion.md) indica las huellas de los paquetes, las pruebas realizadas y los controles pendientes. La [ficha de reproducción](docs/investigacion/v2/acta-tecnica.md) permite registrar una evaluación técnica independiente.
+Abre [el laboratorio](web/estudio.html) y cambia el corte del 14 al 16 de marzo de 2026. El comprobante del día 13 pasa a estar disponible. Puedes revisar el cómputo, agregar un respaldo contradictorio y guardar un informe JSON. Hay siete preguntas de investigación sobre trabajo, procedimiento administrativo, consumo y tributación.
+
+La [guía de verificación y estado por pregunta](docs/investigacion/v3/README.md) acompaña al [artículo 0.3](docs/investigacion/v3/paper.md) y al [plan](docs/chilean-law-in-lean-4-plan.md). El paquete de demostración usa datos ficticios. El flujo PDF de desarrollo se conserva aparte. La revisión independiente y el permiso de publicación continúan pendientes.
+
+El [registro de la ejecución local](docs/investigacion/v3/ejecucion.md) indica las huellas de los paquetes, las pruebas realizadas y los controles pendientes. La [ficha de reproducción](docs/investigacion/v3/acta-tecnica.md) permite registrar una evaluación técnica independiente.
+
+En **Recargo judicial**, prueba el caso de 120 UF, catorce años y falta de aviso previo. La diferencia de 297 UF es una simulación. Agregar una lectura de sentencia cambia el apoyo documental. El programa mantiene los dos cálculos a la vista.
+
+Para construir los archivos usa `python -X utf8 scripts/edicion.py` desde el repositorio. Abre `output/edicion-0.3/laboratorio/index.html` tras extraer `laboratorio.zip` en esa carpeta. No se distribuyen los documentos de prueba del revisor PDF.
 
 ## Investigación sobre evidencia y plazos
 
@@ -20,13 +28,15 @@ Abre [el revisor local](web/revisor-finiquito.html) desde tu equipo. Puedes comp
 
 [Guía del piloto](docs/piloto-finiquito.md) · [Protocolo de revisión independiente](docs/revision-independiente.md) · [Captura de la revisión del plazo](docs/plazo177-revisor.png) · [Caso real y fuentes](web/ejemplos-pdf/caso-mmdh.md) · [Auditoría metodológica frente a Austria](docs/austria/README.md)
 
-Para crear una copia portátil ejecuta **`python scripts/preview.py`**. El ZIP queda en `.lake/preview/finiquito-investigacion.zip`. Descomprime todos sus archivos antes de abrir el HTML. La generación usa una lista cerrada de ejemplos.
+Para crear una copia local de desarrollo que incluye el caso documental y debe mantenerse fuera de la distribución pública, ejecuta **`python scripts/preview.py`**. El ZIP queda en `.lake/preview/finiquito-investigacion.zip`. Descomprime todos sus archivos antes de abrir el HTML. La generación usa una lista cerrada de ejemplos.
 
 ## Qué comprueban las pruebas
 
 | Evidencia | Alcance | Comando |
 |---|---|---|
-| Biblioteca y CLI | 152 archivos bajo LeyChilena. Compilación y comprobación de las dependencias de los teoremas importados por la raíz. El control de auxiliares del compilador es informativo. | `lake build`, `lake build leychilena`, `lake env lean docs/austria/Audit.lean` |
+| Biblioteca y CLI | 159 archivos bajo LeyChilena. Compilación y comprobación de las dependencias de los teoremas importados por la raíz. El control de auxiliares del compilador es informativo. | `lake build`, `lake build leychilena`, `lake env lean docs/austria/Audit.lean` |
+| Evidencia | 461 pares de plazos, 790 pares adicionales de evidencia y 335 expedientes judiciales. | `python scripts/test_expediente.py`, `python scripts/test_evidencia.py`, `python scripts/test_premisa168.py` |
+| Métodos | Siete fichas y 27 ejemplos. Contraste de las cuatro tablas numeradas del artículo con el resultado técnico de los programas. | `python -X utf8 scripts/verificar_producto.py` con Catala 1.3.2 |
 | Fuentes | Inventario de 313 huellas y 6.623 identificadores. Se contrastan patrones de 17 reglas. Sin corpus local se usan extractos guardados. | `python scripts/audit_drift.py --ci`, `python scripts/test_fuentes.py` |
 | Escenarios | 110 resultados de regresión con 29 listas de precondiciones abiertas. Sin estimación de precisión jurídica. | `python scripts/run_blind_benchmark.py` |
 | Implementaciones | 1.000 entradas Lean y JavaScript. El IGC tiene tolerancia de 0,011 UTA en dos campos. Se comparan fechas y los componentes del subtotal laboral. | `python scripts/test_differential.py` |
@@ -36,6 +46,10 @@ Para crear una copia portátil ejecuta **`python scripts/preview.py`**. El ZIP q
 | MCP y JS | La prueba de corpus de MCP requiere datos opcionales. | `python -m unittest discover -s mcp/tests`, `node --test web/tests/test_web_engine.mjs web/tests/test_revisor_finiquito.mjs web/tests/test_extraer_finiquito.mjs` |
 
 El control compilado permite `propext`, `Classical.choice` y `Quot.sound` en dependencias de teoremas. Once ejemplos antes comprobados por evaluación nativa se demuestran con `decide`. Otros 16 se ejecutan como pruebas de regresión `#guard`. Los motores del navegador, el OCR y los archivos Catala quedan fuera de esa garantía.
+
+## Inventario histórico del proyecto
+
+Las secciones siguientes describen el trabajo previo, incluidas hipótesis normativas, ejemplos y cifras históricas de cobertura. No utilizar sus afirmaciones de vigencia como dictamen actual. La edición de investigación se limita a las siete preguntas de su registro y a las propiedades comprobadas allí.
 
 ## Fundamentos Intelectuales, Jurídicos y Técnicos
 
@@ -50,7 +64,7 @@ Siguiendo la propuesta institucional de **Michael Bommarito** en [*"Compiling th
 ### 3. Raphael Pizani (`@pizaniadv`), Friedrich Müller, Robert Alexy y Douglas Walton: Hermenéutica Explícita y Derrotabilidad
 Un sistema serio de *Law as Code* no puede caer en el deductivismo ingenuo de fingir que "el Diario Oficial se compila solo" hacia una única verdad matemática oculta. Recogiendo la crítica metodológica de **Raphael Pizani (`@pizaniadv`)** fundada en tres pilares de la teoría del derecho:
 - **Friedrich Müller (*Teoría Estructurante del Derecho — Normtext ≠ Rechtsnorm*):** Lo que publica el Diario Oficial o almacena la BCN es solo el ***Normtext*** (texto normativo). La ***Rechtsnorm*** (norma jurídica aplicable al caso) es siempre el resultado de un proceso estructurado de concretización interpretativa. Todo archivo `.lean` codifica una elección hermenéutica que debe declararse a plena luz.
-- **Robert Alexy (*Teoría de la Argumentación Jurídica — Justificación Interna vs. Externa*):** Lean 4 garantiza con rigor absoluto la **justificación interna** (que la conclusión se deduce sin error lógico ni aritmético de las premisas dadas), pero **no sustituye la justificación externa** (la fundamentación dogmática, jurisprudencial o constitucional de por qué se eligió una premisa interpretativa sobre otra). Esconder una decisión interpretativa dentro del compilador disfraza contingencia hermenéutica como necesidad matemática.
+- **Robert Alexy y la justificación interna y externa.** Lean comprueba las propiedades demostradas a partir de los supuestos formalizados. Seleccionar y justificar una interpretación aplicable al caso exige revisión jurídica.
 - **Douglas Walton (*Esquemas Argumentativos y Cuestiones Críticas*):** El razonamiento jurídico es estructuralmente **derrotable (*defeasible*)**. Toda conclusión deductiva *prima facie* puede revertirse en litigio si concurre una excepción de *lex specialis*, una cláusula antielusiva (como la NGA tributaria), una causal fáctica de suspensión/interrupción o una inaplicabilidad constitucional (**Cuestiones Críticas de Walton**).
 
 Por ello, **cada salida de `ley-chilena-lean` en la CLI, en el servidor MCP y en los Certificados Web separa explícitamente tres capas**:
@@ -62,7 +76,7 @@ Por ello, **cada salida de `ley-chilena-lean` en la CLI, en el servidor MCP y en
 Los tres archivos de `catala/` se prueban con Catala 1.3.2. La [comparación reproducible](scripts/test_catala.py) cubre la escala ordinaria y seis escenarios de indemnizaciones. El navegador ejecuta JavaScript escrito por separado. El archivo de plazos de Catala solo clasifica días.
 
 ### 5. Fuentes Normativas Oficiales: BCN / Ley Chile y Contraste Histórico con `legalize-cl`
-- **Fuente primaria oficial en vivo — [Biblioteca del Congreso Nacional de Chile (BCN / Ley Chile)](https://www.bcn.cl/leychile):** Toda referencia normativa utiliza el identificador canónico `idNorma` de Ley Chile y su servicio XML oficial. Los `313` artículos Nivel B están sellados con hashes SHA-256 en `data/bcn_hashes.json` y comparados con XML de BCN en las ejecuciones en línea mediante `scripts/radar_diario_oficial.py` y `scripts/audit_drift.py --ci`.
+- **[Biblioteca del Congreso Nacional de Chile](https://www.bcn.cl/leychile).** El inventario `data/bcn_hashes.json` contiene 313 huellas. La comprobación de patrones de 17 reglas puede usar extractos locales. No establece por sí sola qué versión corresponde a cada caso. Para la edición 0.3 se registraron también [lecturas de tres pasajes](docs/preguntas/lecturas-bcn.json).
 - **Contraste histórico en Git — [`legalize-cl`](https://github.com/legalize-dev/legalize-cl) y [`lexifina/chile-law`](https://github.com/lexifina/chile-law):** Utilizados para validación cruzada de textos consolidados (`CL-{idNorma}.md`, `6.401` normas en `legalize-cl`) y trazabilidad histórica de vigencias *point-in-time*. *(Nota de transparencia documental: ni `data/legalize-cl` ni `data/chile-law` incluyen carpetas o archivos de jurisprudencia judicial/administrativa; los `110` escenarios de regresión evaluados en el proyecto provienen del dataset curado [`benchmarks/casos_ciegos_v1.json`](benchmarks/casos_ciegos_v1.json)).*
 
 ---
@@ -90,7 +104,7 @@ flowchart TB
 
     subgraph S4["3B. Vía Forense y Ciudadana (Müller / Alexy / Walton)"]
         direction TB
-        CLI["CLI leychilena<br/>9 subcomandos"] --> MCP["Servidor MCP<br/>Agentes IA"]
+        CLI["CLI leychilena"] --> MCP["Servidor MCP<br/>Agentes IA"]
         WEB["Web Client-Side<br/>Calculadoras JS"]
         OUT["Salida Tripartita:<br/>Justificación Interna · Elección Hermenéutica · Walton"]
         MCP --> OUT
@@ -108,7 +122,7 @@ flowchart TB
 
 ---
 
-## 11 Casos de Uso, Asimetrías y Trampas Reales del Derecho Chileno Detectadas
+## Ejemplos históricos y supuestos de cálculo
 
 Los siguientes ejemplos corresponden a los supuestos documentados en `LeyChilena/Analisis/*.lean` y explicados con profundidad práctica para abogados y ciudadanos en **[`docs/explicacion-casos-abogado.md`](docs/explicacion-casos-abogado.md)**:
 
@@ -279,11 +293,13 @@ ley-chilena-lean/
 2. Compilar el kernel formal, el ejecutable CLI y ejecutar toda la batería de verificación:
 
 ```bash
-# 1. Compilación formal completa en Lean 4 (0 sorry, 0 axiom)
+# 1. Compilación y control de dependencias de teoremas
 lake build
 lake build leychilena
 
-# 2. Auditoría anti-deriva SHA-256 BCN vs. Lean 4 (313 artículos Nivel B, 17 reglas)
+lake env lean docs/austria/Audit.lean
+
+# 2. Comparación de patrones de 17 reglas con las fuentes disponibles
 python scripts/audit_drift.py --ci
 
 # 3. Calendario, vigencia y validación de entradas (57 escenarios CLI)

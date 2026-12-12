@@ -1,0 +1,22 @@
+{
+  "fecha": "2026-12-12",
+  "naturaleza": "Texto visible normalizado, contrastado en dos lecturas. Sin certificación de vigencia histórica.",
+  "fuentes": {
+    "210676": "https://www.bcn.cl/leychile/navegar?idNorma=210676",
+    "1170464": "https://www.bcn.cl/leychile/navegar?idNorma=1170464"
+  },
+  "lecturas": {
+    "210676/45": {
+      "sha256": "a4e247b93af18f47bebe7bb39b4f46a43546925927296188e87dcaa04fa8b237",
+      "caracteres": 449
+    },
+    "210676/47": {
+      "sha256": "2bf27466578cf9d90da3b23a1b15376d84c4e607ef6263065e0b489cb7f8c73f",
+      "caracteres": 378
+    },
+    "1170464/quinto transitorio": {
+      "sha256": "8c9fe0d38bee2a62809ed494eb5dcb6740301f7c2b797cd3e86cca5ab8a9384d",
+      "caracteres": 239
+    }
+  }
+}

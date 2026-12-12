@@ -1,0 +1,141 @@
+{
+  "LAB-AMT": {
+    "area": "Laboral",
+    "definicion": "LeyChilena.Codigos.Cotejo.diferencia",
+    "teoremas": [
+      "LeyChilena.Codigos.Cotejo.cancelacion",
+      "LeyChilena.Codigos.Cotejo.sin_respaldo",
+      "LeyChilena.Codigos.Cotejo.falta_no_es_cero"
+    ],
+    "pruebas": [
+      "scripts/test_cotejo.py"
+    ],
+    "regla": "Dos partidas confirmadas en pesos. Se compara cada signo desde la perspectiva de quien recibe el líquido.",
+    "limite": "El cierre de la transcripción es un supuesto del usuario. Si una fila se omite, distinguirla de cero y del respaldo ausente.",
+    "cobertura": "Aritmética sin selección de ley. Quedan fuera derecho al pago y recomendación de firma.",
+    "versionHistorica": "pendiente",
+    "revisionJuridica": "pendiente",
+    "responsableHumano": null
+  },
+  "ADM-59": {
+    "area": "Administrativo",
+    "definicion": "LeyChilena.Leyes.Reposicion.vencimiento",
+    "teoremas": [
+      "LeyChilena.Leyes.Reposicion.sin_notificacion",
+      "LeyChilena.Leyes.Reposicion.desplaza_general",
+      "LeyChilena.Leyes.Reposicion.ejemplo_marzo",
+      "LeyChilena.Kernel.PruebaTemporal.sin_filtracion",
+      "LeyChilena.Kernel.PruebaTemporal.contradiccion_amerita_revision",
+      "LeyChilena.Kernel.PruebaTemporal.conserva_observacion"
+    ],
+    "pruebas": [
+      "scripts/test_expediente.py",
+      "scripts/test_evidencia.py"
+    ],
+    "regla": "Notificación eficaz y recurso ordinario ante el órgano pertinente. Cinco días administrativos.",
+    "limite": "Un acto tributario elegible desplaza este procedimiento. Resolver eficacia de notificación, normas especiales y cómputo electrónico antes de aplicar.",
+    "cobertura": "Inicio en 2026. No se infiere la notificación del documento impreso.",
+    "versionHistorica": "pendiente",
+    "revisionJuridica": "pendiente",
+    "responsableHumano": null
+  },
+  "LAB-177": {
+    "area": "Laboral",
+    "definicion": "Plazo177.vencimiento",
+    "teoremas": [
+      "Plazo177.diagrama_coincide",
+      "Plazo177.ausencia_no_prueba_omision",
+      "LeyChilena.Kernel.PruebaTemporal.sin_filtracion",
+      "LeyChilena.Kernel.PruebaTemporal.contradiccion_amerita_revision",
+      "LeyChilena.Kernel.PruebaTemporal.conserva_observacion"
+    ],
+    "pruebas": [
+      "scripts/test_plazo177.py",
+      "scripts/test_expediente.py",
+      "scripts/test_evidencia.py"
+    ],
+    "regla": "Separación. Otorgamiento y disponibilidad del pago en la vía presencial ordinaria. Diez días, incluidos sábados salvo festivo según DT 596.",
+    "limite": "Una instrucción interna puede carecer de comunicación y acceso. Revisar pagos en cuotas, plazo breve y tramitación electrónica.",
+    "cobertura": "Inicio en 2026. Cobertura territorial de la edición.",
+    "versionHistorica": "pendiente",
+    "revisionJuridica": "pendiente",
+    "responsableHumano": null
+  },
+  "LAB-168": {
+    "area": "Laboral",
+    "definicion": "LeyChilena.Codigos.Premisa168.premisa",
+    "teoremas": [
+      "LeyChilena.Codigos.Premisa168.exige_fallo",
+      "LeyChilena.Codigos.Premisa168.sin_efecto_futuro",
+      "LeyChilena.Codigos.Premisa168.base_coincide",
+      "LeyChilena.Codigos.Premisa168.efecto_exacto",
+      "LeyChilena.Codigos.Premisa168.contraste_297"
+    ],
+    "pruebas": [
+      "scripts/test_premisa168.py",
+      "scripts/test_catala.py"
+    ],
+    "regla": "Causal del artículo 161 con topes ordinarios. La persona revisora confirma el fallo pertinente y el sentido del pronunciamiento.",
+    "limite": "Una lectura posterior o incompatible puede cambiar el apoyo a la premisa. Revisar eficacia de la sentencia, régimen y pactos. Los subtotales permanecen hipotéticos.",
+    "cobertura": "Separación en 2026. Sin cálculo de plazo judicial ni calificación del despido.",
+    "versionHistorica": "pendiente",
+    "revisionJuridica": "pendiente",
+    "responsableHumano": null
+  },
+  "CON-21": {
+    "area": "Consumo",
+    "definicion": "LeyChilena.Leyes.Garantia.sumarMeses",
+    "teoremas": [
+      "LeyChilena.Leyes.Garantia.transicion",
+      "LeyChilena.Leyes.Garantia.fin_mes",
+      "LeyChilena.Kernel.PruebaTemporal.sin_filtracion",
+      "LeyChilena.Kernel.PruebaTemporal.contradiccion_amerita_revision",
+      "LeyChilena.Kernel.PruebaTemporal.conserva_observacion"
+    ],
+    "pruebas": [
+      "scripts/test_expediente.py"
+    ],
+    "regla": "Producto nuevo durable. Compra para la versión y entrega para el inicio. Límite al último día disponible del mes de destino.",
+    "limite": "Revisar efecto transitorio cuando la entrega es posterior a la reforma, deterioro discutido, garantías concurrentes, reparaciones y suspensión.",
+    "cobertura": "Compras desde 2022. Hipótesis de tres meses hasta 23-03-2022 y seis desde 24-03-2022.",
+    "versionHistorica": "pendiente",
+    "revisionJuridica": "pendiente",
+    "responsableHumano": null
+  },
+  "TAX-123": {
+    "area": "Tributario",
+    "definicion": "LeyChilena.Codigos.ReposicionTributaria.vencimiento",
+    "teoremas": [
+      "LeyChilena.Codigos.ReposicionTributaria.exige_clasificacion",
+      "LeyChilena.Kernel.PruebaTemporal.sin_filtracion",
+      "LeyChilena.Kernel.PruebaTemporal.contradiccion_amerita_revision",
+      "LeyChilena.Kernel.PruebaTemporal.conserva_observacion"
+    ],
+    "pruebas": [
+      "scripts/test_expediente.py"
+    ],
+    "regla": "Acto previamente calificado del artículo 124 y notificación eficaz. Treinta días administrativos.",
+    "limite": "Una actuación no clasificada exige identificar tipo de acto y exclusiones. No trasladar a reclamación judicial.",
+    "cobertura": "Inicio en 2026. Sin pronunciamiento sobre suspensión judicial.",
+    "versionHistorica": "pendiente",
+    "revisionJuridica": "pendiente",
+    "responsableHumano": null
+  },
+  "TAX-52": {
+    "area": "Tributario",
+    "definicion": "LeyChilena.Leyes.DL824_LIR.calcularIGCArt52Escala",
+    "teoremas": [
+      "LeyChilena.Leyes.DL824_LIR.escala_monotona",
+      "LeyChilena.Leyes.DL824_LIR.renta_hasta_13_5_uta_exenta"
+    ],
+    "pruebas": [
+      "scripts/test_catala.py"
+    ],
+    "regla": "Base imponible confirmada en milésimas de UTA. Se suman los aportes de ocho tramos ordinarios.",
+    "limite": "El artículo 52 bis, créditos y el redondeo del impuesto final en pesos requieren tratamiento aparte.",
+    "cobertura": "Año tributario 2026. Salida en diezmillonésimas de UTA.",
+    "versionHistorica": "pendiente",
+    "revisionJuridica": "pendiente",
+    "responsableHumano": null
+  }
+}

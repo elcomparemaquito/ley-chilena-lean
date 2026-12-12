@@ -4,7 +4,7 @@
 
 12 December 2026. Planning baseline `fc3dbd9`. First implementation cycle of 12 working weeks, followed by three months of expansion subject to the results.
 
-**Implementation update, 12 December 2026.** See the [0.2 delivery and release register](investigacion/v2/README.md) for results. The baseline below records the pre-execution state. The three Catala drafts have since run. The 297 UF difference was reproduced and isolated. Technical replay by an independent person and legal assessment remain open.
+**Implementation update, 12 December 2026.** See the [0.3 delivery and release register](investigacion/v3/README.md) for results. The baseline below records the pre-execution state. The three Catala drafts have since run. The 297 UF comparison now separates the amounts from judicial evidence. Use 0.3 for timing work because 0.2 missed conflicts involving partial certificates. Technical replay by an independent person and legal assessment remain open.
 
 ## 1. The vision
 

@@ -1,0 +1,661 @@
+[
+  {
+    "caso": "ADM-59-acreditado",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "ADM-59",
+      "via": "ordinaria",
+      "compra": "",
+      "region": "nacional",
+      "inicio": "2026-03-06",
+      "corte": "2026-03-16",
+      "antecedentes": [
+        {
+          "acto": "ingreso",
+          "tipo": "consta",
+          "fecha": "2026-03-13",
+          "conocido": "2026-03-16",
+          "fuente": 1,
+          "pagina": 1,
+          "origen": 1,
+          "confirmado": true
+        }
+      ]
+    },
+    "esperado": "acreditado",
+    "vence": "2026-03-13"
+  },
+  {
+    "caso": "ADM-59-excluido",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "ADM-59",
+      "via": "ordinaria",
+      "compra": "",
+      "region": "nacional",
+      "inicio": "2026-03-06",
+      "corte": "2026-03-16",
+      "antecedentes": [
+        {
+          "acto": "ingreso",
+          "tipo": "ausente",
+          "fecha": "2026-03-13",
+          "conocido": "2026-03-16",
+          "fuente": 2,
+          "pagina": 1,
+          "origen": 2,
+          "confirmado": true
+        }
+      ]
+    },
+    "esperado": "excluido",
+    "vence": "2026-03-13"
+  },
+  {
+    "caso": "ADM-59-insuficiente",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "ADM-59",
+      "via": "ordinaria",
+      "compra": "",
+      "region": "nacional",
+      "inicio": "2026-03-06",
+      "corte": "2026-03-16",
+      "antecedentes": []
+    },
+    "esperado": "insuficiente",
+    "vence": "2026-03-13"
+  },
+  {
+    "caso": "ADM-59-conflicto",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "ADM-59",
+      "via": "ordinaria",
+      "compra": "",
+      "region": "nacional",
+      "inicio": "2026-03-06",
+      "corte": "2026-03-16",
+      "antecedentes": [
+        {
+          "acto": "ingreso",
+          "tipo": "consta",
+          "fecha": "2026-03-13",
+          "conocido": "2026-03-16",
+          "fuente": 1,
+          "pagina": 1,
+          "origen": 1,
+          "confirmado": true
+        },
+        {
+          "acto": "ingreso",
+          "tipo": "ausente",
+          "fecha": "2026-03-13",
+          "conocido": "2026-03-16",
+          "fuente": 2,
+          "pagina": 1,
+          "origen": 2,
+          "confirmado": true
+        }
+      ]
+    },
+    "esperado": "conflicto",
+    "vence": "2026-03-13"
+  },
+  {
+    "caso": "LAB-177-acreditado",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "LAB-177",
+      "via": "ordinaria",
+      "compra": "",
+      "region": "nacional",
+      "inicio": "2026-03-06",
+      "corte": "2026-03-20",
+      "antecedentes": [
+        {
+          "acto": "otorgamiento",
+          "tipo": "consta",
+          "fecha": "2026-03-18",
+          "conocido": "2026-03-20",
+          "fuente": 1,
+          "pagina": 1,
+          "origen": 1,
+          "confirmado": true
+        },
+        {
+          "acto": "disponibilidad",
+          "tipo": "consta",
+          "fecha": "2026-03-18",
+          "conocido": "2026-03-20",
+          "fuente": 3,
+          "pagina": 1,
+          "origen": 3,
+          "confirmado": true
+        }
+      ]
+    },
+    "esperado": "acreditado",
+    "vence": "2026-03-18"
+  },
+  {
+    "caso": "LAB-177-excluido",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "LAB-177",
+      "via": "ordinaria",
+      "compra": "",
+      "region": "nacional",
+      "inicio": "2026-03-06",
+      "corte": "2026-03-20",
+      "antecedentes": [
+        {
+          "acto": "otorgamiento",
+          "tipo": "ausente",
+          "fecha": "2026-03-18",
+          "conocido": "2026-03-20",
+          "fuente": 2,
+          "pagina": 1,
+          "origen": 2,
+          "confirmado": true
+        },
+        {
+          "acto": "disponibilidad",
+          "tipo": "consta",
+          "fecha": "2026-03-18",
+          "conocido": "2026-03-20",
+          "fuente": 3,
+          "pagina": 1,
+          "origen": 3,
+          "confirmado": true
+        }
+      ]
+    },
+    "esperado": "excluido",
+    "vence": "2026-03-18"
+  },
+  {
+    "caso": "LAB-177-insuficiente",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "LAB-177",
+      "via": "ordinaria",
+      "compra": "",
+      "region": "nacional",
+      "inicio": "2026-03-06",
+      "corte": "2026-03-20",
+      "antecedentes": [
+        {
+          "acto": "disponibilidad",
+          "tipo": "consta",
+          "fecha": "2026-03-18",
+          "conocido": "2026-03-20",
+          "fuente": 3,
+          "pagina": 1,
+          "origen": 3,
+          "confirmado": true
+        }
+      ]
+    },
+    "esperado": "insuficiente",
+    "vence": "2026-03-18"
+  },
+  {
+    "caso": "LAB-177-conflicto",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "LAB-177",
+      "via": "ordinaria",
+      "compra": "",
+      "region": "nacional",
+      "inicio": "2026-03-06",
+      "corte": "2026-03-20",
+      "antecedentes": [
+        {
+          "acto": "otorgamiento",
+          "tipo": "consta",
+          "fecha": "2026-03-18",
+          "conocido": "2026-03-20",
+          "fuente": 1,
+          "pagina": 1,
+          "origen": 1,
+          "confirmado": true
+        },
+        {
+          "acto": "otorgamiento",
+          "tipo": "ausente",
+          "fecha": "2026-03-18",
+          "conocido": "2026-03-20",
+          "fuente": 2,
+          "pagina": 1,
+          "origen": 2,
+          "confirmado": true
+        },
+        {
+          "acto": "disponibilidad",
+          "tipo": "consta",
+          "fecha": "2026-03-18",
+          "conocido": "2026-03-20",
+          "fuente": 3,
+          "pagina": 1,
+          "origen": 3,
+          "confirmado": true
+        }
+      ]
+    },
+    "esperado": "conflicto",
+    "vence": "2026-03-18"
+  },
+  {
+    "caso": "TAX-123-acreditado",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "TAX-123",
+      "via": "art124",
+      "compra": "",
+      "region": "nacional",
+      "inicio": "2026-03-06",
+      "corte": "2026-05-02",
+      "antecedentes": [
+        {
+          "acto": "ingreso",
+          "tipo": "consta",
+          "fecha": "2026-04-20",
+          "conocido": "2026-05-02",
+          "fuente": 1,
+          "pagina": 1,
+          "origen": 1,
+          "confirmado": true
+        }
+      ]
+    },
+    "esperado": "acreditado",
+    "vence": "2026-04-20"
+  },
+  {
+    "caso": "TAX-123-excluido",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "TAX-123",
+      "via": "art124",
+      "compra": "",
+      "region": "nacional",
+      "inicio": "2026-03-06",
+      "corte": "2026-05-02",
+      "antecedentes": [
+        {
+          "acto": "ingreso",
+          "tipo": "ausente",
+          "fecha": "2026-04-20",
+          "conocido": "2026-05-02",
+          "fuente": 2,
+          "pagina": 1,
+          "origen": 2,
+          "confirmado": true
+        }
+      ]
+    },
+    "esperado": "excluido",
+    "vence": "2026-04-20"
+  },
+  {
+    "caso": "TAX-123-insuficiente",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "TAX-123",
+      "via": "art124",
+      "compra": "",
+      "region": "nacional",
+      "inicio": "2026-03-06",
+      "corte": "2026-05-02",
+      "antecedentes": []
+    },
+    "esperado": "insuficiente",
+    "vence": "2026-04-20"
+  },
+  {
+    "caso": "TAX-123-conflicto",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "TAX-123",
+      "via": "art124",
+      "compra": "",
+      "region": "nacional",
+      "inicio": "2026-03-06",
+      "corte": "2026-05-02",
+      "antecedentes": [
+        {
+          "acto": "ingreso",
+          "tipo": "consta",
+          "fecha": "2026-04-20",
+          "conocido": "2026-05-02",
+          "fuente": 1,
+          "pagina": 1,
+          "origen": 1,
+          "confirmado": true
+        },
+        {
+          "acto": "ingreso",
+          "tipo": "ausente",
+          "fecha": "2026-04-20",
+          "conocido": "2026-05-02",
+          "fuente": 2,
+          "pagina": 1,
+          "origen": 2,
+          "confirmado": true
+        }
+      ]
+    },
+    "esperado": "conflicto",
+    "vence": "2026-04-20"
+  },
+  {
+    "caso": "CON-21-acreditado",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "CON-21",
+      "via": "ordinaria",
+      "compra": "2022-03-23",
+      "region": "nacional",
+      "inicio": "2022-04-01",
+      "corte": "2022-10-02",
+      "antecedentes": [
+        {
+          "acto": "reclamo",
+          "tipo": "consta",
+          "fecha": "2022-07-01",
+          "conocido": "2022-10-02",
+          "fuente": 1,
+          "pagina": 1,
+          "origen": 1,
+          "confirmado": true
+        }
+      ]
+    },
+    "esperado": "acreditado",
+    "vence": "2022-07-01"
+  },
+  {
+    "caso": "CON-21-excluido",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "CON-21",
+      "via": "ordinaria",
+      "compra": "2022-03-23",
+      "region": "nacional",
+      "inicio": "2022-04-01",
+      "corte": "2022-10-02",
+      "antecedentes": [
+        {
+          "acto": "reclamo",
+          "tipo": "ausente",
+          "fecha": "2022-07-01",
+          "conocido": "2022-10-02",
+          "fuente": 2,
+          "pagina": 1,
+          "origen": 2,
+          "confirmado": true
+        }
+      ]
+    },
+    "esperado": "excluido",
+    "vence": "2022-07-01"
+  },
+  {
+    "caso": "CON-21-insuficiente",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "CON-21",
+      "via": "ordinaria",
+      "compra": "2022-03-23",
+      "region": "nacional",
+      "inicio": "2022-04-01",
+      "corte": "2022-10-02",
+      "antecedentes": []
+    },
+    "esperado": "insuficiente",
+    "vence": "2022-07-01"
+  },
+  {
+    "caso": "CON-21-conflicto",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "CON-21",
+      "via": "ordinaria",
+      "compra": "2022-03-23",
+      "region": "nacional",
+      "inicio": "2022-04-01",
+      "corte": "2022-10-02",
+      "antecedentes": [
+        {
+          "acto": "reclamo",
+          "tipo": "consta",
+          "fecha": "2022-07-01",
+          "conocido": "2022-10-02",
+          "fuente": 1,
+          "pagina": 1,
+          "origen": 1,
+          "confirmado": true
+        },
+        {
+          "acto": "reclamo",
+          "tipo": "ausente",
+          "fecha": "2022-07-01",
+          "conocido": "2022-10-02",
+          "fuente": 2,
+          "pagina": 1,
+          "origen": 2,
+          "confirmado": true
+        }
+      ]
+    },
+    "esperado": "conflicto",
+    "vence": "2022-07-01"
+  },
+  {
+    "caso": "LAB-168-acreditado",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "LAB-168",
+      "via": "ordinaria",
+      "compra": "",
+      "region": "nacional",
+      "inicio": "2026-03-06",
+      "corte": "2026-12-01",
+      "antecedentes": [
+        {
+          "acto": "fallo",
+          "tipo": "acoge",
+          "fecha": "2026-11-02",
+          "conocido": "2026-11-04",
+          "fuente": 1,
+          "pagina": 1,
+          "origen": 1,
+          "confirmado": true
+        }
+      ],
+      "supuestos": {
+        "sueldoCentUF": 12000,
+        "anios": 14,
+        "meses": 0,
+        "diasAdicionales": false,
+        "sinAviso": true
+      }
+    },
+    "esperado": "acreditado",
+    "vence": ""
+  },
+  {
+    "caso": "LAB-168-excluido",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "LAB-168",
+      "via": "ordinaria",
+      "compra": "",
+      "region": "nacional",
+      "inicio": "2026-03-06",
+      "corte": "2026-12-01",
+      "antecedentes": [
+        {
+          "acto": "fallo",
+          "tipo": "rechaza",
+          "fecha": "2026-11-02",
+          "conocido": "2026-11-04",
+          "fuente": 2,
+          "pagina": 1,
+          "origen": 2,
+          "confirmado": true
+        }
+      ],
+      "supuestos": {
+        "sueldoCentUF": 12000,
+        "anios": 14,
+        "meses": 0,
+        "diasAdicionales": false,
+        "sinAviso": true
+      }
+    },
+    "esperado": "excluido",
+    "vence": ""
+  },
+  {
+    "caso": "LAB-168-insuficiente",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "LAB-168",
+      "via": "ordinaria",
+      "compra": "",
+      "region": "nacional",
+      "inicio": "2026-03-06",
+      "corte": "2026-12-01",
+      "antecedentes": [],
+      "supuestos": {
+        "sueldoCentUF": 12000,
+        "anios": 14,
+        "meses": 0,
+        "diasAdicionales": false,
+        "sinAviso": true
+      }
+    },
+    "esperado": "insuficiente",
+    "vence": ""
+  },
+  {
+    "caso": "LAB-168-conflicto",
+    "entrada": {
+      "formato": "CL-1",
+      "pregunta": "LAB-168",
+      "via": "ordinaria",
+      "compra": "",
+      "region": "nacional",
+      "inicio": "2026-03-06",
+      "corte": "2026-12-01",
+      "antecedentes": [
+        {
+          "acto": "fallo",
+          "tipo": "acoge",
+          "fecha": "2026-11-02",
+          "conocido": "2026-11-04",
+          "fuente": 1,
+          "pagina": 1,
+          "origen": 1,
+          "confirmado": true
+        },
+        {
+          "acto": "fallo",
+          "tipo": "rechaza",
+          "fecha": "2026-11-02",
+          "conocido": "2026-11-04",
+          "fuente": 2,
+          "pagina": 1,
+          "origen": 2,
+          "confirmado": true
+        }
+      ],
+      "supuestos": {
+        "sueldoCentUF": 12000,
+        "anios": 14,
+        "meses": 0,
+        "diasAdicionales": false,
+        "sinAviso": true
+      }
+    },
+    "esperado": "conflicto",
+    "vence": ""
+  },
+  {
+    "caso": "LAB-AMT-igual",
+    "entrada": {
+      "pregunta": "LAB-AMT",
+      "descuento": false,
+      "completa": true,
+      "oferta": 25,
+      "referencia": 25
+    },
+    "esperado": 0,
+    "vence": ""
+  },
+  {
+    "caso": "LAB-AMT-menor",
+    "entrada": {
+      "pregunta": "LAB-AMT",
+      "descuento": false,
+      "completa": true,
+      "oferta": 20,
+      "referencia": 25
+    },
+    "esperado": -5,
+    "vence": ""
+  },
+  {
+    "caso": "LAB-AMT-falta",
+    "entrada": {
+      "pregunta": "LAB-AMT",
+      "descuento": false,
+      "completa": true,
+      "oferta": 20,
+      "referencia": null
+    },
+    "esperado": null,
+    "vence": ""
+  },
+  {
+    "caso": "LAB-AMT-descuento",
+    "entrada": {
+      "pregunta": "LAB-AMT",
+      "descuento": true,
+      "completa": true,
+      "oferta": 20,
+      "referencia": 25
+    },
+    "esperado": 5,
+    "vence": ""
+  },
+  {
+    "caso": "TAX-52-13499",
+    "entrada": {
+      "pregunta": "TAX-52",
+      "miliUTA": 13499
+    },
+    "esperado": 0,
+    "vence": ""
+  },
+  {
+    "caso": "TAX-52-13500",
+    "entrada": {
+      "pregunta": "TAX-52",
+      "miliUTA": 13500
+    },
+    "esperado": 0,
+    "vence": ""
+  },
+  {
+    "caso": "TAX-52-13501",
+    "entrada": {
+      "pregunta": "TAX-52",
+      "miliUTA": 13501
+    },
+    "esperado": 400,
+    "vence": ""
+  }
+]

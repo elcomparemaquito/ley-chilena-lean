@@ -13,7 +13,7 @@ class Edicion(TestCase):
         files = edicion.laboratorio([])
         self.assertEqual(set(files), set("""
           index.html estudio.js estudio.css edicion.js engine/expediente.js engine/escala52.js
-          engine/feriados177.js engine/revisor-finiquito.js LICENSE LEEME.md fuentes.json
+          engine/feriados177.js engine/revisor-finiquito.js engine/recargo168.js LICENSE LEEME.md fuentes.json
         """.split()))
         for name,body in files.items():
             self.assertNotIn(b"%PDF-",body,name)
@@ -29,13 +29,14 @@ class Edicion(TestCase):
     def test_cambios_bloquean_empaquetado(self):
         real = edicion.leer
         for path in ["data/feriados_chile.json","web/engine/feriados177.js",
-                     "LeyChilena/Kernel/FeriadosChileData.lean","docs/investigacion/v2/comparacion.json"]:
+                     "LeyChilena/Kernel/FeriadosChileData.lean","docs/investigacion/v2/comparacion.json",
+                     "docs/preguntas/lecturas-bcn.json","web/estudio.js","LeyChilena/Kernel/Evidencia.lean"]:
             with self.subTest(path=path), patch.object(edicion,"leer",
                     side_effect=lambda p: real(p)+(b" " if p==path else b"")):
                 with self.assertRaisesRegex(ValueError,"Cambió"):
                     edicion.laboratorio([])
         inventario=edicion.inventario()
-        inventario["catalogoLocal"]["LAB-177"]["207436/177"]="0"*64
+        inventario["articulos"]["LAB-177"]["207436/177"]["sha256"]="0"*64
         with patch.object(edicion,"inventario",return_value=inventario):
             with self.assertRaisesRegex(ValueError,"Cambió"):
                 edicion.laboratorio([])

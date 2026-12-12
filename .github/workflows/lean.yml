@@ -19,9 +19,8 @@ jobs:
         run: |
           ./scripts/catala_local.ps1
           lake build leychilena
-          python -X utf8 scripts/test_catala.py --informe docs/investigacion/v2/comparacion.json
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          git diff --exit-code -- docs/investigacion/v2/comparacion.json
+          python -X utf8 scripts/verificar_producto.py
   build:
     runs-on: ubuntu-latest
     steps:
@@ -44,6 +43,10 @@ jobs:
           python3 scripts/test_plazo177.py
           python3 scripts/test_expediente.py
           python3 scripts/test_cotejo.py
+          python3 scripts/test_evidencia.py
+          python3 scripts/test_premisa168.py
+          python3 scripts/test_registro.py
+          python3 scripts/test_cerrar_piloto.py
 
       - name: Verify prohibited commands in Lean modules
         run: |
@@ -81,9 +84,9 @@ jobs:
           python3 scripts/test_importacion_finiquito.py --paquete
           python3 scripts/test_edicion.py
           python3 scripts/edicion.py
-          python3 scripts/test_estudio.py --zip output/edicion/laboratorio.zip
+          python3 scripts/test_estudio.py --zip output/edicion-0.3/laboratorio.zip
           python3 scripts/edicion.py --retirar ADM-59
-          python3 scripts/test_estudio.py --zip output/edicion/retiro.zip --retiro
+          python3 scripts/test_estudio.py --zip output/edicion-0.3/retiro.zip --retiro
 
       - name: Run Sprint 4 bill-linting, radar & sharded Lake gates
         run: |

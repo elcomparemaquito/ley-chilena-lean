@@ -4,12 +4,19 @@ import argparse
 import os
 import subprocess
 import sys
+from verificar_articulo import verificar
 
 ROOT = Path(__file__).resolve().parents[1]
 
+resultados=[]
+
 def paso(*args):
     print("+", *args, flush=True)
-    subprocess.run(args, cwd=ROOT, check=True, env={**os.environ,"PYTHONUTF8":"1"})
+    p=subprocess.run(args,cwd=ROOT,env={**os.environ,"PYTHONUTF8":"1"},stdout=subprocess.PIPE,
+                     stderr=subprocess.STDOUT,encoding="utf8",errors="replace")
+    print(p.stdout,end="",flush=True)
+    p.check_returncode()
+    resultados.append(p.stdout)
 
 def py(file, *args):
     paso(sys.executable,"-X","utf8",file,*args)
@@ -26,11 +33,15 @@ def main():
     py("docs/austria/probes.py")
     py("scripts/test_expediente.py")
     py("scripts/test_cotejo.py")
+    py("scripts/test_evidencia.py")
+    py("scripts/test_premisa168.py")
+    py("scripts/test_registro.py")
     py("scripts/test_plazo177.py")
     cat = ["--catala",str(a.catala.resolve())] if a.catala else []
     py("scripts/test_catala.py",*cat,"--informe",".lake/comparacion.json")
     if (ROOT/".lake/comparacion.json").read_bytes() != (ROOT/"docs/investigacion/v2/comparacion.json").read_bytes().replace(b"\r\n",b"\n"):
         raise SystemExit("El registro de comparación cambió")
+    verificar("\n".join(resultados))
     if a.completo:
         for file in ["ImputacionAFC","Plazo177"]:
             paso("lake","env","lean",f"docs/austria/{file}.lean")
