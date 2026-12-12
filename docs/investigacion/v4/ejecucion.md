@@ -4,7 +4,11 @@
 
 [Guía de uso y reproducción](README.md) · [Informe](informe.md) · [Resultados](resultados.json)
 
-## Archivos de referencia
+## Edición pública
+
+El [lanzamiento de investigación](https://github.com/elcomparemaquito/chilean-law-in-lean/releases/tag/research-0.4.0) y el [taller](https://elcomparemaquito.github.io/chilean-law-in-lean/) corresponden a la difusión educativa. Los resultados y el ZIP del taller se conservan byte por byte. El ZIP de métodos se reempaquetó para ejecutar Playwright sobre Ubuntu 24.04 en GitHub Actions. El único archivo de trabajo que cambió en ese ZIP fue `.github/workflows/v04.yml`, además de su suma de verificación. La reproducción del lanzamiento genera `metodos.zip` de 13.948.702 bytes con SHA-256 `2af47ccc21d3957770f122574cf3b1be13d6e436d2fee4b1acf1de4e78e418b3`.
+
+## Archivos de referencia de la corrida local en 16c228b
 
 | Archivo | Bytes | SHA-256 |
 |---|---:|---|
