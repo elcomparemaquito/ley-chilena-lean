@@ -43,7 +43,10 @@ class VerificarEnlaces(HTMLParser):
 
 def archivo(p):
     data = p.read_bytes()
-    return data if "vendor" in p.parts or p.suffix in (".pdf", ".png") else data.replace(b"\r\n", b"\n")
+    # Git puede exportar los avisos y Fuentes.txt con CRLF en Windows.
+    # Conserva sin cambios los archivos marcados como binarios o -text.
+    preservar = "vendor" in p.parts and (p.suffix == ".js" or p.name.endswith("LICENSE.txt"))
+    return data if preservar or p.suffix in (".pdf", ".png") else data.replace(b"\r\n", b"\n")
 
 
 def verificar(files):
