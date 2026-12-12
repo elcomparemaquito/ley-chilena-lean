@@ -2,6 +2,10 @@
 
 **Versión de investigación.** Este repositorio combina reglas ejecutables en Lean 4, un catálogo de textos y herramientas de revisión en JavaScript. Cada demostración depende de la regla implementada y sus supuestos. Está pendiente una validación jurídica independiente.
 
+## Investigación sobre evidencia y plazos
+
+El [primer borrador del artículo](docs/investigacion/v1/paper.md) estudia qué puede concluirse con expedientes incompletos. Incluye un experimento de reposición administrativa en Lean, además del piloto laboral. La [guía de reproducción](docs/investigacion/v1/README.md) y el [protocolo para coordinar la revisión](docs/investigacion/v1/protocolo.md) distinguen los resultados técnicos de los 20 casos ficticios pendientes de dictamen.
+
 ## Probar el revisor de finiquito
 
 Abre [el revisor local](web/revisor-finiquito.html) desde tu equipo. Puedes comparar dos PDF, corregir el borrador y revisar el plazo del art. 177 por separado. El botón **Probar finiquito real** carga un extracto anonimizado de un expediente público. **Ver ejemplo en otra pestaña** muestra un caso de fechas ficticio que no corresponde a ese expediente.

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>Revisión individual de expedientes</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f7;color:#172c40;font:16px/1.48 system-ui;margin:0}main{max-width:950px;margin:auto;padding:1.5rem}header,section,nav{background:white;padding:1.2rem;margin:1rem 0;border:1px solid #cdd6e2;border-radius:10px}
+h1,h2{line-height:1.15;margin:0 0 .7rem}h1{font-size:1.65rem}h2{font-size:1.27rem}label{font-weight:600;display:block;margin:.85rem 0}input,select,textarea,button{font:inherit;max-width:100%;padding:.52rem;margin-top:.27rem;background:white;color:inherit;border-radius:5px;border:1px solid #658094}select,textarea,input{display:block;width:100%}textarea{min-height:5rem}button{background:#143d62;color:#fff;cursor:pointer;margin-right:.5rem}button:disabled{background:#697a88}small{display:block;font-weight:400}#estado{color:#175e54;font-weight:bold}table{width:100%;border-collapse:collapse}td,th{padding:.4rem;text-align:right;border:1px solid #aaa}td:first-child,th:first-child{text-align:left}#lote{font-size:.84rem;letter-spacing:.05em;font-weight:bold;color:#076355}details{margin:.7rem 0}summary{cursor:pointer}input:focus,select:focus,textarea:focus{outline:3px solid #daa34d}
+@media(max-width:550px){main{padding:.55rem}section,header,nav{padding:.85rem}td,th{font-size:.85rem}}
+</style>
+<main><header><div id="lote"></div><h1>Revisión individual de expedientes</h1>
+<p>Lee el cuadernillo. Cada caso es ficticio y se resuelve por separado con los antecedentes disponibles al corte. No consultes las respuestas de otra persona ni el programa en evaluación. Puedes consultar fuentes oficiales.</p>
+<p>Este archivo funciona sin conexión. <b>Guarda un borrador antes de cerrar o recargar.</b> Nada se envía automáticamente. Entrega a la coordinación solo el JSON final. Evita nombres y datos personales.</p>
+<label>Código de revisor asignado, de 3 a 12 letras o dígitos<input id="codigo" maxlength="12" autocomplete="off"></label>
+<label>Especialidad, fecha de revisión, conflictos de interés, ayuda o herramientas utilizadas<textarea id="declaracion" placeholder="Indica expresamente si no existen conflictos ni asistencia."></textarea></label>
+<details><summary>Continuar desde un borrador guardado</summary><p>Se sustituirán los datos abiertos. Guarda una copia antes de continuar.</p><input aria-label="Cargar borrador" type="file" accept=".json" id="leer"></details>
+</header>
+<nav><label>Expediente<select id="indice"></select></label><div id="estado" role="status"></div></nav>
+<section id="panel"></section>
+<button id="prev">Anterior</button><button id="next">Siguiente</button>
+<nav><button id="draft">Guardar borrador</button><button id="final">Descargar respuesta final</button><p role="alert" id="alerta"></p></nav>
+</main>
+<script>
+"use strict";
+const estudio=__ESTUDIO__;
+const $=id=>document.getElementById(id);
+const items=estudio.casos;
+const datos=Object.fromEntries(items.map(([id])=>[id,{}]));
+const campos={};
+let n=0,changed=false;
+const agregar=(t,v,parent=$("panel"))=>{const el=document.createElement(t);el.textContent=v;parent.append(el);return el};
+const opciones=["sí","no","abierto","fuera"];
+const importes=["coincide","diferencia","omitida","sin lectura","sin respaldo","otra"];
+function campo(id,k,t,ops){
+ const lab=agregar("label",t);
+ const input=agregar(ops?"select":"textarea","",lab); input.name=k;
+ if(ops)for(const val of ["",...ops])agregar("option",val||"Selecciona una opción",input).value=val;
+ input.value=datos[id][k]||"";
+ input.oninput=()=>{datos[id][k]=input.value;changed=true;actualizar()};
+}
+function llenar(i){
+ n=i;$("panel").replaceChildren();$("indice").selectedIndex=i;
+ const [id,...a]=items[i]; const p=a.length===2; const l=estudio.area==="laboral";
+ const f=(k,t,ops)=>campo(id,k,t,ops);
+ agregar("h2",id+"   /   "+(p?"Comparación en pesos":a[0]+"   /   Corte "+a[2]));
+ if(!p){
+   ["A","B","C"].forEach((x,j)=>agregar("p",x+". "+a[3+j]));
+   f("via",l?"¿Corresponde aplicar la vía presencial ordinaria sin cuotas para contratos de más de 30 días?":"¿Se puede aplicar el cómputo general de reposición con los antecedentes entregados?",["sí","no","dudoso"]);
+   f("vence","Vencimiento en formato AAAA-MM-DD, o escribe abierto o fuera");
+   f("conteo","Día inicial, días contados, feriados, territorio y excepciones. Justifica también si no corresponde computar.");
+   f("acto",l?"¿Se acredita el otorgamiento en plazo?":"¿Se acredita el ingreso efectivo del recurso en plazo?",opciones);
+   if(l)f("pago","¿Se acredita la disponibilidad del pago en plazo?",opciones);
+   f("fuente","Norma e inciso, versión aplicable, fuente oficial, criterio o lectura alternativa y alcance");
+   f("soporte","Cita A, B o C por cada conclusión. Distingue la fecha del acto de la fecha en que se conoció. Explica contradicciones.");
+   f("estado","Situación al corte",["acreditado","en curso","insuficiente",l?"omisión acreditada":"sin ingreso oportuno acreditado por prueba de ausencia","fuera","otra"]);
+ }else{
+   agregar("p",a[0]);const tab=agregar("table","");const fila=agregar("tr","",tab);
+   for(const h of ["Partida","P","R"])agregar("th",h,fila);
+   for(const [label,x,y] of a[1]){const row=agregar("tr","",tab);for(const z of [label,x,y])agregar("td",z==null?"":z.toLocaleString("es-CL"),row)}
+   a[1].forEach(([lab],j)=>f("linea"+j,lab,importes));
+   f("calculo","Por fila, signo e impacto en el líquido de P frente a R. Indica si falta base para calcular. Compara suma y líquido declarado.");
+   f("limites","Origen de las cifras, independencia y límites jurídicos del cotejo. Señala cualquier supuesto o desacuerdo con las categorías.");
+ }
+ f("respuesta","Explica brevemente tu conclusión a la persona afectada y qué antecedente adicional podría cambiarla.");
+ campos[id]=[...$("panel").querySelectorAll("[name]")].map(el=>[el.name,el.tagName==="SELECT"?[...el.options].map(o=>o.value):null]);
+ $("prev").disabled=!n;$("next").disabled=n===items.length-1;actualizar();
+}
+function fecha(v){
+ if(["abierto","fuera"].includes(v))return true;
+ const d=new Date(v+"T00:00:00Z");
+ return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===v
+}
+function ok(id){return campos[id]?.every(([k,opts])=>typeof datos[id][k]==="string"&&datos[id][k].trim()&&(!opts||opts.includes(datos[id][k]))&&(k!=="vence"||fecha(datos[id][k].trim())))}
+function actualizar(){
+ let cnt=0;items.forEach(([id],i)=>{const bien=ok(id);if(bien)cnt++;$("indice").options[i].textContent=(i+1)+". "+id+(bien?"   (completo)":"")});
+ $("estado").textContent=cnt+" de "+items.length+" expedientes completos";$("alerta").textContent="";
+}
+function guardar(final){
+ const codigo=$("codigo").value.trim(),declaracion=$("declaracion").value.trim();
+ const faltan=items.filter(([id])=>!ok(id)).map(x=>x[0]);
+ if(!/^[a-z0-9]{3,12}$/i.test(codigo))return $("alerta").textContent="Revisa el código asignado.";
+ if(final&&(!declaracion||faltan.length))return $("alerta").textContent="Falta completar la declaración o las respuestas. Revisa el formato de fecha. "+faltan.join(", ");
+ const body={lote:estudio.lote,area:estudio.area,codigo,declaracion,final,datos};
+ const a=agregar("a","",document.body);a.download=estudio.area+"-"+codigo+(final?"-final":"-borrador")+".json";
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(body,null,2)],{type:"application/json"}));a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);changed=false;
+ $("alerta").textContent="Comprueba que se haya guardado el archivo en tu equipo.";
+}
+$("leer").onchange=async e=>{
+ try{
+  const obj=JSON.parse(await e.target.files[0].text());
+  if(obj.lote!==estudio.lote||obj.area!==estudio.area||typeof obj.codigo!=="string"||typeof obj.declaracion!=="string")throw Error();
+  const saved={};
+  for(const [id] of items){
+   const v=obj.datos[id];if(!v||typeof v!=="object"||Array.isArray(v))throw Error();
+   saved[id]={};for(const [k,ops] of campos[id]){const x=v[k]??"";if(typeof x!=="string"||(ops&&!ops.includes(x)))throw Error();saved[id][k]=x}
+  }
+  if(changed&&!confirm("¿Sustituir lo ingresado con el borrador elegido?"))return;
+  Object.assign(datos,saved);$("codigo").value=obj.codigo;$("declaracion").value=obj.declaracion;
+  changed=false;llenar(0);
+ }catch{$("alerta").textContent="El archivo no corresponde a este lote o no se pudo leer."}
+ finally{e.target.value=""}
+};
+$("lote").textContent=estudio.area.toUpperCase()+" / "+estudio.lote;
+items.forEach(([id])=>agregar("option",id,$("indice")));
+for(let i=items.length-1;i>=0;i--)llenar(i);
+$("indice").onchange=e=>llenar(e.target.selectedIndex);
+function ir(i){llenar(i);$("indice").scrollIntoView()}
+$("prev").onclick=()=>ir(n-1);$("next").onclick=()=>ir(n+1);
+$("draft").onclick=()=>guardar(false);$("final").onclick=()=>guardar(true);
+$("codigo").oninput=$("declaracion").oninput=()=>changed=true;
+window.addEventListener("beforeunload",e=>{if(changed){e.preventDefault();e.returnValue=true}});
+</script></html>

@@ -24,6 +24,8 @@ jobs:
           lake env lean docs/austria/Audit.lean
           lake env lean docs/austria/ImputacionAFC.lean
           lake env lean docs/austria/Plazo177.lean
+          lake env lean docs/investigacion/v1/Completaciones.lean
+          lake env lean docs/investigacion/v1/Transferencia.lean
           python3 docs/austria/probes.py
           python3 scripts/test_fuentes.py
           python3 scripts/test_plazo177.py

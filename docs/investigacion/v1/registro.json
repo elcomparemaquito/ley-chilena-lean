@@ -1,0 +1,35 @@
+{
+  "base": "4a9736a28f1a52f07a67e3a20e4d10deebd6b382",
+  "fecha": "2026-12-12",
+  "estado": "preparado, sin dictámenes",
+  "lotes": {
+    "laboral": {
+      "lote": "CL1-599ADC40FFDA",
+      "sha256": "d15bc807dac19478488e9c9b5d2ed77c7d646184ebe3218cdeb8697956fc0cd0",
+      "n": 16
+    },
+    "administrativo": {
+      "lote": "CL1-FD9AF25B6FD5",
+      "sha256": "b833424b2aa724059b6fa998da34f0fe321a35b1fed1e756065b9d3608efff99",
+      "n": 4
+    }
+  },
+  "huellas_privadas": {
+    "codificacion.json": "4f48d5e97966520a8a3bafe449a3b76ce74fd6e47a539bc61298c79fda4eb3c6",
+    "hipotesis.json": "e18ac3166e74eec45d1f562f6487fc08c913fc705cbf1ea10407eceae8abdfc3"
+  },
+  "huellas_fuentes_lf": {
+    "casos.json": "6962d427d700f8d3c80260a6561f35eb2956705bd3a6291d7026667cb4729d68",
+    "Completaciones.lean": "0dea956d471d3c00eef71f50f52f02f35c591b326c14185eb14c692d65e82b87",
+    "contraste.py": "d28ce74b79da5e5f989208e4973c5fa1df27c01a9acda69ab1ab6519ba768249",
+    "formulario.html": "97bfc066e09683cae43c8403354a2833b00befc39b32b50c2f51363ff751e7a6",
+    "manuscrito.py": "1f74cb61918923c413fa181cc8682a4908db88393abbebe6d812300ca3e43fd1",
+    "paper.md": "b034b01ec6618fb6bd1e339ad4458f3c26766645842dfcff8cbb1f938723cb6c",
+    "protocolo.md": "138332d1b4807a4fa0c907ac1cbb258d3d9cffdb6220190229007278b66ec10d",
+    "prueba_formularios.py": "d7a74088ae69be66a9dfd893b9aed4c668538fc0f2bb6feb6900f961f3ed9bd6",
+    "publicar.py": "a5bafc2543e07d34f1006182d8e17e6ddd7d7237be18e429b5fc65d1c0dce3b8",
+    "timeline.svg": "75054c02112115bb9a54a3b9822e5483e68fae9ef66bfb6ca0426d5eb18faa47",
+    "Transferencia.lean": "5792b5ffc471cd0fa7c76a4bd50300a080d8fc34a1194636c74381e48107d5f9",
+    "verificar.py": "b90b244f7164d103c6db10142d742632904d26902a1136c2f2d2dbc632db51bc"
+  }
+}

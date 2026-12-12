@@ -1,6 +1,8 @@
 # Lean 4 / Lake
 .lake/
 build/
+# Local study artifacts, private hypotheses and individual reviews
+/output/
 *.olean
 *.ilean
 *.trace

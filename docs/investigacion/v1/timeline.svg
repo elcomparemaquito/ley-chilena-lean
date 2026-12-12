@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="499" height="85" preserveAspectRatio="xMinYMin meet" viewBox="0 0 499 85" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>Filing and knowledge in March 2026</title>
+	<desc>A filing on the 13th is known on the 16th. The finding on the 14th stays open.</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="499" height="85"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-85)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="499" height="85" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,96%); fill-rule: evenodd;"/>
+			<path d="M 63,46 L 436,46 Z" style="stroke: rgb(54%,64%,65%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<circle cx="63" cy="46" r="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,17%,25%); fill-rule: evenodd;"/>
+			<text x="42.2155" y="61" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 11px;fill: rgb(7%,17%,25%); stroke:none;" transform="translate(0,122) scale(1,-1)">6 March</text>
+			<text x="35.5" y="27" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(7%,17%,25%); stroke:none;" transform="translate(0,54) scale(1,-1)">Notification</text>
+			<text x="22.610749999999996" y="13" style="font-family: Helvetica, Arial, sans-serif; font-size: 9.5px;fill: rgb(7%,17%,25%); stroke:none;" transform="translate(0,26) scale(1,-1)">Trigger established</text>
+			<circle cx="187" cy="46" r="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,17%,25%); fill-rule: evenodd;"/>
+			<text x="163.1575" y="61" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 11px;fill: rgb(7%,17%,25%); stroke:none;" transform="translate(0,122) scale(1,-1)">13 March</text>
+			<text x="146.155" y="27" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(7%,17%,25%); stroke:none;" transform="translate(0,54) scale(1,-1)">Filed on deadline</text>
+			<text x="164.29025000000001" y="13" style="font-family: Helvetica, Arial, sans-serif; font-size: 9.5px;fill: rgb(7%,17%,25%); stroke:none;" transform="translate(0,26) scale(1,-1)">Event date</text>
+			<circle cx="311" cy="46" r="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(59%,32%,3%); fill-rule: evenodd;"/>
+			<text x="287.1575" y="61" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 11px;fill: rgb(59%,32%,3%); stroke:none;" transform="translate(0,122) scale(1,-1)">14 March</text>
+			<text x="277.935" y="27" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(59%,32%,3%); stroke:none;" transform="translate(0,54) scale(1,-1)">No receipt yet</text>
+			<text x="283.54025" y="13" style="font-family: Helvetica, Arial, sans-serif; font-size: 9.5px;fill: rgb(59%,32%,3%); stroke:none;" transform="translate(0,26) scale(1,-1)">Finding open</text>
+			<circle cx="435" cy="46" r="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,39%,34%); fill-rule: evenodd;"/>
+			<text x="411.1575" y="61" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 11px;fill: rgb(0%,39%,34%); stroke:none;" transform="translate(0,122) scale(1,-1)">16 March</text>
+			<text x="394.425" y="27" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,39%,34%); stroke:none;" transform="translate(0,54) scale(1,-1)">Receipt available</text>
+			<text x="394.8815" y="13" style="font-family: Helvetica, Arial, sans-serif; font-size: 9.5px;fill: rgb(0%,39%,34%); stroke:none;" transform="translate(0,26) scale(1,-1)">Timely filing shown</text>
+		</g>
+	</g>
+</svg>
