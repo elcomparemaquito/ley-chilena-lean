@@ -20,6 +20,12 @@ jobs:
         with:
           python-version: '3.11'
       - uses: leanprover/lean-action@v1
+      - name: Exponer Lake a PowerShell y Python
+        shell: pwsh
+        run: |
+          $bin = Join-Path $HOME '.elan\bin'
+          if (!(Test-Path -LiteralPath (Join-Path $bin 'lake.exe'))) { throw "Lake no está instalado en $bin" }
+          Add-Content -LiteralPath $env:GITHUB_PATH -Value $bin -Encoding utf8
       - name: Compare pinned Catala, Lean and JavaScript
         shell: pwsh
         run: |

@@ -38,6 +38,12 @@ jobs:
         with:
           node-version: '22'
       - uses: leanprover/lean-action@v1
+      - name: Exponer Lake a PowerShell y Python
+        shell: pwsh
+        run: |
+          $bin = Join-Path $HOME '.elan\bin'
+          if (!(Test-Path -LiteralPath (Join-Path $bin 'lake.exe'))) { throw "Lake no está instalado en $bin" }
+          Add-Content -LiteralPath $env:GITHUB_PATH -Value $bin -Encoding utf8
       - run: ./scripts/catala_local.ps1
         shell: pwsh
       - run: python -m pip install -r scripts/v04/requirements.txt
