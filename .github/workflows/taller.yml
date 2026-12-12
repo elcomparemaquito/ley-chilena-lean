@@ -1,0 +1,46 @@
+name: Publicar taller de investigación
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Reconstruir y comprobar el taller educativo
+        run: |
+          python -X utf8 scripts/v04/empacar.py
+          echo '64f446ec5da38c6570932c52b89e882ef058a66aed62826a1e0ad95a9f64b0ed  output/edicion-0.4/laboratorio.zip' | sha256sum --check
+          python -m pip install -r scripts/v04/requirements.txt
+          python -m playwright install --with-deps chromium
+          python -X utf8 scripts/v04/test_demo.py --zip output/edicion-0.4/laboratorio.zip
+          python -m zipfile -e output/edicion-0.4/laboratorio.zip _site
+      - name: Incluir solo los archivos del taller
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  publicar:
+    needs: preparar
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

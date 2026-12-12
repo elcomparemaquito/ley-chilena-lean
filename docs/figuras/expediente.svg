@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 382" width="1080" height="382" role="img" aria-labelledby="title desc">
+  <title id="title">Un hecho, dos fechas de revisión</title>
+  <desc id="desc">El escrito ingresa el último día del plazo, el 13 de marzo. El 14 aún falta la constancia. El 16 se incorpora el comprobante y el ingreso queda acreditado en el ejercicio.</desc>
+  <rect width="1080" height="382" rx="14" fill="#102f36"/>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <g fill="#afe6d1" font-size="15" letter-spacing="2" font-weight="bold">
+      <text x="47" y="48">EVIDENCIA Y PLAZOS</text>
+      <text x="1030" y="48" text-anchor="end">CHILE  ·  MARZO 2026</text>
+    </g>
+    <text x="45" y="111" font-family="Georgia,serif" font-size="43" fill="#fffbee">¿Qué se podía demostrar ese día?</text>
+    <g font-size="20" fill="#f5f9f7" font-weight="bold">
+      <text x="48" y="174">13 MAR</text>
+      <text x="388" y="174">14 MAR</text>
+      <text x="728" y="174">16 MAR</text>
+    </g>
+    <path d="M58 204 H1024" stroke="#92ada9" stroke-width="2" fill="none"/>
+    <path d="M1016 197 L1026 204 1016 211" stroke="#92ada9" stroke-width="2" fill="none"/>
+    <g stroke-width="3">
+      <circle cx="58" cy="204" r="9" stroke="#f5f9f7" fill="#102f36"/>
+      <circle cx="398" cy="204" r="9" stroke="#ffcf86" fill="#102f36"/>
+      <circle cx="738" cy="204" r="9" stroke="#a3efcf" fill="#a3efcf"/>
+    </g>
+    <g font-size="23" font-weight="bold">
+      <text x="48" y="254" fill="#f5f9f7">Ingreso del escrito</text>
+      <text x="388" y="254" fill="#ffcf86">Falta evidencia</text>
+      <text x="728" y="254" fill="#a3efcf">Ingreso acreditado</text>
+    </g>
+    <g font-size="20" fill="#dbebe9">
+      <text x="48" y="294">El escrito se presenta</text>
+      <text x="48" y="322">el día del vencimiento.</text>
+      <text x="388" y="294">En el primer corte aún</text>
+      <text x="388" y="322">falta el comprobante.</text>
+      <text x="728" y="294">Llega el comprobante</text>
+      <text x="728" y="322">fechado el día 13.</text>
+    </g>
+    <path d="M48 355 H1032" stroke="#316261"/>
+  </g>
+</svg>

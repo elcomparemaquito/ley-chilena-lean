@@ -84,6 +84,8 @@ jobs:
           python3 scripts/preview.py
           python3 scripts/test_importacion_finiquito.py --paquete
           python3 scripts/test_edicion.py
+          python3 -X utf8 scripts/v04/verificar.py
+          python3 -X utf8 scripts/v04/test_demo.py
           python3 scripts/edicion.py
           python3 scripts/test_estudio.py --zip output/edicion-0.3.1/laboratorio.zip
           python3 scripts/edicion.py --retirar ADM-59

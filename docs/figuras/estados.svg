@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="424" viewBox="0 0 1080 424" role="img" aria-labelledby="t d">
+<title id="t">Cuatro estados de un acto después del cierre</title>
+<desc id="d">Se pregunta si hay una historia compatible con el acto en plazo, y si hay una historia compatible sin él. Solo la primera significa acreditado. Solo la segunda significa excluido. Ambas indican insuficiencia. Ninguna indica conflicto.</desc>
+<rect width="1080" height="424" rx="12" fill="#f7f7f1"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#123339">
+  <text x="39" y="49" font-size="17" letter-spacing="1.8" font-weight="bold">UN ACTO  /  DESPUÉS DEL VENCIMIENTO</text>
+  <text x="41" y="96" font-size="27" font-family="Georgia,serif">¿Qué historias admite la evidencia?</text>
+  <g font-size="18" font-weight="bold" text-anchor="middle">
+    <text x="460" y="142">Hay historia sin acto oportuno</text>
+    <text x="855" y="142">No hay historia sin acto oportuno</text>
+  </g>
+  <g font-size="19" font-weight="bold">
+    <text x="43" y="208">Hay historia con</text><text x="43" y="235">acto oportuno</text>
+    <text x="43" y="333">No hay historia con</text><text x="43" y="360">acto oportuno</text>
+  </g>
+  <rect x="268" y="164" width="382" height="107" rx="10" fill="#ffebc6"/>
+  <rect x="663" y="164" width="382" height="107" rx="10" fill="#d6ebdf"/>
+  <rect x="268" y="285" width="382" height="107" rx="10" fill="#dfe6f2"/>
+  <rect x="663" y="285" width="382" height="107" rx="10" fill="#f6dbd6"/>
+  <g font-size="23" font-weight="bold">
+    <text x="294" y="207" fill="#78380e">Insuficiente</text>
+    <text x="689" y="207" fill="#125040">Acreditado</text>
+    <text x="294" y="329" fill="#2b496d">Excluido</text>
+    <text x="689" y="329" fill="#792921">Conflicto</text>
+  </g>
+  <g font-size="18">
+    <text x="294" y="241">Ambas respuestas siguen abiertas.</text>
+    <text x="689" y="241">Solo cabe que ocurrió a tiempo.</text>
+    <text x="294" y="363">Solo cabe que no ocurrió a tiempo.</text>
+    <text x="689" y="363">Ninguna historia es compatible.</text>
+  </g>
+</g>
+</svg>

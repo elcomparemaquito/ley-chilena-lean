@@ -1,0 +1,71 @@
+% Chilean Law in Lean 4 | research series
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{chileanlaw}[2026/12/12 Research manuscripts]
+\RequirePackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,ItalicFont=*-italic,BoldFont=*-bold,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,ItalicFont=*-italic,BoldFont=*-bold,BoldItalicFont=*-bolditalic,Scale=.89]
+\RequirePackage[a4paper,top=27mm,bottom=27mm,left=27mm,right=27mm,headheight=17pt,headsep=13pt,footskip=28pt]{geometry}
+\RequirePackage{microtype,booktabs,tabularx,fancyhdr,titlesec,needspace,xcolor,enumitem,xurl}
+\RequirePackage{hyperref}
+\definecolor{ink}{HTML}{132C39}
+\definecolor{sea}{HTML}{00645E}
+\definecolor{muted}{HTML}{465E6A}
+\definecolor{ochre}{HTML}{93461C}
+\definecolor{hair}{HTML}{ABC3C3}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,bookmarksnumbered=true,pdfdisplaydoctitle=true}
+\newcommand{\repo}{https://github.com/elcomparemaquito/chilean-law-in-lean}
+\newcommand{\strap}[1]{{\sffamily\bfseries\fontsize{8.1}{10}\selectfont\addfontfeatures{LetterSpace=7}#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{sea}\strap{CHILEAN LAW IN LEAN 4}}
+\fancyhead[R]{\color{muted}\sffamily\small\RunningTitle}
+\fancyfoot[L]{\color{muted}\sffamily\footnotesize\href{\repo}{\SeriesName}\enspace\textperiodcentered\enspace\Version\enspace\textperiodcentered\enspace\ReviewStatus}
+\fancyfoot[R]{{\color{sea}\sffamily\bfseries\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .55pt\hfill}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\titleformat{\section}{\raggedright\color{ink}\bfseries\fontsize{16}{19}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\raggedright\color{sea}\sffamily\bfseries\fontsize{11.4}{14}\selectfont}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\newcommand{\Manuscript}[3]{%
+\hypersetup{pdftitle={#1 — #2},pdfauthor={Chilean Law in Lean 4},pdfsubject={\SeriesName\space\Version. \ReviewStatus}}
+{\color{sea}\strap{\SeriesName}\enspace\strap{\Version}\hfill\sffamily\small\DateLine\par}
+\vspace{6pt}
+{\color{ink}\raggedright\fontsize{26}{29.5}\selectfont\bfseries #1\par}
+{\color{sea}\raggedright\fontsize{15}{18}\selectfont\itshape #2\par}
+\vspace{4pt}
+{\color{muted}\sffamily\small #3\par}
+{\color{sea}\rule{\linewidth}{1.2pt}\par}
+}
+\newcommand{\ArchiveNote}[1]{{\color{ochre}\sffamily\small\bfseries #1\par}}
+\newcommand{\Statement}[1]{\needspace{4\baselineskip}\section*{#1}\pdfbookmark[1]{#1}{section.\thepage.#1}}
+\newcommand{\Subhead}[1]{\needspace{3\baselineskip}\subsection*{#1}}
+\newcommand{\ResearchAbstract}[1]{{\color{sea}\strap{#1}\par\nobreak}}
+\newcommand{\CiteEntry}[2]{\par\begingroup\small\hangindent=2em\hangafter=1\noindent
+\hypertarget{ref#1}{\makebox[2em][l]{\color{sea}\sffamily\bfseries[#1]}}#2\par\endgroup}
+\newcommand{\Legend}[1]{\par\nobreak{\small\color{muted}\raggedright #1\par}}
+\newcommand{\SectionMark}[1]{\clearpage{\strap{\color{sea}#1}\par}\vspace{2pt}}
+\newcommand{\FileLink}[2]{\href{\repo/blob/research-0.4.0/#1}{#2}}
+\newenvironment{EvidenceTable}[1]{%
+\par\addvspace{4pt}\begin{minipage}{\linewidth}
+\sffamily\fontsize{9.4}{12}\selectfont\color{ink}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.21}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule}
+{\bottomrule\end{tabular*}\end{minipage}\par\addvspace{3pt}}
+\newcommand{\thd}[1]{{\color{sea}\bfseries #1}}
+\newcommand{\Timeline}{%
+\par\begin{minipage}{\linewidth}
+\centering\sffamily
+{\color{sea}\rule{.98\linewidth}{.8pt}}\par
+\begin{tabular*}{.985\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\thd{13 March}&\thd{14 March}&\thd{16 March}\\
+Filing and deadline&First review&Receipt enters the file\\
+Record unseen&\textcolor{ochre}{Still open}&\textcolor{sea}{Timely filing established}
+\end{tabular*}
+\par{\color{hair}\rule{.98\linewidth}{.45pt}}\par
+\Legend{\textbf{Figure 1.} One filing and two observation dates in March 2026.}
+\end{minipage}\par}
