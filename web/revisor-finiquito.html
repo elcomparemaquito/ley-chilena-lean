@@ -49,6 +49,10 @@
         <p><a id="pdf-original" target="_blank" rel="noopener">Ver PDF para cotejar ↗</a></p>
         <p id="pdf-avisos"></p>
         <p>Corrige concepto, importe o destino. Los subtotales y bases quedan excluidos salvo que cambies su destino.</p>
+        <div class="field"><label for="pdf-origen">Grupo de origen del documento (opcional)</label>
+          <input id="pdf-origen" type="number" min="1" max="9999" placeholder="Sin identificar" autocomplete="off">
+          <small>Asigna el mismo número a los archivos que provengan del mismo emisor y cálculo. Números distintos tampoco prueban independencia.</small>
+        </div>
         <div id="pdf-lineas"></div>
         <button id="pdf-agregar" type="button">Agregar línea faltante</button>
         <details><summary>Texto leído por página</summary><div id="pdf-texto"></div></details>
@@ -99,7 +103,14 @@
       <p id="error" role="alert" hidden></p>
       <div id="resultado" aria-live="polite">
         <dl class="totales"><div><dt>Haberes transcritos</dt><dd id="total-haberes">—</dd></div><div><dt>Descuentos transcritos</dt><dd id="total-descuentos">—</dd></div><div><dt>Líquido transcrito</dt><dd id="total-neto">—</dd></div></dl>
-        <p id="cuadratura"></p><p id="cotejo-liquido"></p><div id="comparacion-pdf"></div><p id="hallazgos"></p><ul id="detalle-hallazgos"></ul>
+        <p id="cuadratura"></p><p id="cotejo-liquido"></p>
+        <p id="aviso-origen" class="callout" hidden></p>
+        <div id="comparacion-pdf"></div><p id="hallazgos"></p><ul id="detalle-hallazgos"></ul>
+        <div class="registro-local">
+          <button type="button" id="guardar-cotejo">Guardar cotejo en JSON</button>
+          <p>Incluye montos aplicados, cambios posteriores y referencias numéricas locales. Omite nombres, texto documental, archivos y conceptos libres. El informe puede contener información financiera sensible. Guárdalo bajo tu control.</p>
+          <label class="check"><input id="incluir-lectura" type="checkbox" autocomplete="off"><span>Incluir también las cifras originales detectadas, que podrían contener errores de lectura</span></label>
+        </div>
       </div>
     </section>
     <section id="plazo-177" aria-labelledby="titulo-177">

@@ -10,6 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 import re
+import json
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -73,12 +74,22 @@ def probar_formato(pagina, formato, conceptos, liquido):
         probar_edicion(pagina)
 
 
+def exportar(pagina):
+    with pagina.expect_download() as descarga:
+        pagina.locator("#guardar-cotejo").click()
+    bruto=descarga.value.path().read_text("utf8")
+    for texto in [".pdf", "ACCIDENTAL_NAME", "Feriado proporcional", "MMDH", "Pág."]:
+        assert texto not in bruto, texto
+    return json.loads(bruto)
+
 def probar_edicion(pagina):
     # Ensayo deliberado de edición con el PDF ficticio, separado del caso real.
     filas = leer(pagina, "dt-papel.pdf", "propuesta")
     feriado = filas.filter(has=pagina.locator("small", has_text="Feriado proporcional"))
     assert pesos(feriado.locator(".pdf-monto").input_value()) == 60000
     feriado.locator(".pdf-monto").fill("65.000")
+    # Cambiar el rótulo libre sin alterar el destino contable.
+    feriado.locator(".pdf-concepto").fill("ACCIDENTAL_NAME")
     # Mientras no se aplica, el resultado anterior debe permanecer intacto.
     assert columna_aplicada(pagina, "Propuesta")["feriado"] == 60000
     aplicar(pagina)
@@ -86,6 +97,19 @@ def probar_edicion(pagina):
     pagina.locator("#completa").check()
     assert pesos(pagina.locator("#total-neto").inner_text()) == 225000
     expect(pagina.locator("#cuadratura")).to_contain_text("5.000 mayor")
+    def fuente(informe):
+        return next(p["propuesta"] for p in informe["partidas"] if p["concepto"]=="feriado")
+    f=fuente(exportar(pagina))
+    assert f["lineas"][0]["corregido"] and "leido" not in f["lineas"][0]
+    assert f["aplicado"]==65000 and not f["edicionPosterior"]
+    pagina.locator("#partida-feriado").get_by_role("textbox",name=re.compile("Propuesta")).fill("66000")
+    pagina.locator("#incluir-lectura").check()
+    informe=exportar(pagina)
+    assert fuente(informe)["edicionPosterior"] and fuente(informe)["lineas"][0]["leido"]==60000
+    assert informe["descuadre"]==6000
+    expect(pagina.locator("#incluir-lectura")).not_to_be_checked()
+    pagina.locator("#partida-feriado").get_by_role("textbox",name=re.compile("Propuesta")).fill("texto inválido")
+    expect(pagina.locator("#guardar-cotejo")).to_be_disabled()
     print("Control de edición: cambiar $60.000 por $65.000 antes de aplicar produce un descuadre de $5.000 en el modelo ficticio.", flush=True)
 
 
@@ -97,6 +121,7 @@ def probar_caso_real(pagina, captura):
     assert total.count() == 1
     assert pesos(total.locator(".pdf-monto").input_value()) == 353257
     total.locator(".pdf-destino").select_option("liquido")
+    pagina.locator("#pdf-origen").fill("1")
     aplicar(pagina)
     expect(pagina.locator("#via-177")).to_have_value("")
     expect(pagina.locator("#otorgamiento-fuente")).to_have_value("")
@@ -106,6 +131,7 @@ def probar_caso_real(pagina, captura):
     assert not columna_aplicada(pagina, "Respaldo")
     leer(pagina, "calculo-real-mmdh.pdf", "respaldo")
     expect(pagina.locator("#pdf-estado")).to_contain_text("Lectura de texto digital")
+    pagina.locator("#pdf-origen").fill("1")
     aplicar(pagina)
     assert columna_aplicada(pagina, "Propuesta") == esperados
     assert columna_aplicada(pagina, "Respaldo") == esperados
@@ -113,6 +139,16 @@ def probar_caso_real(pagina, captura):
     expect(pagina.locator("#cuadratura")).to_contain_text("cuadra")
     expect(pagina.locator("#partida-feriado .estado")).to_have_text("Coincide")
     expect(pagina.locator("#cotejo-liquido")).to_contain_text("353.257")
+    expect(pagina.locator("#aviso-origen")).to_contain_text("origen compartido")
+    informe=exportar(pagina)
+    assert informe["origenLiquidos"]=="compartido" and informe["neto"]==353257
+    assert len(informe["partidas"])==4 and not informe["lecturaOriginal"]
+    for fila in informe["partidas"]:
+        assert fila["diferencia"]==0 and fila["origen"]=="compartido"
+        assert fila["propuesta"]["fuente"]!=fila["respaldo"]["fuente"]
+        assert fila["propuesta"]["lineas"][0]["metodo"]=="ocr"
+        assert fila["respaldo"]["lineas"][0]["metodo"]=="texto"
+        assert all("leido" not in a for k in ["propuesta","respaldo"] for a in fila[k]["lineas"])
     fuente_vacaciones = pagina.locator("#comparacion-pdf tbody tr").filter(has_text="Feriado pendiente")
     for resumen in fuente_vacaciones.locator("summary").all():
         resumen.click()

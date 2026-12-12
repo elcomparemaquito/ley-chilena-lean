@@ -12,6 +12,9 @@
     "LAB-AMT":["Montos","¿Cuadran las partidas del finiquito?",
       "Compara pesos chilenos por concepto. El ejemplo tiene dos diferencias que se compensan. Un cero es un importe explícito. Deja vacío lo desconocido.",
       "",[["Código del Trabajo · contexto del finiquito",bcn(207436)]]],
+    "LAB-168":["Recargo judicial","¿Qué cambia si se acredita el fallo?",
+      "Escenario ordinario del artículo 161 con topes de 90 UF y 11 años. Solo se contrasta el recargo sobre años de servicio. La pertinencia y eficacia del fallo requieren revisión humana.",
+      "Artículo 161 con topes ordinarios", [["Código del Trabajo · arts. 162, 163, 168 a) y 172",bcn(207436)]]],
     "CON-21":["Garantía","¿Cuándo se presentó el reclamo?",
       "Hipótesis para un bien durable nuevo. La compra selecciona la versión y la recepción inicia el plazo. Deriva deterioro discutido, reparaciones, suspensiones, bienes perecibles y garantías concurrentes.",
       "Caso ordinario sin excepciones", [["Ley 19.496 · arts. 20 y 21",bcn(1160403)],["Ley 21.398 · quinto transitorio",bcn(1170464)],["Código Civil · art. 48",bcn(172986)]]],
@@ -26,7 +29,7 @@
     acreditado:["Acto oportuno acreditado","Los respaldos confirmados sitúan el acto dentro del plazo. Verifica la clasificación del trámite y la autenticidad del respaldo."],
     excluido:["Ausencia acreditada al cierre","Un antecedente confirmado cubre la ausencia de un acto requerido hasta el vencimiento. Verifica su alcance antes de concluir."],
     pendiente:["Plazo en curso","El último día se incluye. Busca un comprobante del acto y revisa nuevamente después del cierre."],
-    conflicto:["Respaldos contradictorios","Contrasta las fuentes indicadas. Revisa qué hecho cubre cada una y conserva ambas versiones."],
+    conflicto:["Respaldos contradictorios","Un documento sitúa el acto dentro del período en que otro niega su ocurrencia. Contrasta sus fechas, fuentes y alcance antes de decidir."],
     insuficiente:["Falta evidencia","El plazo ya terminó. Busca un registro fechado del acto o una constancia que cubra su ausencia hasta el cierre."],
     viaIncierta:["Falta clasificar el caso","Confirma el procedimiento aplicable y las posibles excepciones con una persona especialista."],
     fuera:["Caso fuera del modelo","Se declaró una excepción. Revisa el régimen específico antes de calcular un plazo."],
@@ -36,7 +39,13 @@
     faltaInicio:["Falta el hecho inicial","Confirma la fecha que inicia el plazo con su respaldo."],
   };
   const motivos = {sinConfirmar:"Sin confirmar",acreditado:"Dentro del plazo",tardio:"Posterior al vencimiento. No descarta otro acto previo",pendiente:"Cierre aún pendiente",excluido:"Ausencia hasta el cierre",parcial:"No cubre el cierre"};
-  const nombres = {ingreso:"Ingreso",otorgamiento:"Otorgamiento",disponibilidad:"Disponibilidad del pago",reclamo:"Reclamo"};
+  const nombres = {ingreso:"Ingreso",otorgamiento:"Otorgamiento",disponibilidad:"Disponibilidad del pago",reclamo:"Reclamo",fallo:"Sentencia"};
+  const fallo = {
+    insuficiente:["Falta acreditar la sentencia","La causal del despido por sí sola no acredita el incremento. Busca la decisión judicial y confirma su alcance y eficacia."],
+    acreditado:["Premisa respaldada","La lectura confirmada respalda la hipótesis del recargo. Verifica que la sentencia sea aplicable y que los importes de base estén respaldados."],
+    excluido:["Premisa descartada","Según la lectura confirmada, la sentencia rechaza la pretensión simulada. Revisa si existen decisiones posteriores."],
+    conflicto:["Lecturas contradictorias","Un respaldo acoge la pretensión y otro la rechaza. Verifica cuál es la decisión aplicable y conserva ambas referencias."]
+  };
   const regiones = {nacional:"Nacional",arica:"Arica y Parinacota",chillan:"Chillán","chillan-viejo":"Chillán Viejo","resto-nuble":"Resto de Ñuble"};
   const edicion = typeof Edicion === "undefined" ? {version:"desarrollo",retiradas:[]} : Edicion;
   const habilitadas = Object.keys(leyes).filter(k=>!edicion.retiradas.includes(k));
@@ -57,7 +66,9 @@
     const abierto = $("detalle").querySelector("details")?.open;
     $("detalle").innerHTML = detalle;
     if (abierto && $("detalle").querySelector("details")) $("detalle").querySelector("details").open = true;
-    salida = h ? {edicion, motor:"JavaScript", validacionJuridica:"pendiente",fuentes:leyes[q][4],hallazgo:h} : null;
+    salida = h ? {edicion, motor:"JavaScript", validacionJuridica:"pendiente",fuentes:leyes[q][4],
+      explicacion:{titulo,orientacion:explicacion,limites:leyes[q][2]},hallazgo:h} : null;
+    if (salida && h.vence) salida.explicacion.calendario = Expediente.calendario(q,h.inicio,h.region,h.cantidad);
     $("descargar").disabled = $("imprimir").disabled = !salida;
   }
   const val = id => $(id).value;
@@ -65,15 +76,55 @@
   function agregar(acto,fecha,conocido,tipo="consta",confirmado=false) {
     const i = ++secuencia;
     const opciones = q==="LAB-177" ? {otorgamiento:nombres.otorgamiento, disponibilidad:nombres.disponibilidad} : {[acto]:nombres[acto]};
+    const tipos = acto==="fallo" ? {acoge:"Acoge la pretensión",rechaza:"Rechaza la pretensión"}
+      : {consta:"Ocurrió el día",ausente:"Ausencia hasta el día"};
     const fila = document.createElement("fieldset");
     fila.dataset.numero=i;
     fila.innerHTML = `<legend>Respaldo ${i}</legend>
-    <div class="fila">${select("a"+i,"Acto",opciones,acto)}${select("t"+i,"Qué documenta",{consta:"Ocurrió el día",ausente:"Ausencia hasta el día"},tipo)}</div>
+    <div class="fila">${select("a"+i,"Acto",opciones,acto)}${select("t"+i,"Qué documenta",tipos,tipo)}</div>
     <div class="fila">${input("f"+i,"Fecha del hecho o límite",fecha)}${input("k"+i,"Se conoció el",conocido)}</div>
     <div class="fila trio">${input("s"+i,"Fuente",i,"number")}${input("p"+i,"Página",1,"number")}${input("o"+i,"Origen",i,"number")}</div>
     <div class="entre">${check("c"+i,"Confirmado",confirmado)}<button>Quitar</button></div>`;
     fila.querySelector("button").onclick = () => {fila.remove(); actualizar(); $("agregar").focus();};
     $("filas").append(fila);
+  }
+  function juicio() {
+    $("editor").innerHTML=`<h3>Supuestos del cálculo</h3>
+      ${select("via","Causal y topes",{ordinaria:leyes[q][3],incierta:"Pendiente de clasificación",excluida:"Régimen especial"},"ordinaria")}
+      ${input("sueldo","Última remuneración mensual en UF","120","text")}
+      <div class="fila">${input("anios","Años completos",14,"number")}${input("meses","Meses adicionales",0,"number")}</div>
+      ${check("dias","Hay días adicionales a los meses completos")}${check("sinAviso","Sin aviso previo suficiente",true)}
+      <div class="fila">${input("inicio","Separación","2026-03-06")}${input("corte","Revisar al","2026-12-01")}</div>
+      <div class="entre"><h3>Lecturas de la sentencia</h3><button id="agregar">+ Agregar lectura</button></div>
+      <p class="ayuda">El expediente inicial no contiene un fallo. Agrega una lectura ficticia y confírmala para observar qué cambia. Usa referencias numéricas locales.</p>
+      <div id="filas"></div>`;
+    secuencia=0;
+    $("agregar").onclick=()=>{agregar("fallo","2026-11-02","2026-11-04","acoge");actualizar();$("t"+secuencia).focus();};
+  }
+  function supuestos() {
+    const sueldo=val("sueldo").trim().replace(",",".");
+    if (!/^\d{1,6}(\.\d{1,2})?$/.test(sueldo) || !/^\d{1,2}$/.test(val("anios")) || !/^\d{1,2}$/.test(val("meses")))
+      throw Error("Usa una remuneración positiva sin separador de miles y hasta dos decimales. Completa los años y meses.");
+    const [entero,cent=""]=sueldo.split(".");
+    return {sueldoCentUF:Number(entero+cent.padEnd(2,"0")),anios:+val("anios"),meses:+val("meses"),
+      diasAdicionales:$("dias").checked,sinAviso:$("sinAviso").checked};
+  }
+  function presentarJuicio(h) {
+    const uf=n=>(n/10000).toLocaleString("es-CL",{minimumFractionDigits:0,maximumFractionDigits:4})+" UF";
+    const s=h.supuestos, r=h.escenarios, base=Math.min(s.sueldoCentUF,9000)*100;
+    const a=s.anios===0?0:Math.min(11,s.anios+Number(s.meses>6||(s.meses===6&&s.diasAdicionales)));
+    const filas = [
+      ["Años de servicio · "+a+" × "+uf(base),uf(a*base)],
+      ["Aviso previo",uf(s.sinAviso?base:0)],
+      ["Subtotal base",uf(r.base)],
+      ["Recargo simulado · 30 % sobre años",uf(r.diferencia)],
+      ["Subtotal con simulación",uf(r.simulacion)]
+    ];
+    const refs=h.antecedentes.map((d,i)=>paso("F"+d.fuente+" · p. "+d.pagina+" · origen "+d.origen,
+      "Fallo del "+fmt(d.fecha)+", conocido el "+fmt(d.conocido)+". "+({acoge:"Acoge",rechaza:"Rechaza",sinConfirmar:"Sin confirmar"})[h.aportes[i]],!d.confirmado));
+    const detalle=tabla(["Escenarios en UF","Monto"],filas)+'<p class="ayuda">Los dos subtotales son condicionales. El cálculo no determina una deuda exigible ni el total del finiquito.</p>'+
+      '<ol class="pasos">'+paso("Corte · "+fmt(h.corte),refs.length?"Lecturas registradas al corte":"Sin sentencias incorporadas al corte",!refs.length)+refs.join("")+"</ol>";
+    presentar(h.estado,...fallo[h.estado],detalle,h);
   }
   function fechas() {
     const con = q==="CON-21", lab=q==="LAB-177", tax=q==="TAX-123";
@@ -100,7 +151,10 @@
     });
     const x={formato:"CL-1",pregunta:q,via:val("via"),inicio:val("inicio"),corte:val("corte"),
       region:$("region")?.value||"nacional",compra:$("compra")?.value||"",antecedentes};
+    if(q==="LAB-168" && x.via==="ordinaria") x.supuestos=supuestos();
     const h=Expediente.revisar(x);
+    if(h.error==="supuestos") throw Error("Revisa la remuneración, los años de servicio y los meses adicionales de 0 a 11.");
+    if(h.escenarios) return presentarJuicio(h);
     if(h.error) throw Error(({cronologia:"Comprueba el orden de compra, inicio, hecho, incorporación y corte.",fecha:"Completa las fechas de revisión y de cada respaldo.",referencia:"Usa referencias enteras entre 1 y 9999."})[h.error]||"Revisa los campos del expediente.");
     let [titulo,texto]=estados[h.estado];
     if(!h.vence) return presentar(h.estado,titulo,texto,"",h);
@@ -110,7 +164,8 @@
     const regla=con?"Meses desde la recepción. Compra del "+fmt(h.compra):lab?"Incluye sábados. Excluye domingos y feriados.":"Desde el día siguiente. Excluye sábados, domingos y feriados.";
     let pasos=paso("Inicio · "+fmt(h.inicio),regla)+paso("Vencimiento · "+fmt(h.vence),h.cantidad+(con?" meses":" días hábiles · "+regiones[h.region]));
     for(const a of h.actos) {
-      const refs=h.antecedentes.filter(r=>r.acto===a.acto).map(r=>`F${r.fuente} · p. ${r.pagina} · origen ${r.origen} · ${fmt(r.fecha)} · conocido el ${fmt(r.conocido)}. ${motivos[Expediente.aporte(r,h)]}.`);
+      const refs=h.antecedentes.flatMap((r,i)=>r.acto===a.acto?[
+        `F${r.fuente} · p. ${r.pagina} · origen ${r.origen} · ${r.tipo==="consta"?"acto del":"ausencia hasta el"} ${fmt(r.fecha)} · conocido el ${fmt(r.conocido)}. ${motivos[h.aportes[i]]}.`]:[]);
       pasos+=paso(nombres[a.acto]+" · "+({insuficiente:"sin acreditar",acreditado:"en plazo",excluido:"ausencia respaldada",conflicto:"conflicto"})[a.resultado],refs.join("<br>")||"Sin respaldo disponible al corte.",a.resultado!=="acreditado");
     }
     let detalle='<ol class="pasos">'+pasos+paso("Corte · "+fmt(h.corte),"Solo se considera lo conocido y confirmado a esa fecha.")+"</ol>";
@@ -173,6 +228,7 @@
     $("fuentes").innerHTML=fuentes.map(([nombre,url])=>`<a target="_blank" rel="noopener noreferrer" href="${url}">${nombre} ↗</a>`).join("");
     if (q==="TAX-52") $("editor").innerHTML="<h3>Escala ordinaria</h3>"+input("uta","Base imponible en UTA","120","text")+'<p class="ayuda">Hasta tres decimales. Prueba 13,500 y luego 13,501 para ver el primer cambio de tramo.</p>';
     else if(q==="LAB-AMT") montos();
+    else if(q==="LAB-168") juicio();
     else fechas();
     actualizar();
   }

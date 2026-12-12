@@ -156,6 +156,57 @@ theorem control_borde : evaluar 13 14 (.consta 13) = si := by decide
 theorem control_ausencia : evaluar 13 14 .desconocida = abierto := by decide
 theorem control_conocimiento : leer 13 14 ⟨.consta 13, 16⟩ = abierto := by decide
 
+/-- Una ausencia parcial puede refutar un hecho sin abarcar todo el plazo.
+    Ambos asertos deben referirse al mismo acto y período inicial. -/
+def contradice : Evidencia → Evidencia → Bool
+  | .consta t, .sinActoHasta u => decide (t ≤ u)
+  | _, _ => false
+
+def visible (c : Nat) (d : Dato) : Bool :=
+  match d.hecho with
+  | .consta t | .sinActoHasta t => decide (t ≤ d.conocido ∧ d.conocido ≤ c)
+  | .desconocida => false
+
+def incompatibles (c : Nat) (ds : List Dato) : Bool :=
+  let vistos := ds.filter (visible c)
+  vistos.any fun a => vistos.any fun b => contradice a.hecho b.hecho
+
+/-- Conservar las reglas de oportunidad, dando prioridad a contradicciones
+    sobre la historia antes de usar los votos sobre el vencimiento. -/
+def verificar (v c : Nat) (ds : List Dato) : Estado :=
+  if incompatibles c ds then .conflicto else revisar v c ds
+
+theorem contradiccion_amerita_revision (v c : Nat) (ds : List Dato)
+    (a b : Dato) (ha : a ∈ ds) (hb : b ∈ ds) (va : visible c a) (vb : visible c b)
+    (h : contradice a.hecho b.hecho) :
+    verificar v c ds = .conflicto := by
+  have hi : incompatibles c ds = true := by
+    unfold incompatibles
+    exact List.any_eq_true.mpr ⟨a, List.mem_filter.mpr ⟨ha, va⟩,
+      List.any_eq_true.mpr ⟨b, List.mem_filter.mpr ⟨hb, vb⟩, h⟩⟩
+  simp [verificar, hi]
+
+theorem sin_filtracion (v c : Nat) (ds : List Dato) (d : Dato) (h : c < d.conocido) :
+    verificar v c (d :: ds) = verificar v c ds := by
+  have hv : visible c d = false := by
+    cases hd : d.hecho <;> simp [visible, hd, Nat.not_le.mpr h]
+  simp [verificar, incompatibles, List.filter, hv, incorporacion_sin_efecto v c d ds h]
+
+theorem conserva_observacion (v c : Nat) (e : Evidencia) :
+    (verificar v c [⟨e,c⟩]).valor = evaluar v c e := by
+  have hv : incompatibles c [⟨e,c⟩] = false := by
+    cases e with
+    | desconocida => rfl
+    | consta t | sinActoHasta t =>
+      by_cases h : t ≤ c <;> simp [incompatibles, visible, h, contradice, List.filter]
+  rw [verificar, if_neg (by simp [hv]), revisar, conserva_valor]
+  exact equivalencia_original v c e
+
+theorem control_parcial :
+    verificar 13 12 [⟨.consta 10,10⟩, ⟨.sinActoHasta 10,11⟩] = .conflicto ∧
+    verificar 13 16 [⟨.consta 10,10⟩, ⟨.sinActoHasta 11,11⟩] = .conflicto ∧
+    verificar 13 16 [⟨.consta 10,10⟩, ⟨.sinActoHasta 9,11⟩] = .acreditado := by decide
+
 def compatible (v : Valor) (b : Bool) : Prop :=
   v = abierto ∨ (v = si ∧ b = true) ∨ (v = no ∧ b = false)
 

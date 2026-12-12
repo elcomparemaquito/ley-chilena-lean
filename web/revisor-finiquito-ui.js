@@ -12,6 +12,45 @@
   let ejemploActivo = false;
   let archivoPropuesta = "";
   let controlLiquido = null;
+  let fuenteLiquido = null;
+  let folio = 0;
+  let informe = null;
+
+  function relacion(a,b) {
+    if (!a || !b) return "sinPar";
+    if (!a.origen || !b.origen) return "desconocido";
+    return a.origen===b.origen ? "compartido" : "gruposDistintos";
+  }
+
+  // Lista cerrada. Ningún texto del PDF, nombre de archivo ni etiqueta libre pasa al informe.
+  function traza(fuente, actual, original) {
+    if (!fuente) return null;
+    const lineas=fuente.lineas.map(l=>({
+      pagina:l.pagina, metodo:l.metodo, aplicado:l.aplicado, corregido:l.corregido,
+      ...(original ? {leido:l.leido} : {})
+    }));
+    return {fuente:fuente.id,origen:fuente.origen,aplicado:fuente.monto,
+      edicionPosterior:actual!==fuente.monto,lineas};
+  }
+
+  function construirInforme(filasVisibles, revision, completa, liquido) {
+    const original=byId("incluir-lectura").checked;
+    const partidas=revision.resultados.flatMap((r,i)=>{
+      const f=filasVisibles[i], {propuesta,respaldo}=f.fuentes;
+      if (!propuesta && !respaldo && r.ofertado===null && r.referencia===null) return [];
+      return [{concepto:f.ancla.slice("partida-".length),tipo:r.tipo,estado:r.estado,
+        oferta:r.ofertado,referencia:r.referencia,diferencia:r.diferencia,
+        origen:relacion(propuesta,respaldo),propuesta:traza(propuesta,r.ofertado,original),
+        respaldo:traza(respaldo,r.referencia,original)}];
+    });
+    return {formato:"CL-1",pregunta:"LAB-AMT",motor:"JavaScript",version:"0.3",
+      validacionJuridica:"pendiente",unidad:"CLP",transcripcionCompleta:completa,
+      lecturaOriginal:original,partidas,neto:revision.neto,descuadre:revision.descuadre,
+      liquidoDeclarado:liquido,liquidoRespaldo:controlLiquido?.monto??null,
+      origenLiquidos:relacion(fuenteLiquido,controlLiquido),
+      fuenteLiquido:traza(fuenteLiquido,liquido,original),
+      fuenteRespaldo:traza(controlLiquido,controlLiquido?.monto,original)};
+  }
   const orientaciones = {
     "": "Ten a mano la carta de término, las fechas del contrato, las liquidaciones y el saldo de vacaciones.",
     renuncia: "Comprueba los días trabajados y las vacaciones pendientes aunque el subtotal de indemnizaciones sea cero. Revisa aparte cualquier pago pactado.",
@@ -107,6 +146,8 @@
   }
 
   function actualizar() {
+    informe=null;
+    byId("guardar-cotejo").disabled=true;
     const completa = byId("completa").checked;
     const declarada = byId("liquido").value;
     const presentes = [...filas.values()];
@@ -141,6 +182,15 @@
         liquido === null ? "Falta el líquido de la propuesta." : liquido === controlLiquido.monto ? "Coincide con el líquido declarado." :
           `Diferencia con el líquido declarado: ${clp(Math.abs(liquido - controlLiquido.monto))}.`,
       ].join(" ") : "";
+      informe=construirInforme(presentes, revision, completa, liquido);
+      byId("guardar-cotejo").disabled=!informe.partidas.length && liquido===null && !controlLiquido;
+      const relaciones=[informe.origenLiquidos,...informe.partidas.map(p=>p.origen)];
+      const advertencia=byId("aviso-origen");
+      advertencia.hidden=relaciones.every(r=>r==="sinPar");
+      advertencia.textContent=relaciones.includes("compartido")
+        ? "Hay documentos con origen compartido. Que sus cifras coincidan no aporta corroboración independiente."
+        : relaciones.includes("desconocido") ? "Hay documentos sin grupo de origen. Verifica si derivan del mismo cálculo."
+        : "Se declararon grupos de origen distintos. Comprueba si los respaldos son independientes.";
       const resumenPDF = byId("comparacion-pdf");
       resumenPDF.replaceChildren();
       const visibles = presentes.filter(f => f.fuentes.propuesta || f.fuentes.respaldo);
@@ -221,14 +271,22 @@
   function aplicarDocumento(doc, datos, conservar, completa) {
     const normalizar = s => s.trim().toLocaleLowerCase("es-CL").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
     const grupos = new Map();
+    const id=++folio;
+    const lectura=d=>({
+      pagina:d.pagina??null,metodo:!d.pagina?"manual":doc.ocr.includes(d.pagina)?"ocr":"texto",
+      aplicado:d.monto,leido:d.leido??null,corregido:d.leido!=null && d.leido!==d.monto
+    });
+    const fuente=(monto,lineas)=>({id,origen:doc.origen,monto,lineas,archivo:doc.nombre});
+    byId("incluir-lectura").checked=false;
     const total = datos.find(d => d.clave === "liquido");
     for (const d of datos.filter(d => d.clave !== "liquido")) {
       const extra = d.clave.startsWith("nuevo-");
       const tipo = extra ? d.clave.slice(6) : filas.get(d.clave).tipo;
       const clave = extra ? d.clave + "|" + normalizar(d.nombre) : d.clave;
-      if (!grupos.has(clave)) grupos.set(clave, { extra, tipo, id: d.clave, nombre: d.nombre, monto: 0, notas: [] });
+      if (!grupos.has(clave)) grupos.set(clave, { extra, tipo, id: d.clave, nombre: d.nombre, monto: 0, notas: [], lineas: [] });
       const g = grupos.get(clave);
       g.monto += d.monto;
+      g.lineas.push(lectura(d));
       if (!Number.isSafeInteger(g.monto)) throw new Error("La suma de una partida excede el rango admitido.");
       const ubicacion = d.pagina ? `Pág. ${d.pagina}: ${d.original}` : "Línea manual";
       const ajuste = d.leido === d.monto ? "" : ` · monto confirmado: ${clp(d.monto)}`;
@@ -242,6 +300,7 @@
         if (f.nombreInput && !f.respaldo.value) { f.nodo.remove(); filas.delete(key); }
       }
       if (!conservar) controlLiquido = null;
+      fuenteLiquido=total ? fuente(total.monto,[lectura(total)]) : null;
       byId("liquido").value = total?.monto ?? "";
       byId("completa").checked = completa;
       byId("causal").value = "";
@@ -251,7 +310,7 @@
       archivoPropuesta = doc.nombre;
       document.getElementById("form-177").reset();
     } else if (total) {
-      controlLiquido = { monto: total.monto, archivo: doc.nombre };
+      controlLiquido = fuente(total.monto,[lectura(total)]);
     }
     for (const g of grupos.values()) {
       let f = filas.get(g.id);
@@ -265,7 +324,7 @@
         }
       }
       f[doc.columna].value = g.monto;
-      f.fuentes[doc.columna] = { monto: g.monto, archivo: doc.nombre, detalle: doc.nombre + " · " + g.notas.join(" + ") };
+      f.fuentes[doc.columna] = { ...fuente(g.monto,g.lineas), detalle: "F"+id+" · "+doc.nombre + " · " + g.notas.join(" + ") };
     }
     actualizar();
   }
@@ -295,6 +354,17 @@
     } catch (error) {
       byId("detalle-feriado").textContent = error.message;
     }
+  });
+  byId("guardar-cotejo").addEventListener("click", () => {
+    actualizar();
+    if (!informe || byId("guardar-cotejo").disabled) return;
+    const url=URL.createObjectURL(new Blob([JSON.stringify(informe,null,2)],{type:"application/json"}));
+    const a=crear("a");
+    a.href=url;
+    a.download="cotejo-local.json";
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+    byId("incluir-lectura").checked=false;
   });
   byId("imprimir").addEventListener("click", () => window.print());
 })();

@@ -88,7 +88,7 @@ dd { margin: 0; font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabul
 @media print {
   :root { background: white; font-size: 10pt; }
   .wrap { width: 100%; max-width: none; padding: 0; }
-  header, .intro a, button, #ayuda-feriado, #fuentes, #importacion { display: none; }
+  header, .intro a, button, #ayuda-feriado, #fuentes, #importacion, .registro-local { display: none; }
   section { border: 0; padding: 6px 0; }
   .partida { break-inside: avoid; padding: 5px 0; }
   input, select { appearance: none; }

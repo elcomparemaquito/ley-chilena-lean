@@ -92,7 +92,9 @@ const ImportarFiniquito = (() => {
           progreso: mensaje => id("pdf-estado").textContent = mensaje,
         });
         const extraido = ExtractorFiniquito.extraer(lectura.paginas);
-        documento = { nombre: archivo.name, columna, ejemplo: Boolean(ejemplo) };
+        documento = { nombre: archivo.name, columna, ejemplo: Boolean(ejemplo), ocr: lectura.escaneadas };
+        id("pdf-origen").value = ejemplo ? "1" : "";
+        id("pdf-origen").disabled = Boolean(ejemplo);
         urlOriginal = URL.createObjectURL(archivo);
         id("pdf-original").href = urlOriginal;
         id("pdf-nombre").textContent = `Revisar ${columna} · ${archivo.name}`;
@@ -132,6 +134,12 @@ const ImportarFiniquito = (() => {
         }
         if (!datos.length) throw new Error("Incluye por lo menos una partida o el líquido del documento.");
         if (datos.filter(d => d.clave === "liquido").length > 1) throw new Error("Elige una sola línea como líquido declarado.");
+        const grupo = id("pdf-origen");
+        if (!grupo.validity.valid || (grupo.value && !/^[1-9]\d{0,3}$/.test(grupo.value))) {
+          grupo.focus();
+          throw new Error("Usa un grupo de origen entero entre 1 y 9999 o deja el campo vacío.");
+        }
+        documento.origen = grupo.value ? Number(grupo.value) : null;
         aplicar(documento, datos, id("pdf-conservar").checked, id("pdf-completa").checked);
         const { columna, nombre, ejemplo } = documento;
         limpiarBorrador();

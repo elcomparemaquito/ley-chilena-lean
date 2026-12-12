@@ -645,6 +645,14 @@ def main() -> int:
     calc = content[content.index("export function calcularIGCEscalaExacta"):content.index("function diezmilesimosToUTA")]
     escala = "// Generado por scripts/compile_catala_web.py\n" + (tramo + calc).replace("export ", "")
     OUT_JS_PATH.with_name("escala52.js").write_text(escala.rstrip() + "\n", encoding="utf-8")
+    # Reutilizar el calculador laboral, sin depender de importaciones file://.
+    urls = content[content.index("export const BCN_URLS ="):].split("});",1)[0] + "});"
+    laboral = content[content.index("export const CAUSALES_FINIQUITO ="):]
+    bloque = "// Generado por scripts/compile_catala_web.py\nconst Recargo168 = (() => {\n"
+    bloque += (urls + "\n" + laboral).replace("export ", "")
+    bloque += "return calcularFiniquito;\n})();\n"
+    bloque += 'if (typeof module !== "undefined") module.exports = Recargo168;\n'
+    OUT_JS_PATH.with_name("recargo168.js").write_text(bloque, encoding="utf-8")
     # Archivo clásico para file://. Excluye el calendario bancario.
     dates: dict[str, list[str]] = {}
     for item in json.loads(FERIADOS_PATH.read_text(encoding="utf-8"))["feriados"]:
