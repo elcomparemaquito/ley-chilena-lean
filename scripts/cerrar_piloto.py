@@ -1,7 +1,8 @@
-"""Coordinación del piloto CL1. Sin hipótesis hasta que se aporta el cierre de la matriz.
+"""Coordinación del piloto CL1. Sin hipótesis hasta validar los cierres de ambas áreas.
 Los códigos y las declaraciones requieren comprobación humana independiente.
 """
 import argparse
+from hashlib import sha256
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
@@ -142,31 +143,60 @@ def medir(matriz,hipotesis):
             "casosFiltroManual":len(manuales),"referenciaDeViaEnFiltros":dict(filtros),
             "revisar":incidencias,"limites":"Conteos por campo correlacionado. Revisar manualmente texto, cifras, signos, causa de filtros y dependencia de casos. Sin estimación poblacional."}
 
+def sellar(lecturas,ruta):
+    digest=dig(ruta)
+    firmas=[dig(p) for p in lecturas]
+    matriz=validar_par(*lecturas,ruta)
+    exigir(matriz["huellas"]==firmas==[dig(p) for p in lecturas],"Una lectura cambió durante el cotejo")
+    exigir(dig(ruta)==digest,"La matriz cambió durante la lectura")
+    return digest,matriz
+
+def contrastar_cierres(primero,segundo,salida):
+    """Abrir las predicciones solo al acabar la validación de los dos lotes."""
+    if salida.resolve().is_relative_to(ROOT):
+        exigir(salida.resolve().is_relative_to(ROOT/"output/coordinacion"),"Use una ubicación privada")
+    exigir(not salida.exists(),"El informe ya existe")
+    cerradas={}
+    for lecturas,ruta,cierre in (primero,segundo):
+        digest,matriz=sellar(lecturas,ruta)
+        exigir(cierre.lower()==digest,"El cierre no coincide con la matriz")
+        area=matriz["area"]
+        exigir(area not in cerradas,"No repetir una misma especialidad")
+        cerradas[area]=(digest,matriz)
+    exigir(set(cerradas)=={"laboral","administrativo"},"Se requieren ambas especialidades")
+    registro=leer(BASE/"registro.json")
+    fuente=ROOT/"output/coordinacion/hipotesis.json"
+    contenido=fuente.read_bytes()
+    h=sha256(contenido).hexdigest()
+    exigir(h==registro["huellas_privadas"]["hipotesis.json"],"Predicciones distintas de las congeladas")
+    hipotesis=json.loads(contenido)["casos"]
+    informe={"hipotesis":h,"base":registro["base"],"areas":{}}
+    for area,(digest,matriz) in cerradas.items():
+        resultado=medir(matriz,hipotesis)
+        resultado.update(cierre=digest,lecturas=matriz["huellas"])
+        informe["areas"][area]=resultado
+    with salida.open("x",encoding="utf8") as f:
+        json.dump(informe,f,ensure_ascii=False,indent=2)
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--lecturas",nargs=2,required=True,type=Path)
     p.add_argument("--matriz",required=True,type=Path)
     p.add_argument("--cierre",help="Huella SHA-256 registrada antes de la revelación")
     p.add_argument("--salida",type=Path,help="Informe de coordinación privado, solo en la segunda fase")
+    p.add_argument("--otras-lecturas",nargs=2,type=Path)
+    p.add_argument("--otra-matriz",type=Path)
+    p.add_argument("--otro-cierre")
     args=p.parse_args()
-    digest=dig(args.matriz)
-    matriz=validar_par(*args.lecturas,args.matriz)
-    exigir(dig(args.matriz)==digest,"La matriz cambió durante la lectura")
+    otros=(args.otras_lecturas,args.otra_matriz,args.otro_cierre)
     if args.cierre is None:
-        exigir(not args.salida,"No emitir informe antes del cierre")
+        exigir(not args.salida and not any(otros),"No emitir informe antes del cierre")
+        digest,_=sellar(args.lecturas,args.matriz)
         print("Registrar fuera del repositorio el SHA-256 de la matriz. Sin abrir las predicciones.")
         print(digest)
         return
-    exigir(args.cierre.lower()==digest and args.salida is not None,"Cierre no coincidente o falta la ruta privada")
-    if args.salida.resolve().is_relative_to(ROOT):
-        exigir(args.salida.resolve().is_relative_to(ROOT/"output/coordinacion"),"Use una ubicación privada")
-    registro=leer(BASE/"registro.json")
-    fuente=ROOT/"output/coordinacion/hipotesis.json"
-    exigir(dig(fuente)==registro["huellas_privadas"]["hipotesis.json"],"Predicciones distintas de las congeladas")
-    informe=medir(matriz,leer(fuente)["casos"])
-    informe.update(cierre=digest,hipotesis=dig(fuente),lecturas=matriz["huellas"])
-    with args.salida.open("x",encoding="utf8") as f:
-        json.dump(informe,f,ensure_ascii=False,indent=2)
+    exigir(all(otros) and args.salida is not None,"Aporta las dos áreas cerradas y una ruta privada nueva")
+    contrastar_cierres((args.lecturas,args.matriz,args.cierre),otros,args.salida)
     print("Informe privado generado. Pendiente revisión cualitativa por la coordinación.")
 
 if __name__=="__main__":

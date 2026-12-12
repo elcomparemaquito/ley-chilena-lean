@@ -1,5 +1,7 @@
 """Pruebas del paquete extraído y de la vista local, sin red."""
 import argparse
+from copy import deepcopy
+from reproducir_informe import reproducir
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -14,6 +16,7 @@ def run(app, opts, tmp):
         p = browser.new_page(locale="es-CL",offline=True, viewport={"width":1280,"height":1000})
         p.set_default_timeout(4500)
         issues = []
+        informes = []
         p.on("pageerror",lambda e: issues.append(str(e)))
         p.on("request",lambda r: issues.append(r.url) if r.url.startswith("http") else None)
         p.on("console",lambda c: issues.append(c.text) if c.type=="error" else None)
@@ -23,22 +26,39 @@ def run(app, opts, tmp):
             # límite de descargas repetidas de Chromium en una misma página.
             p.reload()
             p.locator(f'[data-q="{q}"]').click()
-        def report():
+        def report(full=False):
             with p.expect_download() as item:
                 p.locator("#descargar").click()
             item.value.save_as(tmp/"caso.json")
             body = json.loads((tmp/"caso.json").read_text("utf8"))
             assert body["motor"]=="JavaScript" and body["validacionJuridica"]=="pendiente"
             if opts.zip:
-                assert body["edicion"]["version"] == "0.3"
+                informes.append(body)
+                assert body["edicion"]["version"] == "0.3.1"
                 assert body["edicion"]["preguntas"][body["hallazgo"]["pregunta"]]["pruebas"]
             assert body["explicacion"]["limites"]
-            return body["hallazgo"]
+            if body["hallazgo"]["pregunta"]=="ADM-59":
+                assert body["controlInicio"]["formato"]=="ADM-1"
+            else:
+                assert "controlInicio" not in body
+            return body if full else body["hallazgo"]
         if opts.retiro:
             expect(p.locator('[data-q="ADM-59"]')).to_have_count(0)
             open_case("LAB-177")
             assert report()["estado"]=="acreditado"
-            print("Retiro selectivo comprobado.")
+            assert not issues,issues
+            # Un archivo perdido o una mezcla de dos ediciones no debe reactivar preguntas.
+            assert opts.zip and (tmp/"edicion.js").is_file()
+            original=(tmp/"edicion.js").read_text("utf8")
+            for corrupto in ["",original.replace('"ADM-59"','"ADM-00"'),"const Edicion = null;"]:
+                (tmp/"edicion.js").write_text(corrupto,encoding="utf8")
+                p.reload()
+                expect(p.get_by_role("heading",name="Copia incompleta")).to_be_visible()
+                expect(p.locator("[data-q]")).to_have_count(0)
+                expect(p.locator("#descargar")).to_have_count(0)
+            assert not issues,issues
+            browser.close()
+            print("Retiro selectivo, falta de metadatos y registro incompatible comprobados.")
             return
         expect(p.locator("#resumen")).to_contain_text("Falta evidencia")
         assert report()["antecedentes"]==[]
@@ -68,13 +88,58 @@ def run(app, opts, tmp):
         p.locator("#c2").check()
         assert report()["estado"]=="conflicto"
         expect(p.locator("#detalle")).to_contain_text("ausencia hasta el 11/03/2026")
+        expect(p.locator(".mapa [data-final]")).to_have_text("Resolver contradicción")
+        open_case("ADM-59")
+        p.locator("#julio").click()
+        junio=report(True)
+        assert junio["controlInicio"]["regimen"]=="anterior"
+        assert junio["hallazgo"]["vence"]=="2026-07-13"
+        expect(p.locator(".inicio")).to_contain_text("régimen anterior")
+        p.locator("#procedimiento").fill("2026-07-01")
+        assert report()["estado"]=="faltaInicio"
+        expect(p.locator("#tipoInicio")).to_have_value("pendiente")
+        p.locator("#tipoInicio").select_option("eficaz")
+        julio=report(True)
+        assert julio["controlInicio"]["regimen"]=="reformado"
+        assert julio["hallazgo"]==junio["hallazgo"]
+        expect(p.locator(".inicio")).to_contain_text("régimen reformado")
+        if opts.captura:
+            p.screenshot(path=opts.captura.with_name("julio.png"),full_page=True)
+            if opts.zip:
+                opts.captura.with_name("julio.json").write_text(json.dumps(julio,ensure_ascii=False,indent=2),encoding="utf8")
+        p.locator("#tipoInicio").select_option("impreso")
+        expect(p.locator("#resumen")).to_contain_text("fecha impresa")
+        assert not report()["vence"]
+        expect(p.locator(".mapa")).to_have_count(0)
+        p.locator("#tipoInicio").select_option("ninguno")
+        sinDocumento=report(True)
+        p.locator("#tipoInicio").select_option("eficaz")
+        p.locator("#conocidoInicio").fill("2026-07-15")
+        p.locator("#tipoInicio").select_option("eficaz")
+        assert report(True)==sinDocumento
+        p.locator("#julio").click()
+        p.locator("#origenInicio").fill("1")
+        p.locator("#tipoInicio").select_option("eficaz")
+        expect(p.locator("#detalle")).to_contain_text("origen compartido")
+        p.locator("#procedimiento").fill("")
+        expect(p.locator("#resumen")).to_contain_text("Falta el inicio")
+        assert report(True)["controlInicio"]["regimen"]=="incierto"
         open_case("LAB-177")
         assert report()["vence"]=="2026-03-18"
+        expect(p.locator(".mapa li")).to_have_count(2)
         p.locator("#c2").uncheck()
         assert report()["estado"]=="insuficiente"
         open_case("LAB-AMT")
         r=report()
         assert r["descuadre"]==0 and [a["diferencia"] for a in r["resultados"]]==[-20000,0,20000]
+        expect(p.locator("#resumen")).to_contain_text("pese a las diferencias")
+        p.locator("#p0").fill("200000")
+        p.locator("#p2").fill("30000")
+        p.locator("#liquido").fill("240000")
+        expect(p.locator("#resumen")).to_contain_text("Descuadre del líquido")
+        assert report()["descuadre"]==-10000
+        p.locator("#completa").uncheck()
+        expect(p.locator("#resumen")).to_contain_text("Líquido pendiente")
         p.locator("#p0").fill("no válido")
         expect(p.locator("#descargar")).to_be_disabled()
         open_case("LAB-168")
@@ -117,6 +182,19 @@ def run(app, opts, tmp):
             assert p.evaluate("document.documentElement.scrollWidth <= innerWidth"),q
         assert not issues,issues
         browser.close()
+        if opts.zip:
+            preguntas=reproducir(informes)
+            assert set(preguntas)=={"ADM-59","LAB-177","LAB-AMT","CON-21","TAX-123","TAX-52","LAB-168"}
+            for q,key,value in [("ADM-59","vence","2026-05-20"),("LAB-177","estado","conflicto"),
+                                ("LAB-AMT","neto",1),("TAX-52","impuesto",401),("LAB-168","escenarios",None)]:
+                falso=deepcopy(informes[preguntas.index(q)])
+                falso["hallazgo"][key]=value
+                try:
+                    reproducir([falso])
+                except ValueError:
+                    continue
+                raise ValueError(f"Se aceptó un resultado modificado de {q}")
+            print(f"{len(informes)} exportaciones contrastadas. Cinco alteraciones detectadas.")
         print("Siete preguntas, cambios de estado, informe, móvil y escritorio sin red verificados.")
 
 if __name__=="__main__":

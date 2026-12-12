@@ -51,7 +51,7 @@ jobs:
         run: |
           git diff --exit-code -- web/engine/
           python3 scripts/edicion.py
-          python3 -m zipfile -e output/edicion-0.3/laboratorio.zip _site
+          python3 -m zipfile -e output/edicion-0.3.1/laboratorio.zip _site
 
       - name: Setup GitHub Pages
         if: vars.PAGES_ENABLED == 'true'
@@ -69,7 +69,7 @@ jobs:
           mkdir -p dist-release
           lake build leychilena
           cp .lake/build/bin/leychilena dist-release/leychilena-linux-x64
-          cp output/edicion-0.3/{laboratorio.zip,metodos.zip,SHA256SUMS} dist-release/
+          cp output/edicion-0.3.1/{laboratorio.zip,metodos.zip,SHA256SUMS} dist-release/
           tar -czf dist-release/ley-chilena-mcp-${GITHUB_REF_NAME}.tar.gz -C mcp .
 
       - name: Prepare draft for human review

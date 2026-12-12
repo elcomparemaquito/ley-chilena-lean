@@ -4,8 +4,8 @@
   const bcn = id => "https://www.bcn.cl/leychile/navegar?idNorma="+id;
   const leyes = {
     "ADM-59":["Reposición","¿Se acreditó el ingreso a tiempo?",
-      "Usa una notificación eficaz ya establecida. Si solo conoces la fecha impresa en el acto, deja la notificación vacía. El modelo no decide admisibilidad.",
-      "Régimen general confirmado", [["Ley 19.880 · arts. 1, 25, 45–47 y 59",bcn(210676)]]],
+      "El inicio del procedimiento determina qué cambio legal revisar. Solo una notificación declarada eficaz permite contar los días. La aplicación no establece por sí misma la eficacia ni la admisibilidad.",
+      "Régimen general confirmado", [["Ley 19.880 · arts. 1, 25, 45–47 y 59",bcn(210676)],["Ley 21.806 · arts. 76 y 77",bcn(1221118)]]],
     "LAB-177":["Plazo del finiquito","¿Se acreditaron ambos actos a tiempo?",
       "Revisa por separado el otorgamiento y el acceso efectivo al pago. Una orden de nómina por sí sola no demuestra disponibilidad. Deriva contratos breves, cuotas y trámites electrónicos.",
       "Vía presencial ordinaria sin cuotas", [["Código del Trabajo · art. 177",bcn(207436)],["Dirección del Trabajo · Ord. 596, p. 2","https://www.dt.gob.cl/legislacion/1624/articles-124097_recurso_pdf.pdf#page=2"]]],
@@ -48,6 +48,17 @@
   };
   const regiones = {nacional:"Nacional",arica:"Arica y Parinacota",chillan:"Chillán","chillan-viejo":"Chillán Viejo","resto-nuble":"Resto de Ñuble"};
   const edicion = typeof Edicion === "undefined" ? {version:"desarrollo",retiradas:[]} : Edicion;
+  // Un ZIP incompleto jamás debe convertirse en la vista de desarrollo.
+  const sello=document.documentElement.dataset.edicion;
+  const perfil=sello && edicion && edicion.version===sello && Array.isArray(edicion.retiradas)
+    && document.documentElement.dataset.retiro===edicion.retiradas.join(",")
+    && edicion.preguntas && Object.keys(leyes).every(k=>edicion.retiradas.includes(k)
+      ? !Object.hasOwn(edicion.preguntas,k) : edicion.preguntas[k]?.revisionJuridica==="pendiente");
+  if ((sello && !perfil) || (sello && !Object.keys(edicion.preguntas).length)
+      || (!sello && typeof Edicion!=="undefined")) {
+    document.querySelector("main").innerHTML="<h1>Copia incompleta</h1><p>Se suspendieron los cálculos. Vuelve a extraer el paquete íntegro y verifica sus huellas antes de usarlo.</p>";
+    return;
+  }
   const habilitadas = Object.keys(leyes).filter(k=>!edicion.retiradas.includes(k));
   let q = habilitadas[0], salida;
   const input = (id,label,value,type="date") => `<label>${label}<input id="${id}" type="${type}" value="${value}" autocomplete="off"></label>`;
@@ -58,7 +69,7 @@
     return `<li class="${abierto?"abierto":""}"><b>${titulo}</b><span>${detalle}</span></li>`;
   }
   const fmt = s => s.split("-").reverse().join("/");
-  function presentar(estado,titulo,explicacion,detalle,h) {
+  function presentar(estado,titulo,explicacion,detalle,h,control=null) {
     $("resumen").dataset.estado = estado;
     $("resumen").innerHTML = '<p class="eyebrow">Resultado del ejemplo</p><h3 class="resultado"></h3><p></p>';
     $("resumen").querySelector("h3").textContent = titulo;
@@ -68,6 +79,7 @@
     if (abierto && $("detalle").querySelector("details")) $("detalle").querySelector("details").open = true;
     salida = h ? {edicion, motor:"JavaScript", validacionJuridica:"pendiente",fuentes:leyes[q][4],
       explicacion:{titulo,orientacion:explicacion,limites:leyes[q][2]},hallazgo:h} : null;
+    if (salida && control) salida.controlInicio=control;
     if (salida && h.vence) salida.explicacion.calendario = Expediente.calendario(q,h.inicio,h.region,h.cantidad);
     $("descargar").disabled = $("imprimir").disabled = !salida;
   }
@@ -126,6 +138,46 @@
       '<ol class="pasos">'+paso("Corte · "+fmt(h.corte),refs.length?"Lecturas registradas al corte":"Sin sentencias incorporadas al corte",!refs.length)+refs.join("")+"</ol>";
     presentar(h.estado,...fallo[h.estado],detalle,h);
   }
+  function notificacion() {
+    return `<div class="entre"><h3>Inicio del plazo</h3>
+    <button id="julio">Cargar ejemplo de julio</button></div>
+    <p class="ayuda">Este botón reemplaza el ejemplo actual. En el caso de julio, compara un procedimiento iniciado el 30 de junio con otro iniciado el 1 de julio.</p>
+    ${input("procedimiento","Inicio del procedimiento conocido al corte","2026-03-02")}
+    <fieldset><legend>Documento inicial</legend>
+    ${select("tipoInicio","Qué puedes confirmar",{eficaz:"Notificación eficaz verificada",impreso:"Solo fecha impresa en el acto",pendiente:"Eficacia aún por verificar",ninguno:"Sin constancia"},"eficaz")}
+    <div id="datosInicio">
+    <div class="fila">${input("inicio","Fecha documentada","2026-03-06")}${input("conocidoInicio","Se conoció el","2026-03-06")}</div>
+    <div class="fila trio">${input("fuenteInicio","Fuente",9,"number")}${input("paginaInicio","Página",1,"number")}${input("origenInicio","Origen",9,"number")}</div>
+    </div></fieldset>${input("corte","Revisar al","2026-03-14")}`;
+  }
+  function cargarJulio() {
+    fechas();
+    $("procedimiento").value="2026-06-30";
+    $("inicio").value=$("conocidoInicio").value="2026-07-06";
+    $("f1").value="2026-07-13";
+    $("k1").value=$("corte").value="2026-07-14";
+    actualizar();
+    $("procedimiento").focus();
+  }
+  function controlarInicio(caso) {
+    const tipo=val("tipoInicio");
+    $("datosInicio").hidden=tipo==="ninguno";
+    const notificacion=tipo==="ninguno" ? null :
+      {tipo,fecha:val("inicio"),conocido:val("conocidoInicio"),
+       fuente:+val("fuenteInicio"),pagina:+val("paginaInicio"),origen:+val("origenInicio")};
+    return InicioAdministrativo.resolver({formato:"ADM-1",procedimiento:val("procedimiento"),
+      notificacion,caso:{...caso,inicio:""}});
+  }
+  function trazaInicio(ctrl) {
+    const a=ctrl.notificacion;
+    const rama=({anterior:"Se conserva el régimen anterior a la reforma del 1 de julio.",
+      reformado:"Inicio desde el 1 de julio. Revisar el régimen reformado si rige la vía general.",
+      incierto:"Falta determinar la fecha de inicio del procedimiento."})[ctrl.regimen];
+    const lectura=({impreso:"Solo fecha impresa",pendiente:"Eficacia pendiente",eficaz:"Eficacia declarada"})[a?.tipo];
+    const documento=a ? lectura+" · "+fmt(a.fecha)+". Conocido el "+fmt(a.conocido)+". F"+a.fuente+" · p. "+a.pagina+" · origen "+a.origen : "No consta un documento inicial al corte.";
+    return '<ol class="pasos inicio">'+paso("Procedimiento"+(ctrl.procedimiento?" · "+fmt(ctrl.procedimiento):""),
+      rama+" Ley 21.806, arts. 76 y 77.",!ctrl.procedimiento)+paso("Documento inicial",documento,a?.tipo!=="eficaz")+"</ol>";
+  }
   function fechas() {
     const con = q==="CON-21", lab=q==="LAB-177", tax=q==="TAX-123";
     const via = tax ? "art124" : "ordinaria";
@@ -134,14 +186,25 @@
     const evento = lab?"Separación":con?"Recepción":"Notificación eficaz";
     $("editor").innerHTML = `<h3>Supuestos de revisión</h3>${select("via","Procedimiento al corte",opciones,via)}
       ${con?input("compra","Compra","2022-03-24"):select("region","Calendario declarado",regiones,"nacional")}
-      <div class="fila">${input("inicio",evento,con?"2022-04-01":"2026-03-06")}${input("corte","Revisar al",con?"2022-10-02":lab?"2026-03-20":tax?"2026-04-21":"2026-03-14")}</div>
+      ${q==="ADM-59"?notificacion():`<div class="fila">${input("inicio",evento,con?"2022-04-01":"2026-03-06")}${input("corte","Revisar al",con?"2022-10-02":lab?"2026-03-20":"2026-04-21")}</div>`}
       <div class="entre"><h3>Antecedentes</h3><button id="agregar">+ Agregar respaldo</button></div>
       <p class="ayuda">Usa números del 1 al 9999. Repite el origen si dos respaldos derivan del mismo documento. Confirma solo lo que revisaste.</p><div id="filas"></div>`;
     secuencia=0;
+    if(q==="ADM-59") $("julio").onclick=cargarJulio;
     const acto = lab?"otorgamiento":con?"reclamo":"ingreso";
     agregar(acto,con?"2022-10-01":"2026-03-13",con?"2022-10-02":"2026-03-16","consta",true);
     if(lab) agregar("disponibilidad","2026-03-18","2026-03-19","consta",true);
     $("agregar").onclick=()=>{agregar(acto,"",""); actualizar(); $("a"+secuencia).focus();};
+  }
+  function mapa(h) {
+    // Mostrar la bifurcación mínima que llevó al estado actual de cada acto.
+    const marcas={acreditado:"En plazo",excluido:"Ausencia al cierre",insuficiente:"Sin acreditar",conflicto:"Contradicción"};
+    const finales={acreditado:"Cumplimiento acreditado en el ejemplo",excluido:"Falta un acto al cierre",
+      pendiente:"Queda tiempo",insuficiente:"Pedir más evidencia",conflicto:"Resolver contradicción"};
+    const ramas=h.actos.map(a=>`<li data-voto="${a.resultado}">${nombres[a.acto]}<b>${marcas[a.resultado]}</b></li>`).join("");
+    return `<figure class="mapa"><figcaption>Situación al ${fmt(h.corte)}</figcaption>
+      <div>Vencimiento · ${fmt(h.vence)}</div>
+      <ul>${ramas}</ul><div data-final="${h.estado}">${finales[h.estado]}</div></figure>`;
   }
   function plazo() {
     const antecedentes = [...$("filas").children].map(el=>{
@@ -152,12 +215,27 @@
     const x={formato:"CL-1",pregunta:q,via:val("via"),inicio:val("inicio"),corte:val("corte"),
       region:$("region")?.value||"nacional",compra:$("compra")?.value||"",antecedentes};
     if(q==="LAB-168" && x.via==="ordinaria") x.supuestos=supuestos();
-    const h=Expediente.revisar(x);
+    const previo=q==="ADM-59"?controlarInicio(x):null;
+    const h=previo ? previo.hallazgo||previo : Expediente.revisar(x);
+    const ctrl=previo?.controlInicio;
     if(h.error==="supuestos") throw Error("Revisa la remuneración, los años de servicio y los meses adicionales de 0 a 11.");
     if(h.escenarios) return presentarJuicio(h);
     if(h.error) throw Error(({cronologia:"Comprueba el orden de compra, inicio, hecho, incorporación y corte.",fecha:"Completa las fechas de revisión y de cada respaldo.",referencia:"Usa referencias enteras entre 1 y 9999."})[h.error]||"Revisa los campos del expediente.");
     let [titulo,texto]=estados[h.estado];
-    if(!h.vence) return presentar(h.estado,titulo,texto,"",h);
+    if(ctrl && h.estado==="faltaInicio") {
+      if(!ctrl.procedimiento) {
+        titulo="Falta el inicio del procedimiento";
+        texto="Busca el antecedente de inicio para verificar qué versión rige. El corte permanece sin cómputo.";
+      } else if(ctrl.notificacion?.tipo==="impreso") {
+        titulo="La fecha impresa no inicia el plazo";
+        texto="Busca una constancia de notificación y verifica desde cuándo produce efectos.";
+      } else {
+        titulo="Falta acreditar la notificación";
+        texto="Revisa el medio utilizado, la fecha en que la notificación fue eficaz y cuándo se incorporó el respaldo.";
+      }
+    }
+    if(!h.vence) return presentar(h.estado,titulo,texto,
+      (ctrl?trazaInicio(ctrl):"")+'<p class="ayuda">Corte · '+fmt(h.corte)+' · Sin vencimiento calculado.</p>',h,ctrl);
     const con=q==="CON-21", lab=q==="LAB-177";
     if(lab && h.estado==="acreditado") titulo="Ambos actos acreditados";
     const dias=Expediente.calendario(q,h.inicio,h.region,h.cantidad).dias;
@@ -170,9 +248,13 @@
     }
     let detalle='<ol class="pasos">'+pasos+paso("Corte · "+fmt(h.corte),"Solo se considera lo conocido y confirmado a esa fecha.")+"</ol>";
     if(h.antecedentes.length<antecedentes.length) detalle+='<p class="ayuda">Hay respaldos posteriores al corte. Quedan fuera del cálculo y del archivo. Para comparar, mueve el corte a la fecha en que se conocieron.</p>';
-    if(new Set(h.antecedentes.map(r=>r.origen)).size<h.antecedentes.length) detalle+='<p class="ayuda">Hay antecedentes con origen compartido. No son confirmaciones independientes.</p>';
+    if(ctrl) detalle=trazaInicio(ctrl)+detalle;
+    detalle=mapa(h)+detalle;
+    const origenes=h.antecedentes.map(r=>r.origen);
+    if(ctrl?.notificacion) origenes.push(ctrl.notificacion.origen);
+    if(new Set(origenes).size<origenes.length) detalle+='<p class="ayuda">Hay antecedentes con origen compartido. No son confirmaciones independientes.</p>';
     if(!con) detalle+="<details><summary>Ver cómputo día por día</summary>"+tabla(["Fecha","Cómputo"],dias.map(d=>[fmt(d.dia),d.razon||"Día "+d.cuenta]))+"</details>";
-    presentar(h.estado,titulo,texto,detalle,h);
+    presentar(h.estado,titulo,texto,detalle,h,ctrl);
   }
   const lineas = [["Remuneración pendiente","haber",180000,200000],["Feriado proporcional","haber",60000,60000],["Descuento","descuento",10000,30000]];
   function montos() {
@@ -192,7 +274,10 @@
     const texto=(origenComun?"Los documentos comparten origen. Una coincidencia no aporta confirmación independiente. ":"")+"El efecto muestra cuánto cambia el neto ofrecido frente al respaldo.";
     let detalle=tabla(["Concepto","Efecto en el neto"],r.resultados.map(x=>[x.nombre+"<br>"+({sinRespaldo:"Falta respaldo",sinTranscribir:"Falta transcribir",ausenteConCero:"Omisión con respaldo cero",coincide:"Coincide",omitido:"Omitido",diferencia:"Diferencia"})[x.estado],pesos(x.diferencia)]));
     detalle+="<p>"+(transcripcionCompleta?"Neto transcrito":"Neto parcial")+" · "+pesos(r.neto)+"</p><p>Descuadre con el líquido · "+pesos(r.descuadre)+"</p>";
-    presentar("montos",alertas+" diferencia"+(alertas===1?"":"s")+" · "+abiertos+" sin cerrar",texto,detalle,
+    const liquidacion=r.descuadre===null ? "Líquido pendiente de cotejo"
+      : r.descuadre===0 ? (alertas ? "El líquido cuadra pese a las diferencias" : "El líquido cuadra con lo transcrito")
+      : "Descuadre del líquido de "+pesos(r.descuadre);
+    presentar("montos",liquidacion,alertas+" diferencia"+(alertas===1?"":"s")+" por partida · "+abiertos+" sin cerrar. "+texto,detalle,
       {pregunta:q,formato:"CL-1",origenComun,transcripcionCompleta,liquidoDeclarado,unidad:"CLP",...r});
   }
   function escala() {
@@ -239,7 +324,11 @@
     b.onclick=()=>iniciar(id);
     $("opciones").append(b);
   }
-  $("editor").addEventListener("input",actualizar);
+  $("editor").addEventListener("input",e=>{
+    if(q==="ADM-59" && ["inicio","procedimiento","conocidoInicio","fuenteInicio","paginaInicio","origenInicio"].includes(e.target.id)
+      && val("tipoInicio")==="eficaz") $("tipoInicio").value="pendiente";
+    actualizar();
+  });
   $("reiniciar").onclick=()=>iniciar(q);
   $("imprimir").onclick=()=>window.print();
   $("descargar").onclick=()=>{

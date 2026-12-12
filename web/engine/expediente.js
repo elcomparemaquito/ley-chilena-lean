@@ -119,6 +119,6 @@ const Expediente = (() => {
       : estados.includes("insuficiente") ? (corte <= h.vence ? "pendiente" : "insuficiente") : "acreditado";
     return h;
   }
-  return { revisar, calendario, aporte };
+  return { revisar, calendario, aporte, fecha };
 })();
 if (typeof module !== "undefined") module.exports = Expediente;

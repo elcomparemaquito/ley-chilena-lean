@@ -36,6 +36,7 @@ def main():
     py("scripts/test_evidencia.py")
     py("scripts/test_premisa168.py")
     py("scripts/test_registro.py")
+    py("scripts/test_inicio.py")
     py("scripts/test_plazo177.py")
     cat = ["--catala",str(a.catala.resolve())] if a.catala else []
     py("scripts/test_catala.py",*cat,"--informe",".lake/comparacion.json")

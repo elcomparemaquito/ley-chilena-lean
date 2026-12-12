@@ -6,6 +6,8 @@
 
 **Implementation update, 12 December 2026.** See the [0.3 delivery and release register](investigacion/v3/README.md) for results. The baseline below records the pre-execution state. The three Catala drafts have since run. The 297 UF comparison now separates the amounts from judicial evidence. Use 0.3 for timing work because 0.2 missed conflicts involving partial certificates. Technical replay by an independent person and legal assessment remain open.
 
+**Supplement 0.3.1.** The [administrative transition experiment](investigacion/v3_1/README.md) separately records the procedure start, evidence of effective notification and the review cutoff. The [execution register](investigacion/v3_1/ejecucion.md) distinguishes local replay from independent review. The reference study and paper 0.3 retain their historical scope.
+
 ## 1. The vision
 
 **Combine mathematical proof, executable legislation and reasoning from incomplete evidence.** A lawyer should be able to trace a calculation to a statutory paragraph, a researcher should be able to check the properties of the rule, and a person reading a case report should know which conclusions their documents support.

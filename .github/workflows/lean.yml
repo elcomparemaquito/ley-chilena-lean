@@ -46,6 +46,7 @@ jobs:
           python3 scripts/test_evidencia.py
           python3 scripts/test_premisa168.py
           python3 scripts/test_registro.py
+          python3 scripts/test_inicio.py
           python3 scripts/test_cerrar_piloto.py
 
       - name: Verify prohibited commands in Lean modules
@@ -84,9 +85,9 @@ jobs:
           python3 scripts/test_importacion_finiquito.py --paquete
           python3 scripts/test_edicion.py
           python3 scripts/edicion.py
-          python3 scripts/test_estudio.py --zip output/edicion-0.3/laboratorio.zip
+          python3 scripts/test_estudio.py --zip output/edicion-0.3.1/laboratorio.zip
           python3 scripts/edicion.py --retirar ADM-59
-          python3 scripts/test_estudio.py --zip output/edicion-0.3/retiro.zip --retiro
+          python3 scripts/test_estudio.py --zip output/edicion-0.3.1/retiro.zip --retiro
 
       - name: Run Sprint 4 bill-linting, radar & sharded Lake gates
         run: |

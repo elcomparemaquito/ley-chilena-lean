@@ -2,7 +2,15 @@
 
 **Versión de investigación.** Este repositorio combina reglas ejecutables en Lean 4, un catálogo de textos y herramientas de revisión en JavaScript. Cada demostración depende de la regla implementada y sus supuestos. Está pendiente una validación jurídica independiente.
 
-## Edición 0.3 · laboratorio sin conexión
+[Probar el finiquito](web/revisor-finiquito.html) · [Abrir el laboratorio](web/estudio.html) · [Ver la guía 0.3.1](docs/investigacion/v3_1/README.md)
+
+**Chilean Law in Lean 4** is a research library for formal legal reasoning, statutory calculations and evidence available by a review date. Its offline demonstrator covers seven questions. The [paper](docs/investigacion/v3/paper.md) and [administrative supplement](docs/investigacion/v3_1/README.md) identify unreviewed legal premises and tested properties. Independent assessment is pending.
+
+## Edición 0.3.1 · laboratorio sin conexión
+
+En **Reposición** pulsa **Cargar ejemplo de julio**. Cambia el inicio del procedimiento del 30 de junio al 1 de julio y vuelve a comprobar la eficacia de la notificación. El anexo distingue las situaciones de la [Ley 21.806, arts. 76 y 77](https://www.bcn.cl/leychile/navegar?idNorma=1221118). Una fecha impresa por sí sola deja abierto el inicio del plazo. La demostración no establece cuándo fue eficaz la notificación.
+
+El [cliente de reproducción](scripts/reproducir_informe.py) contrasta con Lean los resultados descargados de las siete preguntas. Tras compilar con `lake build leychilena`, usa `python -X utf8 scripts/reproducir_informe.py ruta/informe.json` con el archivo del laboratorio empaquetado. Los controles de autenticidad y la interpretación jurídica siguen a cargo de personas. [Pruebas y estado de entrega](docs/investigacion/v3_1/ejecucion.md).
 
 **Actualización de seguridad del resultado.** Sustituye la edición 0.2 para revisar plazos. Podía acreditar un acto pese a otra constancia que negaba su ocurrencia hasta una fecha anterior al vencimiento. La edición 0.3 detecta ese conflicto y descarta filas futuras incompletas antes de validar sus demás campos.
 
@@ -16,7 +24,7 @@ El [registro de la ejecución local](docs/investigacion/v3/ejecucion.md) indica 
 
 En **Recargo judicial**, prueba el caso de 120 UF, catorce años y falta de aviso previo. La diferencia de 297 UF es una simulación. Agregar una lectura de sentencia cambia el apoyo documental. El programa mantiene los dos cálculos a la vista.
 
-Para construir los archivos usa `python -X utf8 scripts/edicion.py` desde el repositorio. Abre `output/edicion-0.3/laboratorio/index.html` tras extraer `laboratorio.zip` en esa carpeta. No se distribuyen los documentos de prueba del revisor PDF.
+Para construir los archivos usa `python -X utf8 scripts/edicion.py` desde el repositorio. Abre `output/edicion-0.3.1/laboratorio/index.html` tras extraer `laboratorio.zip` en esa carpeta. No se distribuyen los documentos de prueba del revisor PDF.
 
 ## Investigación sobre evidencia y plazos
 
@@ -35,7 +43,7 @@ Para crear una copia local de desarrollo que incluye el caso documental y debe m
 | Evidencia | Alcance | Comando |
 |---|---|---|
 | Biblioteca y CLI | 159 archivos bajo LeyChilena. Compilación y comprobación de las dependencias de los teoremas importados por la raíz. El control de auxiliares del compilador es informativo. | `lake build`, `lake build leychilena`, `lake env lean docs/austria/Audit.lean` |
-| Evidencia | 461 pares de plazos, 790 pares adicionales de evidencia y 335 expedientes judiciales. | `python scripts/test_expediente.py`, `python scripts/test_evidencia.py`, `python scripts/test_premisa168.py` |
+| Evidencia | 461 pares de plazos, 790 pares adicionales de evidencia y 335 expedientes judiciales y 349 casos adicionales del anexo de inicio. | `python scripts/test_expediente.py`, `python scripts/test_evidencia.py`, `python scripts/test_premisa168.py`, `python scripts/test_inicio.py` |
 | Métodos | Siete fichas y 27 ejemplos. Contraste de las cuatro tablas numeradas del artículo con el resultado técnico de los programas. | `python -X utf8 scripts/verificar_producto.py` con Catala 1.3.2 |
 | Fuentes | Inventario de 313 huellas y 6.623 identificadores. Se contrastan patrones de 17 reglas. Sin corpus local se usan extractos guardados. | `python scripts/audit_drift.py --ci`, `python scripts/test_fuentes.py` |
 | Escenarios | 110 resultados de regresión con 29 listas de precondiciones abiertas. Sin estimación de precisión jurídica. | `python scripts/run_blind_benchmark.py` |

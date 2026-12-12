@@ -20,6 +20,12 @@
   "ADM-59": {
     "area": "Administrativo",
     "definicion": "LeyChilena.Leyes.Reposicion.vencimiento",
+    "controlInicio": {
+      "formato": "ADM-1",
+      "archivo": "docs/investigacion/v3_1/Inicio.lean",
+      "regla": "Ley 21.806 arts. 76 y 77. Procedimientos anteriores al 1 de julio de 2026 conservan el régimen previo a la reforma. La eficacia se da por verificada externamente.",
+      "teoremas": ["anterior_iff", "reforma_iff", "sin_procedimiento", "fecha_impresa", "futuro", "exige_respaldo"]
+    },
     "teoremas": [
       "LeyChilena.Leyes.Reposicion.sin_notificacion",
       "LeyChilena.Leyes.Reposicion.desplaza_general",
@@ -30,7 +36,8 @@
     ],
     "pruebas": [
       "scripts/test_expediente.py",
-      "scripts/test_evidencia.py"
+      "scripts/test_evidencia.py",
+      "scripts/test_inicio.py"
     ],
     "regla": "Notificación eficaz y recurso ordinario ante el órgano pertinente. Cinco días administrativos.",
     "limite": "Un acto tributario elegible desplaza este procedimiento. Resolver eficacia de notificación, normas especiales y cómputo electrónico antes de aplicar.",

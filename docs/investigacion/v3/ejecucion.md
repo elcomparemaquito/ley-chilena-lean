@@ -56,7 +56,13 @@ python -X utf8 docs/investigacion/v1/contraste.py --comparar ruta/L01-final.json
 python -X utf8 scripts/cerrar_piloto.py --lecturas ruta/L01-final.json ruta/L02-final.json --matriz ruta/laboral-adjudicada.json
 ```
 
-El segundo comando entrega la huella sin abrir las predicciones. Registrar ambas huellas y la fecha fuera del repositorio. Solo cuando se hayan cerrado las dos áreas y la coordinación haya autorizado el contraste, repetir el comando de cierre de cada área agregando `--cierre HUELLA_DE_ESTA_MATRIZ --salida ruta/informe-privado-nuevo.json`. El destino debe ser nuevo. Resguardar los resultados.
+El segundo comando entrega la huella sin abrir las predicciones. Registrar ambas huellas y la fecha fuera del repositorio. A partir de la edición 0.3.1, el programa exige las dos áreas en la fase de contraste. Solo cuando se hayan cerrado ambas y la coordinación haya autorizado el contraste, crear un informe conjunto. El destino debe ser nuevo. Resguardar los resultados.
+
+```powershell
+python -X utf8 scripts/cerrar_piloto.py --lecturas ruta/L01-final.json ruta/L02-final.json --matriz ruta/laboral-adjudicada.json --cierre HUELLA_LABORAL --otras-lecturas ruta/A01-final.json ruta/A02-final.json --otra-matriz ruta/administrativa-adjudicada.json --otro-cierre HUELLA_ADMINISTRATIVA --salida ruta/informe-privado-nuevo.json
+```
+
+La comprobación de archivos no asegura que el cierre haya sido ciego. La coordinación custodia los originales, comprueba la independencia y deja constancia fechada de las dos huellas antes de cualquier revelación. Los informes por área quedan en el campo `areas` del informe conjunto.
 
 El informe distingue filtros manuales, desacuerdos y denominadores por campo. Revisar además importes, signos, motivos, dependencias y explicaciones. Una discrepancia puede deberse al supuesto jurídico, al ingreso de hechos o al cálculo. Los 87 campos de 20 casos no constituyen 87 observaciones independientes.
 

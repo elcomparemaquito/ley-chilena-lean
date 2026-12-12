@@ -10,14 +10,16 @@ import sys
 from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "output/edicion-0.3"
+VERSION = "0.3.1"
+OUT = ROOT / ("output/edicion-"+VERSION)
 V2 = "docs/investigacion/v2"
 V3 = "docs/investigacion/v3"
-SNAP = V3 + "/fuentes.json"
+ANEXO = "docs/investigacion/v3_1"
+SNAP = ANEXO + "/fuentes.json"
 PREGUNTAS = {"ADM-59":(210676,"1 25 45 46 47 59"),"LAB-177":(207436,"177"),
              "TAX-123":(6374,"10 123_bis 124"),"CON-21":(1160403,"20 21"),
              "TAX-52":(6368,"52"),"LAB-AMT":(207436,"177"),"LAB-168":(207436,"161 162 163 168 172")}
-WEB = """estudio.html estudio.css estudio.js engine/expediente.js engine/escala52.js
+WEB = """estudio.html estudio.css estudio.js engine/expediente.js engine/escala52.js engine/inicio.js
 engine/feriados177.js engine/revisor-finiquito.js engine/recargo168.js""".split()
 FUENTES = """LICENSE Main.lean LeyChilena.lean lakefile.toml lake-manifest.json lean-toolchain
 catala/codigo_trabajo_finiquito.catala_en catala/dl824_art52_igc.catala_en catala/plazos_chilenos.catala_en
@@ -26,6 +28,8 @@ scripts/test_estudio.py scripts/test_cotejo.py scripts/verificar_producto.py scr
 scripts/test_differential.py scripts/catala_local.ps1 scripts/compile_catala_web.py data/feriados_chile.json
 web/engine/plazo177.js web/engine/calculadoras.js docs/investigacion/v3/fuentes.json
 docs/investigacion/v3/paper.md docs/investigacion/v2/comparacion.json docs/investigacion/v3/README.md
+docs/investigacion/v3_1/Inicio.lean docs/investigacion/v3_1/README.md docs/investigacion/v3_1/fuentes.json scripts/test_inicio.py
+scripts/reproducir_informe.py
 docs/investigacion/v3/paper.py docs/investigacion/v2/paper.py docs/investigacion/v3/acta-tecnica.md scripts/huella_visible.py
 docs/preguntas/registro.json docs/preguntas/ejemplos.json docs/preguntas/lecturas-bcn.json
 scripts/test_premisa168.py scripts/test_registro.py scripts/test_evidencia.py scripts/verificar_articulo.py""".split()
@@ -51,6 +55,8 @@ def inventario():
         raise ValueError("El registro y las preguntas de la edición no coinciden")
     for q,(norma,arts) in PREGUNTAS.items():
         keys = [(norma,art.replace("_"," ")) for art in arts.split()]
+        if q=="ADM-59":
+            keys.extend([(1221118,"76"),(1221118,"77")])
         if q=="CON-21":
             keys.extend([(172986,"48"),(1170464,"quinto transitorio")])
         row = {}
@@ -66,7 +72,8 @@ def inventario():
             else:
                 raise ValueError(f"Falta referencia para {key}")
         selection[q] = row
-    return {"fecha":"2026-12-12","version":"0.3","articulos":selection,
+    return {"fecha":"2026-12-12","version":VERSION,"articulos":selection,
+            "extension":{ANEXO+"/Inicio.lean":huella(leer(ANEXO+"/Inicio.lean"))},
             "registro":huella(leer("docs/preguntas/registro.json")),
             "lecturas":huella(leer("docs/preguntas/lecturas-bcn.json")),
             "ejemplos":huella(leer("docs/preguntas/ejemplos.json")),
@@ -114,7 +121,7 @@ def biblioteca():
     paths=subprocess.check_output(["git","ls-files","-z","LeyChilena"],cwd=ROOT).decode().split("\0")
     paths=[p for p in paths if p.endswith(".lean")]
     src={p:leer(p) for p in FUENTES + paths + ["web/"+v for v in WEB]}
-    src["LEEME.md"]=src[V3+"/README.md"]
+    src["LEEME.md"]=src[ANEXO+"/README.md"]+b"\n"+src[V3+"/README.md"]
     return src
 
 def laboratorio(retirar):
@@ -124,14 +131,17 @@ def laboratorio(retirar):
     files={k:leer("web/"+k) for k in WEB}
     files["LICENSE"]=leer("LICENSE")
     files["fuentes.json"]=leer(SNAP)
-    files["LEEME.md"]=leer(V3+"/README.md")
+    files["LEEME.md"]=leer(ANEXO+"/README.md")+b"\n"+leer(V3+"/README.md")
     perfiles=json.loads(leer("docs/preguntas/registro.json"))
-    meta={"version":"0.3","revisionNucleo":"3aead2c","fecha":snap["fecha"],"retiradas":sorted(set(retirar)),
+    meta={"version":VERSION,"revisionNucleo":"3aead2c","extension":snap["extension"],"fecha":snap["fecha"],"retiradas":sorted(set(retirar)),
           "preguntas":{k:{**v,"articulos":snap["articulos"][k]} for k,v in perfiles.items() if k not in retirar},
           "calendario":snap["calendario"],"fuentes":huella(files["fuentes.json"]),
           "codigo":{k:huella(v) for k,v in files.items() if k.endswith(".js")}}
     files["edicion.js"]=b"const Edicion = "+serial(meta).rstrip()+b";\n"
     html=files.pop("estudio.html").decode().replace('<script defer src="estudio.js">','<script defer src="edicion.js"></script>\n<script defer src="estudio.js">')
+    html=html.replace('<html lang="es-CL">',f'<html lang="es-CL" data-edicion="{VERSION}" data-retiro="{",".join(meta["retiradas"])}">')
+    if 'data-edicion=' not in html or 'src="edicion.js"' not in html:
+        raise ValueError("Paquete sin identificación de versión o retiros")
     Local(files).feed(html)
     files["index.html"]=html.encode()
     return files

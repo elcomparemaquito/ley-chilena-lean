@@ -12,7 +12,7 @@ class Edicion(TestCase):
     def test_inventario_cerrado(self):
         files = edicion.laboratorio([])
         self.assertEqual(set(files), set("""
-          index.html estudio.js estudio.css edicion.js engine/expediente.js engine/escala52.js
+          index.html estudio.js estudio.css edicion.js engine/expediente.js engine/escala52.js engine/inicio.js
           engine/feriados177.js engine/revisor-finiquito.js engine/recargo168.js LICENSE LEEME.md fuentes.json
         """.split()))
         for name,body in files.items():
@@ -30,6 +30,7 @@ class Edicion(TestCase):
         real = edicion.leer
         for path in ["data/feriados_chile.json","web/engine/feriados177.js",
                      "LeyChilena/Kernel/FeriadosChileData.lean","docs/investigacion/v2/comparacion.json",
+                     "docs/investigacion/v3_1/Inicio.lean","web/engine/inicio.js",
                      "docs/preguntas/lecturas-bcn.json","web/estudio.js","LeyChilena/Kernel/Evidencia.lean"]:
             with self.subTest(path=path), patch.object(edicion,"leer",
                     side_effect=lambda p: real(p)+(b" " if p==path else b"")):

@@ -1,0 +1,159 @@
+{
+  "advertencia": "Se distingue el catálogo local del texto visible de la BCN. Sin certificación de vigencia.",
+  "articulos": {
+    "ADM-59": {
+      "1221118/76": {
+        "caracteres": 2411,
+        "procedencia": "textoVisibleBCN",
+        "sha256": "162242d5de8d985f06127d4b57930f0f8184cf3680532cade25af4d1287f2fff"
+      },
+      "1221118/77": {
+        "caracteres": 643,
+        "procedencia": "textoVisibleBCN",
+        "sha256": "d675286d7f5747e34a2bf6b53371362d38a57b3ade6d020c7a4b285b3b21b39d"
+      },
+      "210676/1": {
+        "procedencia": "catalogoLocal",
+        "sha256": "81c7a42d235596cda82b4127c4e8c5140d42bf0b585565dee51d5ce3c4a586f3"
+      },
+      "210676/25": {
+        "procedencia": "catalogoLocal",
+        "sha256": "bc72f2556890ec59e2994f86550fd8d8ba2e2b0a646fe844667ebc2c6f05176e"
+      },
+      "210676/45": {
+        "caracteres": 449,
+        "procedencia": "textoVisibleBCN",
+        "sha256": "a4e247b93af18f47bebe7bb39b4f46a43546925927296188e87dcaa04fa8b237"
+      },
+      "210676/46": {
+        "procedencia": "catalogoLocal",
+        "sha256": "fc0c5480b035a9d54d0e6f888e1e16dc2a9fad2c1187230348526f50c51a8afd"
+      },
+      "210676/47": {
+        "caracteres": 378,
+        "procedencia": "textoVisibleBCN",
+        "sha256": "2bf27466578cf9d90da3b23a1b15376d84c4e607ef6263065e0b489cb7f8c73f"
+      },
+      "210676/59": {
+        "procedencia": "catalogoLocal",
+        "sha256": "724ef592596b6e3b87062e21ed324fa9d989dc5d7002a8b0eba87c2f544b76df"
+      }
+    },
+    "CON-21": {
+      "1160403/20": {
+        "procedencia": "catalogoLocal",
+        "sha256": "48eef4b2f97f6f366e04e6340b297883a2eec463ac68c4c9171adb91f7db64a3"
+      },
+      "1160403/21": {
+        "procedencia": "catalogoLocal",
+        "sha256": "eb80d045828fe9000e373e45a81136f85d03871a4a1dcf615365429fa6f0ab5b"
+      },
+      "1170464/quinto transitorio": {
+        "caracteres": 239,
+        "procedencia": "textoVisibleBCN",
+        "sha256": "8c9fe0d38bee2a62809ed494eb5dcb6740301f7c2b797cd3e86cca5ab8a9384d"
+      },
+      "172986/48": {
+        "procedencia": "catalogoLocal",
+        "sha256": "f2022a49d7b5c091f84076af04b6b96aea43a5ef005dd3dde7085110f4cd4167"
+      }
+    },
+    "LAB-168": {
+      "207436/161": {
+        "procedencia": "catalogoLocal",
+        "sha256": "d2a5a55f7ec1e3e587ef48d8c0f6b00a35b7de9fe5e16ab28699250e7152f820"
+      },
+      "207436/162": {
+        "procedencia": "catalogoLocal",
+        "sha256": "471ecc121fdb96c3657575e67f708ef774fc528c33620994defceb8597d94b35"
+      },
+      "207436/163": {
+        "procedencia": "catalogoLocal",
+        "sha256": "0805fb81c652d737bb3e04a423496e3695172fac5f1394e2912f5911d47b4323"
+      },
+      "207436/168": {
+        "procedencia": "catalogoLocal",
+        "sha256": "4b422c3bae785fc6df33b6da4b6b827a29d44278c9fbf27f7a5883ba9f7be1e9"
+      },
+      "207436/172": {
+        "procedencia": "catalogoLocal",
+        "sha256": "0bfd48ccbf11e79951932a748acc76721acf9df4fa3086e6bfaf880c8a266d2f"
+      }
+    },
+    "LAB-177": {
+      "207436/177": {
+        "procedencia": "catalogoLocal",
+        "sha256": "b0e49f0163c27cae7adb49ff184cfeb7045e318f1d3e0b3a5dd1c22db00e715f"
+      }
+    },
+    "LAB-AMT": {
+      "207436/177": {
+        "procedencia": "catalogoLocal",
+        "sha256": "b0e49f0163c27cae7adb49ff184cfeb7045e318f1d3e0b3a5dd1c22db00e715f"
+      }
+    },
+    "TAX-123": {
+      "6374/10": {
+        "procedencia": "catalogoLocal",
+        "sha256": "ce4e887cd39b1f09433e3f540c27f160615c905549cb2ab01b7f56668f10211d"
+      },
+      "6374/123 bis": {
+        "procedencia": "catalogoLocal",
+        "sha256": "00994bc64e772c94149b97e5229b674616998c47e8d62865bd19a9488cb1a1cd"
+      },
+      "6374/124": {
+        "procedencia": "catalogoLocal",
+        "sha256": "7d24b5d27a94a627c48cc6d2ff767bbea3f38b117b2897cf9d6ab6d9f2a5a0f3"
+      }
+    },
+    "TAX-52": {
+      "6368/52": {
+        "procedencia": "catalogoLocal",
+        "sha256": "81469925e3a77f67385aee58eae4f0242561ef926b471c5618b37bd2852797ad"
+      }
+    }
+  },
+  "calendario": {
+    "LeyChilena/Kernel/FeriadosChileData.lean": "9f26fff94227d36f8069e5cd3ed88bd4a2877b04914cd7deeac3d20213d8fcaa",
+    "data/feriados_chile.json": "7a614057c0a7b2d293d7f5d4b7195d3da5914dad1fed75164c82f0fa56a82fa8",
+    "web/engine/feriados177.js": "f361db29a592b4658ddd1df5c3d375bf5003cb93682a591cc1c42aaae817ca8a"
+  },
+  "comparacion": "84ae01196c3ad085a60f22ff5de6949ae01c79f7cd274e3d242eefb748c90d0d",
+  "ejemplos": "6afae5597a4daa2cc9a97a271225f21413d908e2834194a388d7214b484e99f3",
+  "extension": {
+    "docs/investigacion/v3_1/Inicio.lean": "cc888a6f7ead3dc37f7e9af12dba3ba0f2800eaedb801409fff6aa1f350f39f4"
+  },
+  "fecha": "2026-12-12",
+  "interfaz": {
+    "web/engine/escala52.js": "dbef4fa40d749e42a063186d3f1dddf19de4aaf71e3316eadd39e5f3e53e5ab2",
+    "web/engine/expediente.js": "6ca358785d99f71418bb7ad7888464e8f02944d71626db27cc7ba44dd48e4bfc",
+    "web/engine/feriados177.js": "f361db29a592b4658ddd1df5c3d375bf5003cb93682a591cc1c42aaae817ca8a",
+    "web/engine/inicio.js": "da413b8c058574e6963aede4952b7e5b40af14051779ed03334aa73ba7b3b5ca",
+    "web/engine/recargo168.js": "6a7207ce4cfa034937b3ed3b6cb70e2f6ae02905ba52071da8a135fe021a812f",
+    "web/engine/revisor-finiquito.js": "44a53bd5fc5f7c7ccb9fd97e976d2e88ecec7f60c60d9088c516c5461752655e",
+    "web/estudio.css": "4b240321a1423fcba100f020d79e7a43522ccb851c242c307c1889f094096495",
+    "web/estudio.html": "d60845f0f6dd64694f3310bac6b0da4ed52633a2708f9893aefd95ecdfe170bb",
+    "web/estudio.js": "3ed0a6affb29ebb1a85adf74eea45fa71f48cb455054e7acf628489fa48a3534"
+  },
+  "lecturas": "00596c43d80a4ead83f04bd22b2e093dbcf51f643dc094f3e49ecb49e0cbc549",
+  "nucleo": {
+    "LeyChilena/Analisis/Expediente.lean": "4faebe566426559c1c21fe4af327e6b0c45c90c076ac90a87b68027eee13fef9",
+    "LeyChilena/Codigos/CodigoTrabajoFiniquito.lean": "e1f67bb71bf5a9774bca70ce64d7dc3df78712ec5b052cf1d144ab511d023eda",
+    "LeyChilena/Codigos/Cotejo.lean": "40cad247512632569e5b7ea60d036062fb57968fab11a546e82790b82f934838",
+    "LeyChilena/Codigos/Plazo177.lean": "f01f37dd608cbd2d2b6dfafcee2314d63e9f85474bc383c9788fb65fe07337e1",
+    "LeyChilena/Codigos/Premisa168.lean": "09248d3ee8373d2669aedce4552f5f2f04d94bdf171852de6b42f1c645e16663",
+    "LeyChilena/Codigos/ReposicionTributaria.lean": "b43d071be59cc997ac2966a4afb24cecdad49f9c389dbc9c2af971e53865aa80",
+    "LeyChilena/Kernel/Calendario.lean": "5f810182abf7675658c565771c6f8d93de05c55c13bf0ffc9ecb35897c214576",
+    "LeyChilena/Kernel/Evidencia.lean": "e9946cb50b4924a54efd0b5913f1948909cde3015cf834766c320c3b7702613f",
+    "LeyChilena/Kernel/Vigencia.lean": "da2ce10a99e14de49f9ed17d3ddd9633232810c8faff2ed43abdfa46b48ed9ca",
+    "LeyChilena/Leyes/DL824_LIR.lean": "6576556e1f57843d8f8344e49292d1c9b65d2320bc2394a2e564aeac60f855fe",
+    "LeyChilena/Leyes/Garantia.lean": "9b8072eaabaf287b4434c36b447322e5be8e82ffc84fc73989390375417233e6",
+    "LeyChilena/Leyes/Reposicion.lean": "db7cf4023444a1c9daf101759758d3c7bce6408ac97e6f7b4e78a03aa094820d",
+    "Main.lean": "e1e2e83e706fd24fb7b5049dc123cbb261c09d63f30ead29da17a31c1a52e3b7",
+    "catala/codigo_trabajo_finiquito.catala_en": "43073cf2d29e50c5219f28f77be2dbb3a19fa3baee45bc08e2d5c955d7f3a644",
+    "catala/dl824_art52_igc.catala_en": "a3090e23dbed6d333123db1d29bcf67cc05984e7bb646ff5f6a60450a080ab3e",
+    "catala/plazos_chilenos.catala_en": "76f950ad80f66cdf3a1b336122412e9eb29579b135b9208056597e75370abfd2"
+  },
+  "registro": "a937d32a2404fe778c32d6bbe67c06373768f02c2ac4bc83ea11e6189abc5e03",
+  "version": "0.3.1"
+}

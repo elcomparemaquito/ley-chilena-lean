@@ -51,6 +51,20 @@ fieldset .fila label{margin:4px 0}
 .pasos li:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--musgo);position:absolute;left:-7px;top:6px}
 .pasos li.abierto:before{background:#c68b34}
 .pasos span{display:block;font-size:14px;color:#415c66}
+.mapa{margin:0 0 20px;padding:14px 0 18px;border-bottom:1px solid var(--linea);font-size:14px;text-align:center;break-inside:avoid}
+.mapa figcaption{margin-bottom:10px;font-weight:650}
+.mapa div,.mapa li{padding:7px 9px;border:1px solid #9eb5b2;border-radius:7px;overflow-wrap:anywhere}
+.mapa div{background:#f1f5f6}
+.mapa ul{list-style:none;padding:0;margin:0;display:flex;gap:8px}
+.mapa ul:has(li+li){position:relative}
+.mapa li{flex:1;position:relative;margin-block:17px}
+.mapa li:before,.mapa li:after{content:"";position:absolute;left:50%;height:16px;border-left:1px solid #48736c}
+.mapa li:before{bottom:calc(100% + 1px)}
+.mapa li:after{top:calc(100% + 1px)}
+.mapa b{display:block}
+.mapa [data-voto=acreditado],.mapa [data-final=acreditado]{background:#ebf7ec;border-color:var(--musgo);color:#095042}
+.mapa [data-voto=conflicto],.mapa [data-final=conflicto]{background:#fff1e9;border-color:#ae624a;color:#753927}
+.mapa [data-final]{font-weight:650;border-width:2px}
 details{margin-top:14px;border-top:1px solid var(--linea);padding-top:12px}
 summary{cursor:pointer;font-weight:650}
 table{border-collapse:collapse;font-size:14px;width:100%;margin:12px 0;font-variant-numeric:tabular-nums}
