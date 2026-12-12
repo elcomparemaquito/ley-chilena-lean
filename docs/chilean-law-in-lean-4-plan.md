@@ -8,6 +8,8 @@
 
 **Supplement 0.3.1.** The [administrative transition experiment](investigacion/v3_1/README.md) separately records the procedure start, evidence of effective notification and the review cutoff. The [execution register](investigacion/v3_1/ejecucion.md) distinguishes local replay from independent review. The reference study and paper 0.3 retain their historical scope.
 
+**Open research edition 0.4.** The [technical report](investigacion/v4/informe.md) and [reproduction guide](investigacion/v4/README.md) describe a single-act correspondence theorem, a finite reference model for two questions, targeted mutations, synthetic PDF tests and an offline workshop. The source package can be reproduced without Git history or private files. The prior studies retain their original scope. Independent technical replay and legal assessment are still pending. This track supports education and research with synthetic data.
+
 ## 1. The vision
 
 **Combine mathematical proof, executable legislation and reasoning from incomplete evidence.** A lawyer should be able to trace a calculation to a statutory paragraph, a researcher should be able to check the properties of the rule, and a person reading a case report should know which conclusions their documents support.

@@ -1,0 +1,42 @@
+name: Contraejemplo ficticio
+description: Muestra un cálculo inesperado con cifras o fechas inventadas.
+title: "[Ejemplo] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Este formulario es público. Usa un caso inventado. Omite nombres, RUT, direcciones, folios, documentos, capturas y expedientes reales. No pegues archivos ni informes de terceros.
+  - type: input
+    id: herramienta
+    attributes:
+      label: ¿Qué parte usaste?
+      placeholder: Taller de finiquitos 0.4 en Firefox
+    validations:
+      required: true
+  - type: textarea
+    id: reproducir
+    attributes:
+      label: ¿Qué pasos seguiste con el ejemplo ficticio?
+      placeholder: Abrí el taller y cambié el anticipo de la propuesta a 30.000.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: ¿Qué resultado viste?
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: ¿Qué esperabas y por qué?
+      description: Si se trata de una regla, indica la fuente pública, el artículo y la fecha que estás usando.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacidad
+    attributes:
+      label: Privacidad
+      options:
+        - label: Usé exclusivamente datos inventados y omití archivos y datos personales.
+          required: true

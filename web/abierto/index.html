@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>¿Cuadran las partidas? · Ley chilena en Lean 4</title>
+<link rel="stylesheet" href="estilo.css">
+<script defer src="../engine/extraer-finiquito.js"></script>
+<script defer src="../engine/revisor-finiquito.js"></script>
+<script defer src="../engine/lector-pdf.js"></script>
+<script defer src="muestra.js"></script>
+<script defer src="demo.js"></script>
+</head>
+<body>
+<header><div class="ancho barra">
+  <div class="marca"><b aria-hidden="true">§</b> Ley chilena en Lean 4</div>
+  <span>Investigación · 0.4 · 12 dic 2026</span>
+</div></header>
+<main class="ancho">
+  <section class="portada">
+    <div><p class="tipo">Taller de finiquitos</p>
+      <h1>El líquido cuadra.<br>¿Y cada partida?</h1>
+      <p class="intro">En este ejemplo el sueldo ofrecido es menor que el respaldado. Un descuento más bajo oculta la diferencia en el total. Cambia los montos para ver qué ocurre.</p>
+    </div>
+    <aside><strong>Solo ejemplos ficticios</strong><p>El cálculo corre en tu navegador. No se envían datos. No ingreses nombres ni documentos reales.</p></aside>
+  </section>
+  <noscript>Activa JavaScript para calcular en tu navegador.</noscript>
+  <div class="barra herramientas"><h2>Compara en pesos chilenos</h2>
+    <div class="botones"><button id="espacios">Leer PDF ficticio</button><button id="restaurar">Restaurar ejemplo</button></div>
+  </div>
+  <section id="lectura" hidden aria-label="Lectura del PDF de prueba">
+    <p id="estadoPdf" role="status"></p>
+    <div id="origen" hidden>
+      <p>El respaldo ficticio muestra $353.257 de feriado. Compara la lectura con el PDF antes de corregir el monto de la propuesta.</p>
+      <div class="barra"><details><summary>Ver líneas extraídas</summary><pre id="lineas"></pre></details>
+      <a id="documento" download="propuesta-ficticia.pdf">Descargar PDF del ejemplo</a></div>
+    </div>
+  </section>
+  <div class="panel">
+    <section class="partidas" aria-label="Partidas de la simulación">
+      <div id="filas"></div>
+      <label class="final" for="declarado">Líquido declarado en la propuesta
+        <input id="declarado" type="text" inputmode="numeric" autocomplete="off" maxlength="22">
+      </label>
+      <p class="ayuda">Usa pesos enteros de hasta 12 dígitos. Puedes escribir 60000 o 60.000. Deja en blanco lo desconocido. Un cero confirma un importe de $0.</p>
+    </section>
+    <section id="resultado" aria-live="polite" aria-atomic="true">
+      <p class="tipo">Resultado del ejemplo</p>
+      <h2 id="conclusion"></h2>
+      <div id="sumas"></div>
+      <p id="orientacion"></p>
+    </section>
+  </div>
+  <details>
+    <summary>Cómo interpretar el resultado</summary>
+    <p>Las diferencias muestran el efecto sobre el líquido de la propuesta. Se suman los haberes y se restan los descuentos. Si el descuento ofrecido es menor que el del respaldo, la diferencia aumenta el líquido. Dos cambios de signo opuesto pueden cancelarse.</p>
+    <p>Al pulsar «Leer PDF ficticio» el navegador genera un documento con cifras fijas y extrae sus líneas con PDF.js. Revisa el texto de origen antes de quitar espacios. El resultado no acredita el pago, la procedencia de una partida ni la conveniencia de firmar.</p>
+  </details>
+  <section class="explorar">
+    <div><p class="tipo">Siguiente ejercicio</p><h2>¿Qué demuestra un comprobante tardío?</h2>
+    <p>En Reposición, mueve el corte del 14 al 16 de marzo. Luego prueba plazos laborales, garantía, tributación y recargo judicial.</p></div>
+    <a class="principal" href="../estudio.html">Explorar los siete casos <span aria-hidden="true">→</span></a>
+  </section>
+  <section class="metodo"><h2>Cómo comprobarlo</h2>
+    <p>Esta página usa JavaScript. En el proyecto, Lean verifica propiedades del cálculo y Catala permite comparar interpretaciones de algunas reglas. Las pruebas con datos generados no miden la precisión jurídica en casos reales.</p>
+    <nav><a href="../../docs/investigacion/v4/informe.md">Método y resultados</a>
+      <a href="../../docs/investigacion/v4/resultados.json" download>Descargar evidencia en JSON</a>
+      <a href="https://github.com/elcomparemaquito/ley-chilena-lean" rel="noopener noreferrer">Proyecto y correcciones ↗</a></nav>
+  </section>
+</main>
+<footer class="ancho barra"><span>Uso educativo · Revisión jurídica pendiente</span><span>Hecho para Chile · Código MIT</span></footer>
+</body></html>

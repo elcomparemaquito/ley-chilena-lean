@@ -82,6 +82,17 @@ const ExtractorFiniquito = (() => {
   function interpretar(linea, pagina, contexto) {
     const tokens = importes(linea);
     const n = normalizar(linea);
+    // PDF.js puede unir dos columnas con un espacio. No juntar los grupos ni
+    // escoger el último como si fuese el monto. Un resultado tras '=' es aparte.
+    const igual = linea.lastIndexOf("=");
+    const expresion = igual >= 0 && tokens.some(t => t.inicio > igual) ? linea.slice(igual + 1) : linea;
+    const separado = /\d\s+\d/u.test(expresion);
+    if (separado && clasificar(linea, contexto).tipo !== "ignorar" &&
+        (reglas.some(([, , patron]) => patron.test(n)) || /\b(?:total|liquido)\b|\$|\bclp\b/i.test(n))) {
+      const nombre = linea.split(/\d[\d.,]*\s+\d/u)[0].replace(prefijoLista, "").replace(/[\s:=$]+$/, "");
+      return { pagina, texto: linea, nombre: nombre || "Importe por identificar",
+        tipo: "revisar", monto: null, motivo: "gruposNumericos" };
+    }
     if (!tokens.length) {
       if (/\$/.test(linea) && reglas.some(([, , patron]) => patron.test(n))) {
         return { pagina, texto: linea, nombre: linea.replace(prefijoLista, "").split("$")[0].trim(), monto: null, tipo: "revisar" };
@@ -145,12 +156,17 @@ const ExtractorFiniquito = (() => {
             }
           }
         }
-        if (i + 1 < limpias.length && importeSolo.test(limpias[i + 1]) && !importes(linea).length &&
+        const siguiente = limpias[i + 1] ?? "";
+        const montoSeparado = /\d\s+\d/u.test(siguiente) && importeSolo.test(siguiente.replace(/(\d)\s+(?=\d)/gu, "$1"));
+        if ((importeSolo.test(siguiente) || montoSeparado) && !importes(linea).length &&
             clasificar(linea, contexto).tipo !== "revisar") {
           linea += " " + limpias[++i];
         }
         const fila = interpretar(linea, indice + 1, contexto);
         if (!fila) continue;
+        if (fila.motivo === "gruposNumericos") {
+          avisos.push(`Página ${indice + 1}: hay cifras separadas por espacios. Comprueba si son miles o columnas distintas y transcribe el importe.`);
+        }
         if (i !== inicio) fila.texto = limpias.slice(inicio, i + 1).join(" · ");
         if (["haber", "descuento"].includes(fila.tipo)) {
           const llave = normalizar(linea).replace(/\s+/g, " ");

@@ -3,6 +3,7 @@
 build/
 # Local study artifacts, private hypotheses and individual reviews
 /output/
+/tmp/pdfs/
 *.olean
 *.ilean
 *.trace

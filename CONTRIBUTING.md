@@ -1,6 +1,10 @@
 # Guía de Contribución (`ley-chilena-lean`)
 
-¡Gracias por tu interés en contribuir a la formalización de la legislación chilena en Lean 4!
+## Prueba el taller sin programar
+
+Abre [el taller 0.4](web/abierto/index.html) desde la carpeta descomprimida. Si encuentras una diferencia, envía un [contraejemplo ficticio](.github/ISSUE_TEMPLATE/contraejemplo-sintetico.yml) desde **Issues → New issue**. Indica los pasos, el resultado que viste y el que esperabas. Las fechas y los montos deben ser inventados. Omite nombres, RUT, folios, PDF, capturas e informes privados.
+
+Si cuestionas una premisa, ayuda indicar el artículo, la fecha, la fuente pública y dos casos que la distingan de tu interpretación. La prueba breve es `python -X utf8 scripts/v04/verificar.py`. La [guía](docs/investigacion/v4/README.md) explica cómo reproducir el experimento completo. Una corrección debe conservar la evidencia histórica, incluir una regresión y documentar los resultados nuevos por separado.
 
 > **¿Eres abogado/a, juez/a, académico/a o estudiante de Derecho y no programas en Lean 4?**
 > Puedes contribuir directamente sin escribir una sola línea de Lean usando nuestros formularios de *Issues* y la [Guía para Juristas (`docs/guia-juristas.md`)](docs/guia-juristas.md).

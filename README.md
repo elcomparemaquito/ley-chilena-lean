@@ -2,7 +2,22 @@
 
 **Versión de investigación.** Este repositorio combina reglas ejecutables en Lean 4, un catálogo de textos y herramientas de revisión en JavaScript. Cada demostración depende de la regla implementada y sus supuestos. Está pendiente una validación jurídica independiente.
 
-[Probar el finiquito](web/revisor-finiquito.html) · [Abrir el laboratorio](web/estudio.html) · [Ver la guía 0.3.1](docs/investigacion/v3_1/README.md)
+## Empieza aquí · Edición abierta de investigación 0.4
+
+**¿Puede coincidir el líquido de un finiquito aunque haya dos diferencias?** Descarga y descomprime el código. Abre [el taller](web/abierto/index.html) en el navegador, sin instalar programas. Prueba a cambiar el descuento de $10.000 a $30.000. Después pulsa **Leer PDF ficticio**. Verás la lectura original y podrás corregir la cifra que el lector dejó pendiente. El ejemplo se procesa en tu equipo y no pide documentos personales.
+
+[Siete ejercicios de otras preguntas](web/estudio.html) · [Guía de reproducción](docs/investigacion/v4/README.md) · [Informe técnico](docs/investigacion/v4/informe.md) · [Resultados y ejemplos de fallos](docs/investigacion/v4/resultados.json) · [Huellas de los ZIP](docs/investigacion/v4/ejecucion.md) · [Cómo contribuir](CONTRIBUTING.md)
+
+En Lean se [demuestra](docs/investigacion/v4/Historias.lean) qué historias son posibles después del vencimiento para un acto y datos ya clasificados. Los experimentos informan por separado sobre 104.000 expedientes generados, 100 cambios dirigidos y 1.000 PDF sintéticos. El programa retuvo 950 de 5.000 cifras para revisión. Estas mediciones no evalúan la corrección jurídica de las premisas.
+
+Para compartir el taller y el código de investigación, ejecuta desde la raíz con Python 3.11 y Node.js 22. La segunda línea requiere además Lean mediante elan.
+
+```sh
+python -X utf8 scripts/v04/empacar.py
+python -X utf8 scripts/v04/verificar.py
+```
+
+En `output/edicion-0.4/` quedan **laboratorio.zip** para uso educativo y **metodos.zip** para crear una copia de código con licencia MIT, instrucciones, pruebas y avisos de terceros. Usa esos paquetes para compartir. Los ejemplos documentales de desarrollo, el historial y los estudios privados quedan fuera. El [piloto de importación](web/revisor-finiquito.html) se conserva por separado. La copia educativa solo trabaja con un PDF generado y montos ficticios.
 
 **Chilean Law in Lean 4** is a research library for formal legal reasoning, statutory calculations and evidence available by a review date. Its offline demonstrator covers seven questions. The [paper](docs/investigacion/v3/paper.md) and [administrative supplement](docs/investigacion/v3_1/README.md) identify unreviewed legal premises and tested properties. Independent assessment is pending.
 

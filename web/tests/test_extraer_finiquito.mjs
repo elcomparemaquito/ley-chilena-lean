@@ -108,6 +108,34 @@ test("una línea de pago repetida o líquidos incompatibles nunca se suman autom
   assert.equal(extraer([["Bonos $ 10.000", "Total $ 9.000"]]).filas.at(-1).tipo, "revisar");
 });
 
+test("los millares con espacios no producen importes truncados ni totales falsamente concordantes", () => {
+  for (const sep of [" ", "\u00a0", "\u202f", "   ", "\t"]) {
+    for (const monto of ["353 257", "$ 35 7", "1 000 000", "CLP 1 200", "1 234 567", "12 34"]) {
+      const importe = monto.replaceAll(" ", sep);
+      const { filas, avisos } = extraer([["Feriado proporcional " + importe, "Total líquido a pagar " + importe]]);
+      assert.equal(filas.length, 2);
+      assert.ok(filas.every(f => f.tipo === "revisar" && f.monto === null && !f.destino));
+      assert.match(avisos.join(" "), /columnas/);
+    }
+  }
+});
+
+test("una base separada no invalida un producto explícito y el total fragmentado sí requiere revisión", () => {
+  const { filas } = extraer([["Feriado proporcional 5 días × 12 500 = $62.500", "Total a pagar = $ 62 500"]]);
+  assert.deepEqual(importados(filas), [["haber", "feriado", 62500]]);
+  assert.equal(filas.at(-1).tipo, "revisar");
+});
+
+test("una celda inferior fragmentada mantiene referencia y exige transcripción", () => {
+  for (const lineas of [["Feriado proporcional", "353 257"], ["Feriado proporcional 353 257 ="]]) {
+    const {filas} = extraer([lineas]);
+    assert.equal(filas.length, 1);
+    assert.equal(filas[0].motivo, "gruposNumericos");
+    assert.equal(filas[0].monto, null);
+    assert.match(filas[0].texto, /Feriado proporcional.*353 257/);
+  }
+});
+
 test("identificadores y fechas por sí solos no producen una partida", () => {
   const { filas, avisos } = extraer([["RUT 12.345.678-9", "30/04/2025", "Fecha de ingreso 01.05.2024", "Fecha 30 de abril de 2025"]]);
   assert.deepEqual(filas, []);

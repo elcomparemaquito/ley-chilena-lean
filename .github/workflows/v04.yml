@@ -1,0 +1,46 @@
+name: Taller e investigación 0.4
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: leanprover/lean-action@v1
+      - run: python -X utf8 scripts/v04/verificar.py
+      - run: python -m pip install -r scripts/v04/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python -X utf8 scripts/v04/test_demo.py
+  reproducir:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: leanprover/lean-action@v1
+      - run: ./scripts/catala_local.ps1
+        shell: pwsh
+      - run: python -m pip install -r scripts/v04/requirements.txt
+      - run: python -X utf8 scripts/v04/verificar.py --completo --channel msedge
+      - run: python -X utf8 scripts/v04/empacar.py --comparar
+      - run: python -X utf8 scripts/v04/test_demo.py --channel msedge --zip output/edicion-0.4/laboratorio.zip --informes

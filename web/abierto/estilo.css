@@ -1,0 +1,61 @@
+*{box-sizing:border-box}
+:root{--tinta:#123339;--verde:#126453;--gris:#476168;--borde:#d1dbd6;--claro:#f7f7f1;--ocre:#8a410e}
+body{margin:0;background:var(--claro);color:var(--tinta);font:16px/1.5 system-ui,sans-serif}
+.ancho{width:min(1120px,92%);margin:auto}
+.barra,.botones,nav,.explorar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+header{background:#102f36;color:white}
+header .barra{min-height:72px;padding-block:12px}
+.marca{font:23px Georgia,serif}
+.marca b{color:#ffcf86;font:30px Georgia;margin-right:8px}
+header span,footer,.ayuda{font-size:14px}
+header span{color:#cbe5df}
+h1,h2,p{margin:0}
+h1,h2{font:normal clamp(27px,3vw,33px)/1.1 Georgia,serif;letter-spacing:-.02em}
+h1{font-size:clamp(40px,5.4vw,67px);line-height:1.04}
+.tipo{font-size:12px;color:var(--verde);text-transform:uppercase;letter-spacing:.14em;font-weight:750;margin-bottom:10px}
+.portada{display:grid;grid-template-columns:2.2fr 1fr;gap:32px;align-items:end;padding:40px 0 34px}
+.intro{color:var(--gris);margin-top:15px;max-width:65ch;font-size:17px}
+aside{padding:8px 0 8px 20px;border-left:3px solid #ce853a;font-size:15px}
+aside p,details p,.metodo p,.explorar p:not(.tipo){color:var(--gris);margin-top:6px}
+button,input,.principal{font:inherit;min-height:44px;color:inherit;background:white;padding:8px 12px;border:1px solid #95ada6;border-radius:8px;max-width:100%;min-width:0}
+button,.principal,summary{cursor:pointer;font-weight:650;font-size:14px}
+.botones{gap:8px}
+#lectura{background:#e6f1ea;padding:16px 22px;margin-top:18px;border-left:3px solid var(--verde);font-size:15px}
+#estadoPdf{font-weight:700}
+#lectura details{min-width:0;padding:10px 0 0}
+#lectura pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+#lectura a{padding-top:8px}
+button:hover{background:#e9f2ed}
+:focus-visible{outline:3px solid #ce8225;outline-offset:3px}
+.panel{display:grid;grid-template-columns:1.75fr 1fr;gap:20px;align-items:start;margin-top:18px}
+.partidas,#resultado{background:white;border:1px solid var(--borde);border-radius:16px;padding:6px 24px 22px;min-width:0}
+.fila,.final{display:grid;align-items:center;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr)) minmax(0,.86fr);gap:10px;padding:17px 0;border-bottom:1px solid var(--borde)}
+.fila label,.final{font-size:13px;font-weight:600}
+.fila strong{font-weight:650;line-height:1.3}
+.fila label,.fila strong,.fila output{min-width:0}
+.fila small,.fila label{display:block;color:var(--gris)}
+.fila input,.final input{display:block;margin-top:4px;font-size:17px;width:100%;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.fila output{text-align:right;font-size:15px;font-weight:680;color:var(--verde);overflow-wrap:anywhere}
+.fila output small{font-weight:500}
+.fila output[data-cambio="si"]{color:var(--ocre)}
+input[aria-invalid=true]{border-color:#aa421c;background:#fdf0e5}
+.final{grid-template-columns:1.7fr 1fr;padding:14px 0;border:none;font-size:15px}
+.ayuda{color:var(--gris)}
+#resultado{padding:26px;background:#103b3b;color:white;overflow-wrap:anywhere}
+#resultado .tipo{color:#afe6d1}
+#resultado[data-revisar="si"]{background:#533b25}
+#sumas{border-top:1px solid #ffffff4d;margin:18px 0}
+#sumas p{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;font-size:15px;padding:11px 0;border-bottom:1px solid #ffffff4d}
+#sumas b{font-variant-numeric:tabular-nums}
+#orientacion{font-size:15px}
+details,.metodo{padding-block:24px}
+details p,.metodo p{max-width:85ch}
+.explorar{border-block:1px solid var(--borde);padding:26px 0}
+.explorar div{max-width:65ch}
+a,summary{color:var(--verde);font-weight:650;text-underline-offset:4px}
+.principal{background:var(--verde);color:#fff;padding:12px 20px;text-decoration:none}
+.principal:hover{background:#0b473d}
+nav{margin-block:16px;justify-content:flex-start}
+footer.barra{border-top:1px solid var(--borde);padding:20px 0 32px;color:var(--gris)}
+@media(max-width:930px){.panel{grid-template-columns:1fr}.portada{grid-template-columns:1fr;gap:16px}aside{padding-left:12px}}
+@media(max-width:630px){.portada{padding:24px 0}.partidas,#resultado{padding:12px 15px}.fila{grid-template-columns:repeat(2,minmax(0,1fr))}.fila strong{grid-column:1;grid-row:1}.fila output{grid-row:1;grid-column:2}.final{grid-template-columns:1fr 1fr}.fila input,.final input{padding-inline:7px}.botones{justify-content:flex-start}.botones button{font-size:13px;padding:7px}.marca{font-size:20px}}

@@ -1,0 +1,2579 @@
+{
+  "catala": {
+    "internas": 13,
+    "laboral": 6,
+    "tributario": 30,
+    "version": "1.3.2"
+  },
+  "completo": true,
+  "historias": {
+    "minimo": null,
+    "series": [
+      {
+        "casos": 1600,
+        "discrepancias": 0,
+        "estados": {
+          "acreditado": 200,
+          "conflicto": 1100,
+          "excluido": 200,
+          "insuficiente": 100
+        },
+        "pregunta": "ADM-59"
+      },
+      {
+        "casos": 102400,
+        "discrepancias": 0,
+        "estados": {
+          "acreditado": 1600,
+          "conflicto": 92400,
+          "excluido": 6400,
+          "insuficiente": 2000
+        },
+        "pregunta": "LAB-177"
+      }
+    ]
+  },
+  "huellas": {
+    "LeyChilena.lean": "5ce96c87fef91af0f44b1c07886404bf9918c4a852ca03f9872e9eea66dd50d5",
+    "LeyChilena/Analisis/AuditoriaCompleta.lean": "6739ba7a440b333abf3a82c630fd8c6e8facfc816f00ca3a6987e9f5b8ca04d6",
+    "LeyChilena/Analisis/CasosPracticos.lean": "4da32ac8fef35f5740e34458235263cceab034516e0f42fdf045c57d73b5d893",
+    "LeyChilena/Analisis/Discordancias.lean": "0e671d783324f4e1a66fbbf2ac3e67fdbe2e5ba516169f68167932d5af15ca8b",
+    "LeyChilena/Analisis/Expediente.lean": "4faebe566426559c1c21fe4af327e6b0c45c90c076ac90a87b68027eee13fef9",
+    "LeyChilena/Analisis/NuevasDiscordancias.lean": "f2bc1e122755a108c47b518ce5a966bd6547419539ce17a78d0418a8b84a54fd",
+    "LeyChilena/Analisis/PruebasCalendario.lean": "faea2d7352e0d33b754a48fc2731110b7b8d74c78d55ecf3118f4549982f6129",
+    "LeyChilena/Analisis/PruebasCiegas.lean": "49136c9172e717a6a65e9f689a943eab966d4e93f41b72a223cd7f884164d026",
+    "LeyChilena/Analisis/Temporalidad.lean": "cabdf8a437669268e5572cc90c831fabd17b77bbffd6c8c4d70e02ffb6e72cde",
+    "LeyChilena/Catalogo.lean": "c1ad49d8fe2bedcec3468c26dd388a6ff3f4a86a05e512efccb9ad978c85857d",
+    "LeyChilena/Codigos/COT_Completo.lean": "795c051ed19fefedd899a129730433502892445b8e175312ad4ee713d9f035d0",
+    "LeyChilena/Codigos/CPC_Completo.lean": "a00fab527cb20b6e094a487e7726b87522f5bd916bf923152f1fa800f93a2309",
+    "LeyChilena/Codigos/CPP_Completo.lean": "944bbb7a0235fdf61e4421b704aa297d2e688df08e430c79c45132d55613ec96",
+    "LeyChilena/Codigos/CodigoAeronautico_Completo.lean": "487e0636cc0175399c868e9b9e7c33cdfd3688e4ad0242875b9a360a6903472e",
+    "LeyChilena/Codigos/CodigoAguas_Completo.lean": "d21251c8504cdd40a8f26bf5879103d0a3d8099de06a0466cdad0d9667e66a25",
+    "LeyChilena/Codigos/CodigoCivil.lean": "28a34c0c4d68178ae7bebf15fe0b19e4d20d06fae8eb83ef4ef4cbb19e4555b2",
+    "LeyChilena/Codigos/CodigoCivil_Completo.lean": "8515baa4c674fc8b123279e59bd1077898df1a6f8c9b5c7612c6ea3b6e551e9d",
+    "LeyChilena/Codigos/CodigoComercio.lean": "108953e186a88e4c707c601047aba18c0ca2fee091219f4ca5576aa19d8314c5",
+    "LeyChilena/Codigos/CodigoComercio_Completo.lean": "81f2665416bdcfa1d0d12cbd6dbbcafb129a63de5e61e44ad50bbcfb9cccbfb6",
+    "LeyChilena/Codigos/CodigoJusticiaMilitar_Completo.lean": "0db4c5265db97486cb8402b6ec13227f5518e381e5cda2c278d8daa765f07d30",
+    "LeyChilena/Codigos/CodigoMineria_Completo.lean": "f798c5880741727d1629c41ead16705cce4d1d6447dc49ecf7b315f469bcbb42",
+    "LeyChilena/Codigos/CodigoOrganicoTribunales.lean": "a60bfdcc82e78490a90efe94581b85eceb0d66911a505f7142026b2cb9e91aee",
+    "LeyChilena/Codigos/CodigoPenal.lean": "0f85fac3169283da7bd3ec302a6b09b95e9c0b3e93060ffc7a5b865154208281",
+    "LeyChilena/Codigos/CodigoPenal_Completo.lean": "3cb53548a931a448214ff3efd8d920cf2c6851c87ab1e587cf1702767b5fdcfc",
+    "LeyChilena/Codigos/CodigoProcedimientoCivil.lean": "dc1009a0780298af4d742d0ceaa3a9a73db10ef1d2c18c9047c2bdf609ad6ec3",
+    "LeyChilena/Codigos/CodigoProcedimientoPenal_Completo.lean": "944b55366597d51a04bc6a7b50ddcff95f05a3776ca8188f945e414f5c7cd62d",
+    "LeyChilena/Codigos/CodigoProcesalPenal.lean": "7e952ad684e918185171fbdf2acd5d3ddc1834e73aee26acf27dd0d71915d592",
+    "LeyChilena/Codigos/CodigoSanitario_Completo.lean": "430463c08cddc6be64b240ed2589978d8a98aba8a520b3ef6fab65e61031b1c1",
+    "LeyChilena/Codigos/CodigoTrabajo.lean": "4bfe86a8f42f37eae49db439c2b216abf26e0007b78b70f7775dcd5b562ad524",
+    "LeyChilena/Codigos/CodigoTrabajoFiniquito.lean": "e1f67bb71bf5a9774bca70ce64d7dc3df78712ec5b052cf1d144ab511d023eda",
+    "LeyChilena/Codigos/CodigoTrabajo_Completo.lean": "43073e7967aa1147f0be592dbd513c2792cbff60f0ffd6aef238c1af06bf88c7",
+    "LeyChilena/Codigos/CodigoTributario.lean": "912fda25ffe186091636cf03a2a53813608e146fb38cd9149e3c9c1f5e3ba4dd",
+    "LeyChilena/Codigos/CodigoTributario_Completo.lean": "df293f25a04c15ce1df2f387826eb5a88c8de6a36f15ea6ba99bfd41e5785322",
+    "LeyChilena/Codigos/Cotejo.lean": "40cad247512632569e5b7ea60d036062fb57968fab11a546e82790b82f934838",
+    "LeyChilena/Codigos/Plazo177.lean": "f01f37dd608cbd2d2b6dfafcee2314d63e9f85474bc383c9788fb65fe07337e1",
+    "LeyChilena/Codigos/Premisa168.lean": "09248d3ee8373d2669aedce4552f5f2f04d94bdf171852de6b42f1c645e16663",
+    "LeyChilena/Codigos/ReposicionTributaria.lean": "b43d071be59cc997ac2966a4afb24cecdad49f9c389dbc9c2af971e53865aa80",
+    "LeyChilena/Constitucion/CPR.lean": "696778f9c9973c1955b29d474d9457e856939868f45042ec602a4e320dbdcaee",
+    "LeyChilena/Constitucion/CPR_Completa.lean": "8a5073d65361d897392d40942064ace6f2acfdeb4316c306ef0e4c4fe662fafc",
+    "LeyChilena/Kernel/Calendario.lean": "5f810182abf7675658c565771c6f8d93de05c55c13bf0ffc9ecb35897c214576",
+    "LeyChilena/Kernel/Evidencia.lean": "e9946cb50b4924a54efd0b5913f1948909cde3015cf834766c320c3b7702613f",
+    "LeyChilena/Kernel/FeriadosChileData.lean": "9f26fff94227d36f8069e5cd3ed88bd4a2877b04914cd7deeac3d20213d8fcaa",
+    "LeyChilena/Kernel/Jerarquia.lean": "56fdc0e2d9aa28d404bf82cb7dd4da436b7de85da2f9392ecd5313a216b543c9",
+    "LeyChilena/Kernel/Lint.lean": "1cff2f66cc4497559fc0027dafe45ee34b234dc0550b0ab17af9b38ecdc7708e",
+    "LeyChilena/Kernel/NormaCompleta.lean": "c2fb98a6978cb62bca08ef0b245d9a2a55565bba844938834b55f607ccb28db9",
+    "LeyChilena/Kernel/Reglas.lean": "d2cb1ef0c1e4e846e40da6d2b0dd274e9b7f9917b90d9385542df556981fe835",
+    "LeyChilena/Kernel/TiposBasicos.lean": "8d981904e9c4ef05dc42986c990ee41e3a9fb49d2ef9730ee4b2bf13ff1a22fa",
+    "LeyChilena/Kernel/Vigencia.lean": "da2ce10a99e14de49f9ed17d3ddd9633232810c8faff2ed43abdfa46b48ed9ca",
+    "LeyChilena/Leyes/DL824_LIR.lean": "6576556e1f57843d8f8344e49292d1c9b65d2320bc2394a2e564aeac60f855fe",
+    "LeyChilena/Leyes/DL825_IVA.lean": "508c3fdb2b20a7c25aa69b7db2e2d917f6c4cc8d07bcb0cc46d57ba095641420",
+    "LeyChilena/Leyes/Garantia.lean": "9b8072eaabaf287b4434c36b447322e5be8e82ffc84fc73989390375417233e6",
+    "LeyChilena/Leyes/Ley18092.lean": "3a208ce1e29b2bd719f7d567654c09982805abf6c593c9dea2883227b71fc04a",
+    "LeyChilena/Leyes/Ley18575.lean": "e86567644519e0cf9e2fe77cbc81781473e04f53129af4307749fb9fdbd32e45",
+    "LeyChilena/Leyes/Ley18575_Completa.lean": "c212af2624ff2e9b2cd2c353c1d0bbef10fa20752de0181da50e2b9b99c3d1b6",
+    "LeyChilena/Leyes/Ley19496.lean": "c49846a8506311fb130f2b407a641707f40a6f4a945c1760fccf699e2b677bcd",
+    "LeyChilena/Leyes/Ley19496_Completa.lean": "859f4a3e1bd00d73ab2155469d8d115cfcbfe99cc23acd08fd8660feb709d4ee",
+    "LeyChilena/Leyes/Ley19628_21719_Datos.lean": "72fb8853cbf809cf639f377b486e3b6ec462cc6ed3e6de57abf37c1f87a85bc3",
+    "LeyChilena/Leyes/Ley19880.lean": "60b73ad9ae0d019ff61a3155a91ab3365c640fbdff1e18f4fd5dde893be89e83",
+    "LeyChilena/Leyes/Ley19880_Completa.lean": "01af90be31b337d8be00dc21d74ecb1fa553c339d80fcc50b0cdb609ca230b4e",
+    "LeyChilena/Leyes/Ley19886_ComprasPublicas.lean": "31a22ed680db2e827a8b1b22d88d973200d47b2e78a40f3a1d7d24e139c4493b",
+    "LeyChilena/Leyes/Ley20285_Transparencia.lean": "32819ea0d6d9ab7b9e7029185d2cef73f98604108c13dfb340df425331df8d83",
+    "LeyChilena/Leyes/Ley20720_Insolvencia.lean": "078b8fca9afca8832ccb03b7588b764890d5e0d38a98ae85e35043decd17e187",
+    "LeyChilena/Leyes/Ley21325_Migracion.lean": "10a253a2e58b223233a3c9c95f6f15f73f67592f0a392bdebeb279761adcc481",
+    "LeyChilena/Leyes/Reposicion.lean": "db7cf4023444a1c9daf101759758d3c7bce6408ac97e6f7b4e78a03aa094820d",
+    "LeyChilena/LeyesCitadas.lean": "c7886e16a636f9c9d80458cffcf6acd22a71f0c6254881a74981856a52e66882",
+    "LeyChilena/LeyesCitadas/Ley_1023143.lean": "7c83edd0de93452ee4d2a4940e324f3e093dfd48d9a66db3359703aa9f31f8ab",
+    "LeyChilena/LeyesCitadas/Ley_1031486.lean": "d72df4725a66b103d16c676b8bb6485790ef41a3709850c43d4a22ead3d57ba6",
+    "LeyChilena/LeyesCitadas/Ley_1046533.lean": "981134a102feb0f80108eb86553d3e2ab6d2c17996403f37166385a2691b756e",
+    "LeyChilena/LeyesCitadas/Ley_1057087.lean": "93321760a8d64edf5124470ae784b5dfc2b3191babacba666bea32b20e47dc2b",
+    "LeyChilena/LeyesCitadas/Ley_1058072.lean": "69a49d8a6d36f414459ad282f8eeecd1da331cb3df25824cb923835cf46461f2",
+    "LeyChilena/LeyesCitadas/Ley_1060115.lean": "b58a1817103bd6a73d2d12d6bdc22e7346f53bc3ed3ab7859674205275758a85",
+    "LeyChilena/LeyesCitadas/Ley_1063104.lean": "37517b6d4bacf68a338fbbb2aae2b2007f1903fc1a25dc40234477c6502976d8",
+    "LeyChilena/LeyesCitadas/Ley_1075210.lean": "e4ab55741615b50541b7b601d7f8116ae1e538d772a0b4d4f9c534f7012ce1f3",
+    "LeyChilena/LeyesCitadas/Ley_1082114.lean": "b7eb5d3cad8c278482016b78947f277fc908a170fda85ab2d87bc93ae6cfb00f",
+    "LeyChilena/LeyesCitadas/Ley_1083613.lean": "31009104071b1cbdfd7ae41d649bf3f05d8eb2c4b64abb2d01a197f2bb0ce02c",
+    "LeyChilena/LeyesCitadas/Ley_1086062.lean": "819523a9727d1f238df0c2dcea2a3ea7414a7c27ffd061ba1695267d8f1bbe10",
+    "LeyChilena/LeyesCitadas/Ley_1124459.lean": "82ee827d01a0c6cb1312cd26b81725700df57f0e83d3f0c2758f86cafb32685d",
+    "LeyChilena/LeyesCitadas/Ley_1158549.lean": "83c40e5d5f24082ebbf983d656d3f66c3fa75a52cf1283c940ab991eabfc25bd",
+    "LeyChilena/LeyesCitadas/Ley_1177743.lean": "076e242f31e2e340cf4e411597352546e8fefc59da8c777e2b1a4017088da8cd",
+    "LeyChilena/LeyesCitadas/Ley_1186023.lean": "fc57ceb92770a8a1a8114a237140ea8f6eef9ae93287c7a75d52a8ea2ea1400a",
+    "LeyChilena/LeyesCitadas/Ley_1195119.lean": "8c4dd5857057a290d94aa7a04341411522b86efd63dbdc87f9e16a6f5448b573",
+    "LeyChilena/LeyesCitadas/Ley_135543.lean": "d6d1c04648fd7d1e163126e0aef7a0326f75e1b07813d9e80b6dfe16b45c03f4",
+    "LeyChilena/LeyesCitadas/Ley_140084.lean": "0e072c8e3b6fa27d464189379b96c0aa3971a47937151a7994e19a63d8b6381a",
+    "LeyChilena/LeyesCitadas/Ley_141599.lean": "047897c8ff59197b881a0ce222bc7bbde855a382176ff024b4659669f744b943",
+    "LeyChilena/LeyesCitadas/Ley_145437.lean": "4424878d435ba1f8b1f00b3ed06330bcdcafa086fff0cfbcb13c0229028bb472",
+    "LeyChilena/LeyesCitadas/Ley_146611.lean": "c170ae36e16202f52c7ee7d194618fd6a08418fed58ad860807610c59ea65420",
+    "LeyChilena/LeyesCitadas/Ley_149864.lean": "5648996db4def47c3515bd1f25ea98a7aee773d3dd620a65c0ef81d5e2771bfd",
+    "LeyChilena/LeyesCitadas/Ley_167168.lean": "54ae4c18b5b4b74ea5c0cbdac9feb8ee4edeb9cc1624a80209d2b23caa9c8efa",
+    "LeyChilena/LeyesCitadas/Ley_184979.lean": "a4f0a930619a40607073be8fc1d6caeaa8b9f46925e60954654447d14a3e4a52",
+    "LeyChilena/LeyesCitadas/Ley_186049.lean": "8070654aeb752548aafe73d6aa6a272401e274e5bc1dcbc18d8b0546daddaef4",
+    "LeyChilena/LeyesCitadas/Ley_188827.lean": "4124cd9ce93a9ac1265740c0f62e97003c41b7b4ef05b454405fe8a3e2369aa8",
+    "LeyChilena/LeyesCitadas/Ley_190282.lean": "07a500010815bb10a83ad6796c6e54ff47bdfa07fde3a2d57d3ff9630936644d",
+    "LeyChilena/LeyesCitadas/Ley_196640.lean": "eee4872a804b5b2ea8765f8839e121c7c0209146f42f403bfae88c88efede180",
+    "LeyChilena/LeyesCitadas/Ley_211480.lean": "c2708167bc29189c1f696b14e7664ca24331891c0b4eb8bbe9feda103a2bfd51",
+    "LeyChilena/LeyesCitadas/Ley_213004.lean": "a73f7ec26d9a0a594da700523107e3aff6d42ad23ebd919de1247a3fe41351bb",
+    "LeyChilena/LeyesCitadas/Ley_213283.lean": "80df439933626789d55ee2ba1358eaf85ab89563178fddb54ea583004660780c",
+    "LeyChilena/LeyesCitadas/Ley_214428.lean": "d38ea5a05c30bbf4f56cf9f022154e1484b0ab60d3e3506910e4305696de3df3",
+    "LeyChilena/LeyesCitadas/Ley_21878.lean": "b96e5084414314a8acff6dcf7829dec541c1fdf3fb2caf5c6da36ff5e082eb51",
+    "LeyChilena/LeyesCitadas/Ley_21904.lean": "78ff9299476951df37fd0b947012ff261cee112b5f5eda172e8a5db6f90acabb",
+    "LeyChilena/LeyesCitadas/Ley_21917.lean": "3e319fb266b764ca68c1aaaea24dd92e120e87e87b3ff57ba6ea0783debe7fed",
+    "LeyChilena/LeyesCitadas/Ley_22012.lean": "de8dcf96e4b3d3c474a17ebe1ec8c4da9b95faea45cca772250a1bda0c4045ce",
+    "LeyChilena/LeyesCitadas/Ley_22070.lean": "61ddd7d08fd5dd608d0cad7abf12e0cfa7b4edaa23bb01f2d6ed7700fbb4a87e",
+    "LeyChilena/LeyesCitadas/Ley_225128.lean": "5834ddd79e32631a8868d4e5837e51e8f5db84cc6b372202c0ff4754ddfbc91c",
+    "LeyChilena/LeyesCitadas/Ley_22656.lean": "f54b6ebcb7a338b12a290b0fa81869b3c77eddb7007f0df320bd8d3780298b71",
+    "LeyChilena/LeyesCitadas/Ley_230132.lean": "b8bb017b8c032a59a2b0f71d0142522e99c048c8caefbfc316de551ec93460ff",
+    "LeyChilena/LeyesCitadas/Ley_23351.lean": "521209ce4d0c39399d369d722b565b2e1b4ad50a70d79f8a81227e9829894258",
+    "LeyChilena/LeyesCitadas/Ley_23477.lean": "944ef98a565c131a3250c24a95325c8a2d5a0a3d7fe2672ab3f786757ba86e13",
+    "LeyChilena/LeyesCitadas/Ley_23548.lean": "2cab9abf777c64ccf5e06d9bb68572e0ad991551788361170f772309b0ee3bd0",
+    "LeyChilena/LeyesCitadas/Ley_235507.lean": "9d8d84a86482b9d88f39dc7e8e0c4177e3652ba08c5802802ddc0e3f82a303c8",
+    "LeyChilena/LeyesCitadas/Ley_24000.lean": "91b5424f5c61941dba5b54a621f37c336cca3bcc7bee31a7b426428e3257ae7f",
+    "LeyChilena/LeyesCitadas/Ley_24019.lean": "c96d15fc0ac8c9f58c143b7da2e5001472446888d50528802689bf24c317485a",
+    "LeyChilena/LeyesCitadas/Ley_241331.lean": "a8630acfd3f3462af72a1865ac4160b04065fee12753d7873f4e8da66b522b93",
+    "LeyChilena/LeyesCitadas/Ley_25411.lean": "31632223e169958f6e06524b0652d3ef1429472395eb1df095e5f545bcdcd631",
+    "LeyChilena/LeyesCitadas/Ley_264166.lean": "8e7df2c6598bb53a16bbe1a8c82420972b5e8eac8462787a7ccba793eba91171",
+    "LeyChilena/LeyesCitadas/Ley_272829.lean": "cfc5f0dbb2df042bdd98619151bdbdef131b99ea7f76cc55ea77c977f2c37e6e",
+    "LeyChilena/LeyesCitadas/Ley_276363.lean": "6629a4d46390afa071459c37186f59aed4ebf5db6b36790eda84bae5df6ac807",
+    "LeyChilena/LeyesCitadas/Ley_27977.lean": "b79576bd3ba9a5f1697d43583118eeb08825b673493b6f1b8d35159242d3a2a2",
+    "LeyChilena/LeyesCitadas/Ley_28061.lean": "7d1f0f1fd29c7e4eaae418678e01ae3883392c63650b90d226bbd9c90a71431f",
+    "LeyChilena/LeyesCitadas/Ley_28353.lean": "b50e9198520ae0dba0eacc4780d114f3dbc11f53e043d6178838fef15f7e08e6",
+    "LeyChilena/LeyesCitadas/Ley_28367.lean": "7b91540b25f7d1ca468c97d34502f3113ffd64ccee390eb425c38264fe8dae9f",
+    "LeyChilena/LeyesCitadas/Ley_28581.lean": "f135014e8160b7b9525e6df2d5af0cd32d520fca29f9ee17e67dafb9cdabf3c1",
+    "LeyChilena/LeyesCitadas/Ley_286151.lean": "dc6fe1e8dff39a7cfe5760e63324e10add6b19f029c57a3e2872bfd8a99fe3e6",
+    "LeyChilena/LeyesCitadas/Ley_28650.lean": "f8881db5b79e043e4c2d5b90024e49a6ac2958563d758ef3ce51b5a4b960561d",
+    "LeyChilena/LeyesCitadas/Ley_28849.lean": "36812461b82eab2f79ea760c6894d813b3cea3658067bf5d967387d2c1beae19",
+    "LeyChilena/LeyesCitadas/Ley_28919.lean": "70eead87790fdb33c2d232d96f1c3fc2fd84fbf87f3623c3210c5cd1b178b315",
+    "LeyChilena/LeyesCitadas/Ley_28933.lean": "fcf1149aa18cf9b4de1eb2fb34d538f180a96104e320b81fe63cfccc3db2b2c9",
+    "LeyChilena/LeyesCitadas/Ley_29425.lean": "e43613ddd4c6e7b4c0e8e6807572d690681c84cd7050b18babc14693448116e0",
+    "LeyChilena/LeyesCitadas/Ley_29429.lean": "86823e58211eaf809dbfe802881ad05bf33dac33009fd2c960ff0ef801eecc14",
+    "LeyChilena/LeyesCitadas/Ley_29438.lean": "31c4fc35ce4fe5cee611816162869daa175c878a302628aaa2b648f2c3c9aeb3",
+    "LeyChilena/LeyesCitadas/Ley_29472.lean": "52e05b76b38b8bd2465ad77e3da92225c35a2243118805fa719dc2a37edc2d10",
+    "LeyChilena/LeyesCitadas/Ley_29473.lean": "800d6e6755e2bb511ac3439b0f0c217f4424e343cd193f34bc48f50ef7d06e81",
+    "LeyChilena/LeyesCitadas/Ley_29517.lean": "7824ac6b876a92e7b4984e666f88577ff7bd0f0b5744a16613aa24de6ad923ff",
+    "LeyChilena/LeyesCitadas/Ley_29544.lean": "b2caa93bb8fe1c83d97f0c18016b0c983913d140e5212dd3df99c4c6fe4f61d9",
+    "LeyChilena/LeyesCitadas/Ley_29636.lean": "84e6be3761c2769dbeabe89686e4022ecfc00f890dc07e5ab5ef071b76445447",
+    "LeyChilena/LeyesCitadas/Ley_29643.lean": "c43c2bc5521722ad062b9a3e6b913cc6ff29e1a414b1e5c2ff20264939512f46",
+    "LeyChilena/LeyesCitadas/Ley_29951.lean": "4376f66e06dfcab61220f6167f0c2ed68900240f850334fa7705d096f7ed070e",
+    "LeyChilena/LeyesCitadas/Ley_29967.lean": "8b6979aed73228d681c8a949587a6755cc78abd98d5c7ab10995493dd0f08c8d",
+    "LeyChilena/LeyesCitadas/Ley_29994.lean": "392a3e3138ef0956bfcd3660d90614f3a03c3f955fa5c7f462b66dd672bace00",
+    "LeyChilena/LeyesCitadas/Ley_30082.lean": "8801c4e00fc6021d1c6071cf6bd30ec35c605f26a832a9450055408c7fcb27fc",
+    "LeyChilena/LeyesCitadas/Ley_30210.lean": "90df0e914f6463cc65fd67150ef80114fafd1295bedd9e19642f5f941bddbf44",
+    "LeyChilena/LeyesCitadas/Ley_30328.lean": "d09b931f366fc1d4c166dfc95227de15a56c63f0015c11972039b98a8c0b3c2d",
+    "LeyChilena/LeyesCitadas/Ley_30406.lean": "213915f57a06b7721ce3b09f5575593e30aedadd93e2ac74da9751e970b8de85",
+    "LeyChilena/LeyesCitadas/Ley_30422.lean": "4e462d842527b8918b08fd22e1a81649da0d632746d0524e598126157eadc0e2",
+    "LeyChilena/LeyesCitadas/Ley_30464.lean": "cf5a7885950ea266eea28bc1d3d414ac2227936659eb5a530878f565ef764b04",
+    "LeyChilena/LeyesCitadas/Ley_30662.lean": "eda1c95b86d77b554ed0423cb63a5ac0bc7127d899a244f0ffab5d2f40030629",
+    "LeyChilena/LeyesCitadas/Ley_30733.lean": "05bb62599f82ac817769ed3ce77661f6d4c7ea5a04532744f36423073076cf55",
+    "LeyChilena/LeyesCitadas/Ley_30839.lean": "b6085f81258dee5078321eb0cfac926372686f2f651d3a6788e30534c8c6e397",
+    "LeyChilena/LeyesCitadas/Ley_61438.lean": "b3ee9a3a439b88d40a474192c4f252187a9dc7ffbf9dd5cdcfeae73f0e4a2878",
+    "LeyChilena/LeyesCitadas/Ley_6368.lean": "913e3151760593e306418048f641ad845be3de2b38599e1740f19852aca73521",
+    "LeyChilena/LeyesCitadas/Ley_6369.lean": "db8b132bc8c9c87300cf759e6088f8fa5ffa63350ef45c63b85f14bb94c805bf",
+    "LeyChilena/LeyesCitadas/Ley_70549.lean": "5ce2e0b33a2d4d0e968de6deaf16db1ebc645ca180c2f428a9eafa0915e5d45d",
+    "LeyChilena/LeyesCitadas/Ley_76201.lean": "49124b2733772e63b2f6b4872b42635c8e287a9c23472796af5e12bac30c7931",
+    "LeyChilena/LeyesCitadas/Ley_76630.lean": "fe32db26efc3695c2a420f8660c58db4dfdb63b7680873ab82f9c9f7ace19218",
+    "LeyChilena/LeyesCitadas/Ley_76752.lean": "de19b640eeee3537b45ed3299eaa84d990754635e1a5143cef3a9cb5fcf374b4",
+    "LeyChilena/LeyesCitadas/Ley_81905.lean": "609d4a77699d234d909af37bdab471ead92d94a663db37760bff63ba0841616d",
+    "LeyChilena/LintBoletines/AstIndicacion.lean": "7cdcd38e38fb79453b878a250352788d6b12a47fb7132b9a612677b92de20855",
+    "LeyChilena/LintBoletines/CasosBoletines.lean": "7a813c004669412a0d259d293b084901e0a2ce6e0052a49f9386ebd27d261f02",
+    "LeyChilena/LintBoletines/SimuladorBoletin.lean": "e707d11d30f7aad43f9fd29163efe35daea7e6c315260a044794176f61dc33a2",
+    "LeyChilena/Shards/Shard_000.lean": "1d50a9b9ebad3a0265c71278daab6fa212473e1206758e827d8bb12a3e3dcb51",
+    "LeyChilena/Shards/Shard_001.lean": "8036faa847adda7a3767996ac6322e1c6b200ca516c717105d9bd4a5df6de997",
+    "Main.lean": "e1e2e83e706fd24fb7b5049dc123cbb261c09d63f30ead29da17a31c1a52e3b7",
+    "catala/codigo_trabajo_finiquito.catala_en": "43073cf2d29e50c5219f28f77be2dbb3a19fa3baee45bc08e2d5c955d7f3a644",
+    "catala/dl824_art52_igc.catala_en": "a3090e23dbed6d333123db1d29bcf67cc05984e7bb646ff5f6a60450a080ab3e",
+    "catala/plazos_chilenos.catala_en": "76f950ad80f66cdf3a1b336122412e9eb29579b135b9208056597e75370abfd2",
+    "docs/investigacion/v4/Historias.lean": "cdf3d7e0872515b672b7d3bb0245aff1f1e1eaad5a7ccb4cdf21ad58e0c2fd71",
+    "lakefile.toml": "6d537f86c4c3c5fefb50f801b981bea4bc8f4e8ff55d5d4298dcc1c0e8ada4e0",
+    "lean-toolchain": "6faf6530819a0bc6d6092a2d9b974ea8e8adfec955d0e51e02e1f82734264d14",
+    "scripts/test_catala.py": "b595e127f2f6e6126b6ab59a9ee5dd8642916892fdc034307d190a4fdfb1ca54",
+    "scripts/test_expediente.py": "ace3242323dd30234404917799d1c1336fc09ae17ee3a4a955298c2a40fb8836",
+    "scripts/test_premisa168.py": "05da3757e58a130739afda5e47e3e962f214f85b01d87d743439b1650249215e",
+    "scripts/v04/documentos.py": "cb0003805d8c7d96a6acdf7e4be73fd057426bc1205f1928504dddb9d84a900e",
+    "scripts/v04/historias.py": "e54402718f7d4635053fd83ca67ff1e17e143c7a352594a589972127818b0fbd",
+    "scripts/v04/mutaciones.py": "81b3c07811c8d8d0cb4b210fdce3b960423ca8400b492ecadea087272b396442",
+    "scripts/v04/requirements.txt": "d46a151d74ac8035381c7a47fb29ac57caf5a927e672aa0d56dbb9862ed8dad4",
+    "scripts/v04/separadores.mjs": "bc6399120cc79e09e5b08acd55e39dd5a61e32897da80354c30754b69bc4e882",
+    "scripts/v04/verificar.py": "b1b99c452179f360d4c24bce7e52dc78c316061e9e597c8be11c3563093b7257",
+    "web/engine/calculadoras.js": "c7f851eea988a46bd7a5c1bf421036e4ffe10cbf9b65c4c0a7b0e67d931abf65",
+    "web/engine/escala52.js": "dbef4fa40d749e42a063186d3f1dddf19de4aaf71e3316eadd39e5f3e53e5ab2",
+    "web/engine/expediente.js": "6ca358785d99f71418bb7ad7888464e8f02944d71626db27cc7ba44dd48e4bfc",
+    "web/engine/extraer-finiquito.js": "7eb4dddb0397a661a82264fd63c37049aaef3b13d9008b79bc7ec3401321459a",
+    "web/engine/feriados177.js": "f361db29a592b4658ddd1df5c3d375bf5003cb93682a591cc1c42aaae817ca8a",
+    "web/engine/lector-pdf.js": "682724e219fd88b95a87f9dedc431c4e2695a709401690bce91073e11085f3cc",
+    "web/engine/recargo168.js": "6a7207ce4cfa034937b3ed3b6cb70e2f6ae02905ba52071da8a135fe021a812f",
+    "web/tests/lector-sintetico.html": "3274dea0c12c3303a25f34c86c90a1e6c38aeb147f90eb0c7e2865d639e05212",
+    "web/tests/test_extraer_finiquito.mjs": "474f958043587bbc7df0c349d7f05fefd0a59f538db489e4a83f76715e9fa2ec",
+    "web/vendor/finiquitos/ocr.js": "96c7a884b98f05fa0be9897bcf62b537cfdf023b17d07e5f84570db28f6ff027",
+    "web/vendor/finiquitos/pdf.js": "36bffbc64165879e9e6b7f01663a50e9c9fbc063d810d13ecb16045c2c309a9d"
+  },
+  "mutaciones": [
+    {
+      "antes": "dia ≤ vence",
+      "despues": "dia < vence",
+      "detectada": true,
+      "entrada": "2 2 (.consta 2)",
+      "modificada": "LeyChilena.Kernel.PruebaTemporal.Valor.abierto",
+      "motor": "Lean",
+      "original": "LeyChilena.Kernel.PruebaTemporal.Valor.si",
+      "regla": "evaluar"
+    },
+    {
+      "antes": "dia ≤ corte then si",
+      "despues": "dia < corte then si",
+      "detectada": true,
+      "entrada": "2 1 (.consta 1)",
+      "modificada": "LeyChilena.Kernel.PruebaTemporal.Valor.abierto",
+      "motor": "Lean",
+      "original": "LeyChilena.Kernel.PruebaTemporal.Valor.si",
+      "regla": "evaluar"
+    },
+    {
+      "antes": "vence < corte",
+      "despues": "vence ≤ corte",
+      "detectada": true,
+      "entrada": "2 2 (.sinActoHasta 2)",
+      "modificada": "LeyChilena.Kernel.PruebaTemporal.Valor.no",
+      "motor": "Lean",
+      "original": "LeyChilena.Kernel.PruebaTemporal.Valor.abierto",
+      "regla": "evaluar"
+    },
+    {
+      "antes": "vence ≤ dia",
+      "despues": "vence < dia",
+      "detectada": true,
+      "entrada": "2 3 (.sinActoHasta 2)",
+      "modificada": "LeyChilena.Kernel.PruebaTemporal.Valor.abierto",
+      "motor": "Lean",
+      "original": "LeyChilena.Kernel.PruebaTemporal.Valor.no",
+      "regla": "evaluar"
+    },
+    {
+      "antes": "dia ≤ corte then no",
+      "despues": "dia < corte then no",
+      "detectada": true,
+      "entrada": "2 3 (.sinActoHasta 3)",
+      "modificada": "LeyChilena.Kernel.PruebaTemporal.Valor.abierto",
+      "motor": "Lean",
+      "original": "LeyChilena.Kernel.PruebaTemporal.Valor.no",
+      "regla": "evaluar"
+    },
+    {
+      "antes": "desconocida => abierto",
+      "despues": "desconocida => no",
+      "detectada": true,
+      "entrada": "2 1 .desconocida",
+      "modificada": "LeyChilena.Kernel.PruebaTemporal.Valor.no",
+      "motor": "Lean",
+      "original": "LeyChilena.Kernel.PruebaTemporal.Valor.abierto",
+      "regla": "evaluar"
+    },
+    {
+      "antes": "then si else abierto",
+      "despues": "then si else no",
+      "detectada": true,
+      "entrada": "2 1 (.consta 2)",
+      "modificada": "LeyChilena.Kernel.PruebaTemporal.Valor.no",
+      "motor": "Lean",
+      "original": "LeyChilena.Kernel.PruebaTemporal.Valor.abierto",
+      "regla": "evaluar"
+    },
+    {
+      "antes": "dia ≤ d.conocido",
+      "despues": "dia < d.conocido",
+      "detectada": true,
+      "entrada": "2 1 ⟨(.consta 1), 1⟩",
+      "modificada": "LeyChilena.Kernel.PruebaTemporal.Valor.abierto",
+      "motor": "Lean",
+      "original": "LeyChilena.Kernel.PruebaTemporal.Valor.si",
+      "regla": "leer"
+    },
+    {
+      "antes": "d.conocido ≤ corte",
+      "despues": "d.conocido < corte",
+      "detectada": true,
+      "entrada": "2 1 ⟨(.consta 1), 1⟩",
+      "modificada": "LeyChilena.Kernel.PruebaTemporal.Valor.abierto",
+      "motor": "Lean",
+      "original": "LeyChilena.Kernel.PruebaTemporal.Valor.si",
+      "regla": "leer"
+    },
+    {
+      "antes": "d.conocido ≤ corte",
+      "despues": "True",
+      "detectada": true,
+      "entrada": "2 1 ⟨(.consta 1), 2⟩",
+      "modificada": "LeyChilena.Kernel.PruebaTemporal.Valor.si",
+      "motor": "Lean",
+      "original": "LeyChilena.Kernel.PruebaTemporal.Valor.abierto",
+      "regla": "leer"
+    },
+    {
+      "antes": "| _, no => no",
+      "despues": "| _, no => abierto",
+      "detectada": true,
+      "entrada": ".abierto .no",
+      "modificada": "LeyChilena.Kernel.PruebaTemporal.Valor.abierto",
+      "motor": "Lean",
+      "original": "LeyChilena.Kernel.PruebaTemporal.Valor.no",
+      "regla": "ambos"
+    },
+    {
+      "antes": "si, si => si",
+      "despues": "si, si => abierto",
+      "detectada": true,
+      "entrada": ".si .si",
+      "modificada": "LeyChilena.Kernel.PruebaTemporal.Valor.abierto",
+      "motor": "Lean",
+      "original": "LeyChilena.Kernel.PruebaTemporal.Valor.si",
+      "regla": "ambos"
+    },
+    {
+      "antes": "_, _ => abierto",
+      "despues": "_, _ => si",
+      "detectada": true,
+      "entrada": ".abierto .abierto",
+      "modificada": "LeyChilena.Kernel.PruebaTemporal.Valor.si",
+      "motor": "Lean",
+      "original": "LeyChilena.Kernel.PruebaTemporal.Valor.abierto",
+      "regla": "ambos"
+    },
+    {
+      "antes": "t ≤ u",
+      "despues": "t < u",
+      "detectada": true,
+      "entrada": "(.consta 1) (.sinActoHasta 1)",
+      "modificada": "false",
+      "motor": "Lean",
+      "original": "true",
+      "regla": "contradice"
+    },
+    {
+      "antes": "t ≤ u",
+      "despues": "t ≥ u",
+      "detectada": true,
+      "entrada": "(.consta 1) (.sinActoHasta 2)",
+      "modificada": "false",
+      "motor": "Lean",
+      "original": "true",
+      "regla": "contradice"
+    },
+    {
+      "antes": "t ≤ d.conocido",
+      "despues": "t < d.conocido",
+      "detectada": true,
+      "entrada": "1 ⟨(.consta 1), 1⟩",
+      "modificada": "false",
+      "motor": "Lean",
+      "original": "true",
+      "regla": "visible"
+    },
+    {
+      "antes": "d.conocido ≤ c",
+      "despues": "d.conocido < c",
+      "detectada": true,
+      "entrada": "1 ⟨(.consta 1), 1⟩",
+      "modificada": "false",
+      "motor": "Lean",
+      "original": "true",
+      "regla": "visible"
+    },
+    {
+      "antes": "then .conflicto",
+      "despues": "then .acreditado",
+      "detectada": true,
+      "entrada": "[.si,.no]",
+      "modificada": "LeyChilena.Kernel.PruebaTemporal.Estado.acreditado",
+      "motor": "Lean",
+      "original": "LeyChilena.Kernel.PruebaTemporal.Estado.conflicto",
+      "regla": "estado"
+    },
+    {
+      "antes": "else .insuficiente",
+      "despues": "else .excluido",
+      "detectada": true,
+      "entrada": "[]",
+      "modificada": "LeyChilena.Kernel.PruebaTemporal.Estado.excluido",
+      "motor": "Lean",
+      "original": "LeyChilena.Kernel.PruebaTemporal.Estado.insuficiente",
+      "regla": "estado"
+    },
+    {
+      "antes": "then .excluido",
+      "despues": "then .insuficiente",
+      "detectada": true,
+      "entrada": "[.no]",
+      "modificada": "LeyChilena.Kernel.PruebaTemporal.Estado.insuficiente",
+      "motor": "Lean",
+      "original": "LeyChilena.Kernel.PruebaTemporal.Estado.excluido",
+      "regla": "estado"
+    },
+    {
+      "antes": "d.getUTCDay() === 0",
+      "despues": "d.getUTCDay() === 8",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-12-12",
+        "formato": "CL-1",
+        "inicio": "2026-01-01",
+        "pregunta": "TAX-123",
+        "region": "arica",
+        "via": "art124"
+      },
+      "modificada": {
+        ".vence": "2026-02-05"
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".vence": "2026-02-12"
+      },
+      "regla": "TAX-123"
+    },
+    {
+      "antes": "pregunta !== \"LAB-177\"",
+      "despues": "pregunta === \"LAB-177\"",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-12-12",
+        "formato": "CL-1",
+        "inicio": "2026-01-01",
+        "pregunta": "TAX-123",
+        "region": "arica",
+        "via": "art124"
+      },
+      "modificada": {
+        ".vence": "2026-02-05"
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".vence": "2026-02-12"
+      },
+      "regla": "TAX-123"
+    },
+    {
+      "antes": "feriados.has(dia)",
+      "despues": "false",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-12-12",
+        "formato": "CL-1",
+        "inicio": "2026-02-25",
+        "pregunta": "TAX-123",
+        "region": "arica",
+        "via": "art124"
+      },
+      "modificada": {
+        ".vence": "2026-04-08"
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".vence": "2026-04-09"
+      },
+      "regla": "TAX-123"
+    },
+    {
+      "antes": "cuenta < n",
+      "despues": "cuenta <= n",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-12-12",
+        "formato": "CL-1",
+        "inicio": "2026-01-01",
+        "pregunta": "TAX-123",
+        "region": "arica",
+        "via": "art124"
+      },
+      "modificada": {
+        ".vence": "2026-02-13"
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".vence": "2026-02-12"
+      },
+      "regla": "TAX-123"
+    },
+    {
+      "antes": "d.getUTCDate()+1",
+      "despues": "d.getUTCDate()+2",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-12-12",
+        "formato": "CL-1",
+        "inicio": "2026-01-01",
+        "pregunta": "TAX-123",
+        "region": "arica",
+        "via": "art124"
+      },
+      "modificada": {
+        ".vence": "2026-03-26"
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".vence": "2026-02-12"
+      },
+      "regla": "TAX-123"
+    },
+    {
+      "antes": "Math.min(ultimo.getUTCDate(), d.getUTCDate())",
+      "despues": "1",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "2023-08-31",
+        "corte": "2024-02-29",
+        "formato": "CL-1",
+        "inicio": "2023-08-31",
+        "pregunta": "CON-21",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".estado": "insuficiente"
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".estado": "pendiente"
+      },
+      "regla": "CON-21"
+    },
+    {
+      "antes": "d.getUTCMonth() + n + 1",
+      "despues": "d.getUTCMonth() + n",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "2022-03-23",
+        "corte": "2022-10-02",
+        "formato": "CL-1",
+        "inicio": "2022-04-01",
+        "pregunta": "CON-21",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".vence": "2022-06-01"
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".vence": "2022-07-01"
+      },
+      "regla": "CON-21"
+    },
+    {
+      "antes": "compra < \"2022-03-24\"",
+      "despues": "compra <= \"2022-03-24\"",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "2022-03-24",
+        "corte": "2022-10-02",
+        "formato": "CL-1",
+        "inicio": "2022-04-01",
+        "pregunta": "CON-21",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".cantidad": 3
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".cantidad": 6
+      },
+      "regla": "CON-21"
+    },
+    {
+      "antes": "? 3 : 6",
+      "despues": "? 6 : 3",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "2022-03-23",
+        "corte": "2022-10-02",
+        "formato": "CL-1",
+        "inicio": "2022-04-01",
+        "pregunta": "CON-21",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".cantidad": 6
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".cantidad": 3
+      },
+      "regla": "CON-21"
+    },
+    {
+      "antes": "tax ? 30",
+      "despues": "tax ? 29",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-12-12",
+        "formato": "CL-1",
+        "inicio": "2026-01-01",
+        "pregunta": "TAX-123",
+        "region": "arica",
+        "via": "art124"
+      },
+      "modificada": {
+        ".cantidad": 29
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".cantidad": 30
+      },
+      "regla": "TAX-123"
+    },
+    {
+      "antes": "tax ? 30",
+      "despues": "tax ? 31",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-12-12",
+        "formato": "CL-1",
+        "inicio": "2026-01-01",
+        "pregunta": "TAX-123",
+        "region": "arica",
+        "via": "art124"
+      },
+      "modificada": {
+        ".cantidad": 31
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".cantidad": 30
+      },
+      "regla": "TAX-123"
+    },
+    {
+      "antes": "\"LAB-177\" ? 10",
+      "despues": "\"LAB-177\" ? 9",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-12-12",
+        "formato": "CL-1",
+        "inicio": "2026-01-01",
+        "pregunta": "LAB-177",
+        "region": "arica",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".cantidad": 9
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".cantidad": 10
+      },
+      "regla": "LAB-177"
+    },
+    {
+      "antes": "\"LAB-177\" ? 10",
+      "despues": "\"LAB-177\" ? 11",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-12-12",
+        "formato": "CL-1",
+        "inicio": "2026-01-01",
+        "pregunta": "LAB-177",
+        "region": "arica",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".cantidad": 11
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".cantidad": 10
+      },
+      "regla": "LAB-177"
+    },
+    {
+      "antes": "? 10 : 5",
+      "despues": "? 10 : 4",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-12-12",
+        "formato": "CL-1",
+        "inicio": "2026-01-01",
+        "pregunta": "ADM-59",
+        "region": "arica",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".cantidad": 4
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".cantidad": 5
+      },
+      "regla": "ADM-59"
+    },
+    {
+      "antes": "? 10 : 5",
+      "despues": "? 10 : 6",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-12-12",
+        "formato": "CL-1",
+        "inicio": "2026-01-01",
+        "pregunta": "ADM-59",
+        "region": "arica",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".cantidad": 6
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".cantidad": 5
+      },
+      "regla": "ADM-59"
+    },
+    {
+      "antes": "corte > \"2026-12-12\"",
+      "despues": "corte >= \"2026-12-12\"",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-12-12",
+        "formato": "CL-1",
+        "inicio": "2026-01-01",
+        "pregunta": "TAX-123",
+        "region": "arica",
+        "via": "art124"
+      },
+      "modificada": {
+        ".actos": []
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": [
+          {
+            "acto": "ingreso",
+            "resultado": "insuficiente"
+          }
+        ]
+      },
+      "regla": "TAX-123"
+    },
+    {
+      "antes": "inicio < \"2026-01-01\"",
+      "despues": "inicio <= \"2026-01-01\"",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-12-12",
+        "formato": "CL-1",
+        "inicio": "2026-01-01",
+        "pregunta": "TAX-123",
+        "region": "arica",
+        "via": "art124"
+      },
+      "modificada": {
+        ".actos": []
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": [
+          {
+            "acto": "ingreso",
+            "resultado": "insuficiente"
+          }
+        ]
+      },
+      "regla": "TAX-123"
+    },
+    {
+      "antes": "if (!inicio)",
+      "despues": "if (inicio)",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-03-16",
+        "formato": "CL-1",
+        "inicio": "",
+        "pregunta": "ADM-59",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".estado": "sinVersion"
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".estado": "faltaInicio"
+      },
+      "regla": "ADM-59"
+    },
+    {
+      "antes": "if (con && !compra)",
+      "despues": "if (con && compra)",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2022-10-02",
+        "formato": "CL-1",
+        "inicio": "2022-04-01",
+        "pregunta": "CON-21",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".estado": "sinVersion"
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".estado": "faltaCompra"
+      },
+      "regla": "CON-21"
+    },
+    {
+      "antes": "if (compra > inicio)",
+      "despues": "if (false)",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "2022-03-23",
+        "corte": "2022-10-02",
+        "formato": "CL-1",
+        "inicio": "2022-03-21",
+        "pregunta": "CON-21",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".actos": [
+          {
+            "acto": "reclamo",
+            "resultado": "insuficiente"
+          }
+        ]
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": null
+      },
+      "regla": "CON-21"
+    },
+    {
+      "antes": "if (via === \"incierta\")",
+      "despues": "if (false)",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-03-16",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "ADM-59",
+        "region": "nacional",
+        "via": "incierta"
+      },
+      "modificada": {
+        ".actos": null
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": []
+      },
+      "regla": "ADM-59"
+    },
+    {
+      "antes": "if (via === \"excluida\")",
+      "despues": "if (false)",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-03-20",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "LAB-177",
+        "region": "nacional",
+        "via": "excluida"
+      },
+      "modificada": {
+        ".actos": null
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": []
+      },
+      "regla": "LAB-177"
+    },
+    {
+      "antes": "via === \"art124\" && pregunta === \"ADM-59\"",
+      "despues": "false",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-03-16",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "ADM-59",
+        "region": "nacional",
+        "via": "art124"
+      },
+      "modificada": {
+        ".actos": null
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": []
+      },
+      "regla": "ADM-59"
+    },
+    {
+      "antes": "if (dia < inicio || dia > conocido)",
+      "despues": "if (dia < inicio)",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [
+          {
+            "acto": "ingreso",
+            "confirmado": true,
+            "conocido": "2026-03-12",
+            "fecha": "2026-03-13",
+            "fuente": 1,
+            "origen": 1,
+            "pagina": 1,
+            "tipo": "consta"
+          }
+        ],
+        "compra": "",
+        "corte": "2026-03-16",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "ADM-59",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".actos": [
+          {
+            "acto": "ingreso",
+            "resultado": "acreditado"
+          }
+        ]
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": null
+      },
+      "regla": "ADM-59"
+    },
+    {
+      "antes": "if (dia < inicio || dia > conocido)",
+      "despues": "if (dia > conocido)",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [
+          {
+            "acto": "ingreso",
+            "confirmado": true,
+            "conocido": "2026-03-16",
+            "fecha": "2026-03-04",
+            "fuente": 1,
+            "origen": 1,
+            "pagina": 1,
+            "tipo": "consta"
+          }
+        ],
+        "compra": "",
+        "corte": "2026-03-16",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "ADM-59",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".actos": [
+          {
+            "acto": "ingreso",
+            "resultado": "acreditado"
+          }
+        ]
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": null
+      },
+      "regla": "ADM-59"
+    },
+    {
+      "antes": "i<1||i>9999",
+      "despues": "i<0||i>9999",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [
+          {
+            "acto": "ingreso",
+            "confirmado": true,
+            "conocido": "2026-03-16",
+            "fecha": "2026-03-13",
+            "fuente": 1,
+            "origen": 0,
+            "pagina": 1,
+            "tipo": "consta"
+          }
+        ],
+        "compra": "",
+        "corte": "2026-03-16",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "ADM-59",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".actos": [
+          {
+            "acto": "ingreso",
+            "resultado": "acreditado"
+          }
+        ]
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": null
+      },
+      "regla": "ADM-59"
+    },
+    {
+      "antes": "r.conocido > corte",
+      "despues": "r.conocido >= corte",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [
+          {
+            "acto": "pago",
+            "confirmado": true,
+            "conocido": "2026-03-16",
+            "fecha": "2026-03-13",
+            "fuente": 1,
+            "origen": 1,
+            "pagina": 1,
+            "tipo": "consta"
+          }
+        ],
+        "compra": "",
+        "corte": "2026-03-16",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "ADM-59",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".actos": [
+          {
+            "acto": "ingreso",
+            "resultado": "insuficiente"
+          }
+        ]
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": null
+      },
+      "regla": "ADM-59"
+    },
+    {
+      "antes": "primera <= ultima",
+      "despues": "primera < ultima",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [
+          {
+            "acto": "ingreso",
+            "confirmado": true,
+            "conocido": "2026-03-16",
+            "fecha": "2026-03-13",
+            "fuente": 2,
+            "origen": 2,
+            "pagina": 1,
+            "tipo": "ausente"
+          },
+          {
+            "acto": "ingreso",
+            "confirmado": true,
+            "conocido": "2026-03-16",
+            "fecha": "2026-03-13",
+            "fuente": 1,
+            "origen": 1,
+            "pagina": 1,
+            "tipo": "consta"
+          }
+        ],
+        "compra": "",
+        "corte": "2026-03-16",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "ADM-59",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".actos": [
+          {
+            "acto": "ingreso",
+            "resultado": "acreditado"
+          }
+        ]
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": [
+          {
+            "acto": "ingreso",
+            "resultado": "conflicto"
+          }
+        ]
+      },
+      "regla": "ADM-59"
+    },
+    {
+      "antes": "primera <= ultima",
+      "despues": "false",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [
+          {
+            "acto": "ingreso",
+            "confirmado": true,
+            "conocido": "2026-03-16",
+            "fecha": "2026-03-13",
+            "fuente": 2,
+            "origen": 2,
+            "pagina": 1,
+            "tipo": "ausente"
+          },
+          {
+            "acto": "ingreso",
+            "confirmado": true,
+            "conocido": "2026-03-16",
+            "fecha": "2026-03-13",
+            "fuente": 1,
+            "origen": 1,
+            "pagina": 1,
+            "tipo": "consta"
+          }
+        ],
+        "compra": "",
+        "corte": "2026-03-16",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "ADM-59",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".actos": [
+          {
+            "acto": "ingreso",
+            "resultado": "acreditado"
+          }
+        ]
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": [
+          {
+            "acto": "ingreso",
+            "resultado": "conflicto"
+          }
+        ]
+      },
+      "regla": "ADM-59"
+    },
+    {
+      "antes": "primera <= h.vence",
+      "despues": "primera < h.vence",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [
+          {
+            "acto": "ingreso",
+            "confirmado": true,
+            "conocido": "2026-03-16",
+            "fecha": "2026-03-13",
+            "fuente": 1,
+            "origen": 1,
+            "pagina": 1,
+            "tipo": "consta"
+          }
+        ],
+        "compra": "",
+        "corte": "2026-03-16",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "ADM-59",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".actos": [
+          {
+            "acto": "ingreso",
+            "resultado": "insuficiente"
+          }
+        ]
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": [
+          {
+            "acto": "ingreso",
+            "resultado": "acreditado"
+          }
+        ]
+      },
+      "regla": "ADM-59"
+    },
+    {
+      "antes": "ultima >= h.vence",
+      "despues": "ultima > h.vence",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [
+          {
+            "acto": "ingreso",
+            "confirmado": true,
+            "conocido": "2026-03-16",
+            "fecha": "2026-03-13",
+            "fuente": 2,
+            "origen": 2,
+            "pagina": 1,
+            "tipo": "ausente"
+          }
+        ],
+        "compra": "",
+        "corte": "2026-03-16",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "ADM-59",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".actos": [
+          {
+            "acto": "ingreso",
+            "resultado": "insuficiente"
+          }
+        ]
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": [
+          {
+            "acto": "ingreso",
+            "resultado": "excluido"
+          }
+        ]
+      },
+      "regla": "ADM-59"
+    },
+    {
+      "antes": "corte > h.vence",
+      "despues": "corte >= h.vence",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [
+          {
+            "acto": "ingreso",
+            "confirmado": true,
+            "conocido": "2026-03-13",
+            "fecha": "2026-03-13",
+            "fuente": 2,
+            "origen": 2,
+            "pagina": 1,
+            "tipo": "ausente"
+          }
+        ],
+        "compra": "",
+        "corte": "2026-03-13",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "ADM-59",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".actos": [
+          {
+            "acto": "ingreso",
+            "resultado": "excluido"
+          }
+        ]
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": [
+          {
+            "acto": "ingreso",
+            "resultado": "insuficiente"
+          }
+        ]
+      },
+      "regla": "ADM-59"
+    },
+    {
+      "antes": "corte <= h.vence ?",
+      "despues": "corte < h.vence ?",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-03-13",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "ADM-59",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".estado": "insuficiente"
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".estado": "pendiente"
+      },
+      "regla": "ADM-59"
+    },
+    {
+      "antes": "r.acto===acto && r.confirmado",
+      "despues": "r.acto===acto",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [
+          {
+            "acto": "ingreso",
+            "confirmado": false,
+            "conocido": "2026-03-16",
+            "fecha": "2026-03-13",
+            "fuente": 1,
+            "origen": 1,
+            "pagina": 1,
+            "tipo": "consta"
+          }
+        ],
+        "compra": "",
+        "corte": "2026-03-16",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "ADM-59",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".actos": [
+          {
+            "acto": "ingreso",
+            "resultado": "acreditado"
+          }
+        ]
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": [
+          {
+            "acto": "ingreso",
+            "resultado": "insuficiente"
+          }
+        ]
+      },
+      "regla": "ADM-59"
+    },
+    {
+      "antes": "r.acto===acto && r.confirmado",
+      "despues": "r.confirmado",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [
+          {
+            "acto": "otorgamiento",
+            "confirmado": true,
+            "conocido": "2026-03-16",
+            "fecha": "2026-03-13",
+            "fuente": 1,
+            "origen": 1,
+            "pagina": 1,
+            "tipo": "consta"
+          }
+        ],
+        "compra": "",
+        "corte": "2026-03-20",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "LAB-177",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".actos": [
+          {
+            "acto": "otorgamiento",
+            "resultado": "acreditado"
+          },
+          {
+            "acto": "disponibilidad",
+            "resultado": "acreditado"
+          }
+        ]
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": [
+          {
+            "acto": "otorgamiento",
+            "resultado": "acreditado"
+          },
+          {
+            "acto": "disponibilidad",
+            "resultado": "insuficiente"
+          }
+        ]
+      },
+      "regla": "LAB-177"
+    },
+    {
+      "antes": "estados.includes(\"conflicto\")",
+      "despues": "false",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [
+          {
+            "acto": "ingreso",
+            "confirmado": true,
+            "conocido": "2026-03-16",
+            "fecha": "2026-03-13",
+            "fuente": 2,
+            "origen": 2,
+            "pagina": 1,
+            "tipo": "ausente"
+          },
+          {
+            "acto": "ingreso",
+            "confirmado": true,
+            "conocido": "2026-03-16",
+            "fecha": "2026-03-13",
+            "fuente": 1,
+            "origen": 1,
+            "pagina": 1,
+            "tipo": "consta"
+          }
+        ],
+        "compra": "",
+        "corte": "2026-03-16",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "ADM-59",
+        "region": "nacional",
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".estado": "acreditado"
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".estado": "conflicto"
+      },
+      "regla": "ADM-59"
+    },
+    {
+      "antes": "s.meses>11",
+      "despues": "s.meses>10",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-12-01",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "LAB-168",
+        "region": "nacional",
+        "supuestos": {
+          "anios": 0,
+          "diasAdicionales": true,
+          "meses": 11,
+          "sinAviso": true,
+          "sueldoCentUF": 2000
+        },
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".actos": null
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": [
+          {
+            "acto": "fallo",
+            "resultado": "insuficiente"
+          }
+        ]
+      },
+      "regla": "LAB-168"
+    },
+    {
+      "antes": "s.anios>99",
+      "despues": "s.anios>98",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [],
+        "compra": "",
+        "corte": "2026-12-01",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "LAB-168",
+        "region": "nacional",
+        "supuestos": {
+          "anios": 99,
+          "diasAdicionales": false,
+          "meses": 0,
+          "sinAviso": true,
+          "sueldoCentUF": 12000
+        },
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".actos": null
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": [
+          {
+            "acto": "fallo",
+            "resultado": "insuficiente"
+          }
+        ]
+      },
+      "regla": "LAB-168"
+    },
+    {
+      "antes": "r.confirmado?r.tipo:\"sinConfirmar\"",
+      "despues": "r.tipo",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [
+          {
+            "acto": "fallo",
+            "confirmado": false,
+            "conocido": "2026-11-04",
+            "fecha": "2026-11-02",
+            "fuente": 1,
+            "origen": 1,
+            "pagina": 1,
+            "tipo": "acoge"
+          }
+        ],
+        "compra": "",
+        "corte": "2026-11-04",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "LAB-168",
+        "region": "nacional",
+        "supuestos": {
+          "anios": 14,
+          "diasAdicionales": false,
+          "meses": 0,
+          "sinAviso": true,
+          "sueldoCentUF": 12000
+        },
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".actos": [
+          {
+            "acto": "fallo",
+            "resultado": "acreditado"
+          }
+        ]
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": [
+          {
+            "acto": "fallo",
+            "resultado": "insuficiente"
+          }
+        ]
+      },
+      "regla": "LAB-168"
+    },
+    {
+      "antes": "a&&b?\"conflicto\"",
+      "despues": "a&&b?\"acreditado\"",
+      "detectada": true,
+      "entrada": {
+        "antecedentes": [
+          {
+            "acto": "fallo",
+            "confirmado": true,
+            "conocido": "2026-11-04",
+            "fecha": "2026-11-02",
+            "fuente": 1,
+            "origen": 1,
+            "pagina": 1,
+            "tipo": "acoge"
+          },
+          {
+            "acto": "fallo",
+            "confirmado": true,
+            "conocido": "2026-11-04",
+            "fecha": "2026-11-02",
+            "fuente": 2,
+            "origen": 2,
+            "pagina": 1,
+            "tipo": "rechaza"
+          }
+        ],
+        "compra": "",
+        "corte": "2026-11-04",
+        "formato": "CL-1",
+        "inicio": "2026-03-06",
+        "pregunta": "LAB-168",
+        "region": "nacional",
+        "supuestos": {
+          "anios": 14,
+          "diasAdicionales": false,
+          "meses": 0,
+          "sinAviso": true,
+          "sueldoCentUF": 12000
+        },
+        "via": "ordinaria"
+      },
+      "modificada": {
+        ".actos": [
+          {
+            "acto": "fallo",
+            "resultado": "acreditado"
+          }
+        ]
+      },
+      "motor": "JavaScript",
+      "original": {
+        ".actos": [
+          {
+            "acto": "fallo",
+            "resultado": "conflicto"
+          }
+        ]
+      },
+      "regla": "LAB-168"
+    },
+    {
+      "antes": "consequence equals (contribuyente.renta_imponible_uta - 13.5) * 4%",
+      "despues": "consequence equals (contribuyente.renta_imponible_uta - 13.5) * 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 13501
+      },
+      "modificada": {
+        "impuesto_uta": "0",
+        "tasa_marginal": "1/25"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "1/25000",
+        "tasa_marginal": "1/25"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (contribuyente.renta_imponible_uta - 13.5) * 4%",
+      "despues": "consequence equals (contribuyente.renta_imponible_uta - 13.5) * 1%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 13501
+      },
+      "modificada": {
+        "impuesto_uta": "1/100000",
+        "tasa_marginal": "1/25"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "1/25000",
+        "tasa_marginal": "1/25"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (30.0 - 13.5) * 4%",
+      "despues": "consequence equals (30.0 - 13.5) * 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 30001
+      },
+      "modificada": {
+        "impuesto_uta": "1/12500",
+        "tasa_marginal": "2/25"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "8251/12500",
+        "tasa_marginal": "2/25"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (30.0 - 13.5) * 4%",
+      "despues": "consequence equals (30.0 - 13.5) * 1%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 30001
+      },
+      "modificada": {
+        "impuesto_uta": "4127/25000",
+        "tasa_marginal": "2/25"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "8251/12500",
+        "tasa_marginal": "2/25"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (contribuyente.renta_imponible_uta - 30.0) * 8%",
+      "despues": "consequence equals (contribuyente.renta_imponible_uta - 30.0) * 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 30001
+      },
+      "modificada": {
+        "impuesto_uta": "33/50",
+        "tasa_marginal": "2/25"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "8251/12500",
+        "tasa_marginal": "2/25"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (contribuyente.renta_imponible_uta - 30.0) * 8%",
+      "despues": "consequence equals (contribuyente.renta_imponible_uta - 30.0) * 1%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 30001
+      },
+      "modificada": {
+        "impuesto_uta": "66001/100000",
+        "tasa_marginal": "2/25"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "8251/12500",
+        "tasa_marginal": "2/25"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (50.0 - 30.0) * 8%",
+      "despues": "consequence equals (50.0 - 30.0) * 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 50001
+      },
+      "modificada": {
+        "impuesto_uta": "132027/200000",
+        "tasa_marginal": "27/200"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "452027/200000",
+        "tasa_marginal": "27/200"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (50.0 - 30.0) * 8%",
+      "despues": "consequence equals (50.0 - 30.0) * 1%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 50001
+      },
+      "modificada": {
+        "impuesto_uta": "172027/200000",
+        "tasa_marginal": "27/200"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "452027/200000",
+        "tasa_marginal": "27/200"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (contribuyente.renta_imponible_uta - 50.0) * 13.5%",
+      "despues": "consequence equals (contribuyente.renta_imponible_uta - 50.0) * 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 50001
+      },
+      "modificada": {
+        "impuesto_uta": "113/50",
+        "tasa_marginal": "27/200"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "452027/200000",
+        "tasa_marginal": "27/200"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (contribuyente.renta_imponible_uta - 50.0) * 13.5%",
+      "despues": "consequence equals (contribuyente.renta_imponible_uta - 50.0) * 1%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 50001
+      },
+      "modificada": {
+        "impuesto_uta": "226001/100000",
+        "tasa_marginal": "27/200"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "452027/200000",
+        "tasa_marginal": "27/200"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (70.0 - 50.0) * 13.5%",
+      "despues": "consequence equals (70.0 - 50.0) * 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 70001
+      },
+      "modificada": {
+        "impuesto_uta": "226023/100000",
+        "tasa_marginal": "23/100"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "496023/100000",
+        "tasa_marginal": "23/100"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (70.0 - 50.0) * 13.5%",
+      "despues": "consequence equals (70.0 - 50.0) * 1%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 70001
+      },
+      "modificada": {
+        "impuesto_uta": "246023/100000",
+        "tasa_marginal": "23/100"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "496023/100000",
+        "tasa_marginal": "23/100"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (contribuyente.renta_imponible_uta - 70.0) * 23%",
+      "despues": "consequence equals (contribuyente.renta_imponible_uta - 70.0) * 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 70001
+      },
+      "modificada": {
+        "impuesto_uta": "124/25",
+        "tasa_marginal": "23/100"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "496023/100000",
+        "tasa_marginal": "23/100"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (contribuyente.renta_imponible_uta - 70.0) * 23%",
+      "despues": "consequence equals (contribuyente.renta_imponible_uta - 70.0) * 1%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 70001
+      },
+      "modificada": {
+        "impuesto_uta": "496001/100000",
+        "tasa_marginal": "23/100"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "496023/100000",
+        "tasa_marginal": "23/100"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (90.0 - 70.0) * 23%",
+      "despues": "consequence equals (90.0 - 70.0) * 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 90001
+      },
+      "modificada": {
+        "impuesto_uta": "310019/62500",
+        "tasa_marginal": "38/125"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "597519/62500",
+        "tasa_marginal": "38/125"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (90.0 - 70.0) * 23%",
+      "despues": "consequence equals (90.0 - 70.0) * 1%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 90001
+      },
+      "modificada": {
+        "impuesto_uta": "322519/62500",
+        "tasa_marginal": "38/125"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "597519/62500",
+        "tasa_marginal": "38/125"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (contribuyente.renta_imponible_uta - 90.0) * 30.4%",
+      "despues": "consequence equals (contribuyente.renta_imponible_uta - 90.0) * 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 90001
+      },
+      "modificada": {
+        "impuesto_uta": "239/25",
+        "tasa_marginal": "38/125"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "597519/62500",
+        "tasa_marginal": "38/125"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (contribuyente.renta_imponible_uta - 90.0) * 30.4%",
+      "despues": "consequence equals (contribuyente.renta_imponible_uta - 90.0) * 1%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 90001
+      },
+      "modificada": {
+        "impuesto_uta": "956001/100000",
+        "tasa_marginal": "38/125"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "597519/62500",
+        "tasa_marginal": "38/125"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (120.0 - 90.0) * 30.4%",
+      "despues": "consequence equals (120.0 - 90.0) * 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 120001
+      },
+      "modificada": {
+        "impuesto_uta": "191207/20000",
+        "tasa_marginal": "7/20"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "373607/20000",
+        "tasa_marginal": "7/20"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (120.0 - 90.0) * 30.4%",
+      "despues": "consequence equals (120.0 - 90.0) * 1%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 120001
+      },
+      "modificada": {
+        "impuesto_uta": "197207/20000",
+        "tasa_marginal": "7/20"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "373607/20000",
+        "tasa_marginal": "7/20"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (contribuyente.renta_imponible_uta - 120.0) * 35%",
+      "despues": "consequence equals (contribuyente.renta_imponible_uta - 120.0) * 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 120001
+      },
+      "modificada": {
+        "impuesto_uta": "467/25",
+        "tasa_marginal": "7/20"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "373607/20000",
+        "tasa_marginal": "7/20"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (contribuyente.renta_imponible_uta - 120.0) * 35%",
+      "despues": "consequence equals (contribuyente.renta_imponible_uta - 120.0) * 1%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 120001
+      },
+      "modificada": {
+        "impuesto_uta": "1868001/100000",
+        "tasa_marginal": "7/20"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "373607/20000",
+        "tasa_marginal": "7/20"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (310.0 - 120.0) * 35%",
+      "despues": "consequence equals (310.0 - 120.0) * 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 310001
+      },
+      "modificada": {
+        "impuesto_uta": "46701/2500",
+        "tasa_marginal": "2/5"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "212951/2500",
+        "tasa_marginal": "2/5"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (310.0 - 120.0) * 35%",
+      "despues": "consequence equals (310.0 - 120.0) * 1%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 310001
+      },
+      "modificada": {
+        "impuesto_uta": "51451/2500",
+        "tasa_marginal": "2/5"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "212951/2500",
+        "tasa_marginal": "2/5"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (contribuyente.renta_imponible_uta - 310.0) * 40%",
+      "despues": "consequence equals (contribuyente.renta_imponible_uta - 310.0) * 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 310001
+      },
+      "modificada": {
+        "impuesto_uta": "4259/50",
+        "tasa_marginal": "2/5"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "212951/2500",
+        "tasa_marginal": "2/5"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals (contribuyente.renta_imponible_uta - 310.0) * 40%",
+      "despues": "consequence equals (contribuyente.renta_imponible_uta - 310.0) * 1%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 310001
+      },
+      "modificada": {
+        "impuesto_uta": "8518001/100000",
+        "tasa_marginal": "2/5"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "212951/2500",
+        "tasa_marginal": "2/5"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals 4%",
+      "despues": "consequence equals 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 13501
+      },
+      "modificada": {
+        "impuesto_uta": "1/25000",
+        "tasa_marginal": "0"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "1/25000",
+        "tasa_marginal": "1/25"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals 8%",
+      "despues": "consequence equals 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 30001
+      },
+      "modificada": {
+        "impuesto_uta": "8251/12500",
+        "tasa_marginal": "0"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "8251/12500",
+        "tasa_marginal": "2/25"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals 13.5%",
+      "despues": "consequence equals 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 50001
+      },
+      "modificada": {
+        "impuesto_uta": "452027/200000",
+        "tasa_marginal": "0"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "452027/200000",
+        "tasa_marginal": "27/200"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals 23%",
+      "despues": "consequence equals 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 70001
+      },
+      "modificada": {
+        "impuesto_uta": "496023/100000",
+        "tasa_marginal": "0"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "496023/100000",
+        "tasa_marginal": "23/100"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals 30.4%",
+      "despues": "consequence equals 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 90001
+      },
+      "modificada": {
+        "impuesto_uta": "597519/62500",
+        "tasa_marginal": "0"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "597519/62500",
+        "tasa_marginal": "38/125"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals 35%",
+      "despues": "consequence equals 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 120001
+      },
+      "modificada": {
+        "impuesto_uta": "373607/20000",
+        "tasa_marginal": "0"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "373607/20000",
+        "tasa_marginal": "7/20"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals 40%",
+      "despues": "consequence equals 0%",
+      "detectada": true,
+      "entrada": {
+        "miliUTA": 310001
+      },
+      "modificada": {
+        "impuesto_uta": "212951/2500",
+        "tasa_marginal": "0"
+      },
+      "motor": "Catala",
+      "original": {
+        "impuesto_uta": "212951/2500",
+        "tasa_marginal": "2/5"
+      },
+      "regla": "ImpuestoGlobalComplementario"
+    },
+    {
+      "antes": "consequence equals 90.0",
+      "despues": "consequence equals 91.0",
+      "detectada": true,
+      "entrada": {
+        "anios_completos": 14,
+        "causal": "Art161Necesidades",
+        "con_tope_11_anios": true,
+        "dias_adicionales": false,
+        "meses_fraccion": 0,
+        "simular_art168": false,
+        "sin_aviso_previo": true,
+        "sueldo_mensual_uf": 120.0,
+        "valor_uf_clp": 38000
+      },
+      "modificada": {
+        "anios_computables": "11",
+        "recargo_art168_uf": "0",
+        "subtotal_indemnizaciones_uf": "1092"
+      },
+      "motor": "Catala",
+      "original": {
+        "anios_computables": "11",
+        "recargo_art168_uf": "0",
+        "subtotal_indemnizaciones_uf": "1080"
+      },
+      "regla": "CalculoFiniquito"
+    },
+    {
+      "antes": "consequence equals 11",
+      "despues": "consequence equals 12",
+      "detectada": true,
+      "entrada": {
+        "anios_completos": 14,
+        "causal": "Art161Necesidades",
+        "con_tope_11_anios": true,
+        "dias_adicionales": false,
+        "meses_fraccion": 0,
+        "simular_art168": false,
+        "sin_aviso_previo": true,
+        "sueldo_mensual_uf": 120.0,
+        "valor_uf_clp": 38000
+      },
+      "modificada": {
+        "anios_computables": "12",
+        "recargo_art168_uf": "0",
+        "subtotal_indemnizaciones_uf": "1170"
+      },
+      "motor": "Catala",
+      "original": {
+        "anios_computables": "11",
+        "recargo_art168_uf": "0",
+        "subtotal_indemnizaciones_uf": "1080"
+      },
+      "regla": "CalculoFiniquito"
+    },
+    {
+      "antes": "trabajador.meses_fraccion > 6",
+      "despues": "trabajador.meses_fraccion >= 6",
+      "detectada": true,
+      "entrada": {
+        "anios_completos": 3,
+        "causal": "Art161Necesidades",
+        "con_tope_11_anios": true,
+        "dias_adicionales": false,
+        "meses_fraccion": 6,
+        "simular_art168": false,
+        "sin_aviso_previo": true,
+        "sueldo_mensual_uf": 50.0,
+        "valor_uf_clp": 38000
+      },
+      "modificada": {
+        "anios_computables": "4",
+        "recargo_art168_uf": "0",
+        "subtotal_indemnizaciones_uf": "250"
+      },
+      "motor": "Catala",
+      "original": {
+        "anios_computables": "3",
+        "recargo_art168_uf": "0",
+        "subtotal_indemnizaciones_uf": "200"
+      },
+      "regla": "CalculoFiniquito"
+    },
+    {
+      "antes": "and trabajador.dias_adicionales",
+      "despues": "and false",
+      "detectada": true,
+      "entrada": {
+        "anios_completos": 3,
+        "causal": "Art161Necesidades",
+        "con_tope_11_anios": true,
+        "dias_adicionales": true,
+        "meses_fraccion": 6,
+        "simular_art168": false,
+        "sin_aviso_previo": true,
+        "sueldo_mensual_uf": 50.0,
+        "valor_uf_clp": 38000
+      },
+      "modificada": {
+        "anios_computables": "3",
+        "recargo_art168_uf": "0",
+        "subtotal_indemnizaciones_uf": "200"
+      },
+      "motor": "Catala",
+      "original": {
+        "anios_computables": "4",
+        "recargo_art168_uf": "0",
+        "subtotal_indemnizaciones_uf": "250"
+      },
+      "regla": "CalculoFiniquito"
+    },
+    {
+      "antes": "consequence equals sueldo_base_uf",
+      "despues": "consequence equals 0.0",
+      "detectada": true,
+      "entrada": {
+        "anios_completos": 14,
+        "causal": "Art161Necesidades",
+        "con_tope_11_anios": true,
+        "dias_adicionales": false,
+        "meses_fraccion": 0,
+        "simular_art168": false,
+        "sin_aviso_previo": true,
+        "sueldo_mensual_uf": 120.0,
+        "valor_uf_clp": 38000
+      },
+      "modificada": {
+        "anios_computables": "11",
+        "recargo_art168_uf": "0",
+        "subtotal_indemnizaciones_uf": "990"
+      },
+      "motor": "Catala",
+      "original": {
+        "anios_computables": "11",
+        "recargo_art168_uf": "0",
+        "subtotal_indemnizaciones_uf": "1080"
+      },
+      "regla": "CalculoFiniquito"
+    },
+    {
+      "antes": "consequence equals 30%",
+      "despues": "consequence equals 31%",
+      "detectada": true,
+      "entrada": {
+        "anios_completos": 14,
+        "causal": "Art161Necesidades",
+        "con_tope_11_anios": true,
+        "dias_adicionales": false,
+        "meses_fraccion": 0,
+        "simular_art168": true,
+        "sin_aviso_previo": true,
+        "sueldo_mensual_uf": 120.0,
+        "valor_uf_clp": 38000
+      },
+      "modificada": {
+        "anios_computables": "11",
+        "recargo_art168_uf": "3069/10",
+        "subtotal_indemnizaciones_uf": "13869/10"
+      },
+      "motor": "Catala",
+      "original": {
+        "anios_computables": "11",
+        "recargo_art168_uf": "297",
+        "subtotal_indemnizaciones_uf": "1377"
+      },
+      "regla": "CalculoFiniquito"
+    },
+    {
+      "antes": "trabajador.simular_art168 and trabajador.causal = Art161Necesidades",
+      "despues": "trabajador.causal = Art161Necesidades",
+      "detectada": true,
+      "entrada": {
+        "anios_completos": 14,
+        "causal": "Art161Necesidades",
+        "con_tope_11_anios": true,
+        "dias_adicionales": false,
+        "meses_fraccion": 0,
+        "simular_art168": false,
+        "sin_aviso_previo": true,
+        "sueldo_mensual_uf": 120.0,
+        "valor_uf_clp": 38000
+      },
+      "modificada": {
+        "anios_computables": "11",
+        "recargo_art168_uf": "297",
+        "subtotal_indemnizaciones_uf": "1377"
+      },
+      "motor": "Catala",
+      "original": {
+        "anios_computables": "11",
+        "recargo_art168_uf": "0",
+        "subtotal_indemnizaciones_uf": "1080"
+      },
+      "regla": "CalculoFiniquito"
+    }
+  ],
+  "pdf": [
+    {
+      "completos": 200,
+      "documentos": 200,
+      "exactas": 1000,
+      "faltantes": 0,
+      "formato": "lineal",
+      "incorrectas": 0,
+      "primeraDiferencia": null,
+      "revision": 0
+    },
+    {
+      "completos": 200,
+      "documentos": 200,
+      "exactas": 1000,
+      "faltantes": 0,
+      "formato": "columnas",
+      "incorrectas": 0,
+      "primeraDiferencia": null,
+      "revision": 0
+    },
+    {
+      "completos": 200,
+      "documentos": 200,
+      "exactas": 1000,
+      "faltantes": 0,
+      "formato": "dosPaginas",
+      "incorrectas": 0,
+      "primeraDiferencia": null,
+      "revision": 0
+    },
+    {
+      "completos": 200,
+      "documentos": 200,
+      "exactas": 1000,
+      "faltantes": 0,
+      "formato": "vertical",
+      "incorrectas": 0,
+      "primeraDiferencia": null,
+      "revision": 0
+    },
+    {
+      "completos": 0,
+      "documentos": 190,
+      "exactas": 0,
+      "faltantes": 0,
+      "formato": "espacios",
+      "incorrectas": 0,
+      "primeraDiferencia": {
+        "comparacion": {
+          "errores": [],
+          "exactas": 0,
+          "faltantes": 0,
+          "incorrectas": 0,
+          "revision": 5
+        },
+        "indice": 0
+      },
+      "revision": 950
+    },
+    {
+      "completos": 10,
+      "documentos": 10,
+      "exactas": 50,
+      "faltantes": 0,
+      "formato": "escaneo",
+      "incorrectas": 0,
+      "primeraDiferencia": null,
+      "revision": 0
+    }
+  ],
+  "separadores": {
+    "ambiguas": 180,
+    "controles": 150
+  },
+  "teorema": "'Historias.correspondencia' depends on axioms: [propext, Quot.sound]",
+  "version": "0.4"
+}
