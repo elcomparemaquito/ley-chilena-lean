@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Expedientes · Ley chilena en Lean 4</title>
+<link rel="stylesheet" href="estudio.css">
+<script defer src="engine/feriados177.js"></script>
+<script defer src="engine/expediente.js"></script>
+<script defer src="engine/revisor-finiquito.js"></script>
+<script defer src="engine/escala52.js"></script>
+<script defer src="estudio.js"></script>
+</head>
+<body>
+<header><div class="wrap"><strong><span aria-hidden="true">§</span> Ley chilena en Lean 4</strong>
+<span class="version">Investigación · 0.2 · 12 dic 2026</span></div></header>
+<main class="wrap">
+<p class="eyebrow">Laboratorio de casos</p>
+<h1>¿Qué acredita el expediente?</h1>
+<p class="intro">Cambia un dato y observa qué cambia en la conclusión. Usa datos ficticios. Los cálculos se hacen en este dispositivo.</p>
+<nav aria-label="Pregunta de investigación" id="opciones"></nav>
+<div class="titulo"><div><p class="eyebrow" id="id"></p><h2 id="titulo"></h2></div><button id="reiniciar">Restaurar ejemplo</button></div>
+<p id="limite"></p>
+<div class="columnas">
+<section id="editor" aria-label="Antecedentes del ejemplo"></section>
+<section id="informe" aria-label="Informe de revisión">
+<div aria-live="polite" aria-atomic="true" id="resumen"></div>
+<div id="detalle"></div>
+<div class="acciones"><button id="descargar" class="primario">Guardar JSON</button><button id="imprimir">Imprimir informe</button></div>
+<p class="nota">El archivo incluye las fechas, montos y referencias numéricas que sustentan el resultado. Revísalo antes de compartir.</p>
+</section>
+</div>
+<aside><h3>Alcance y fuentes</h3><div id="fuentes"></div>
+<p>Motor local en JavaScript. La comparación con Lean cubre casos de prueba. Falta revisión jurídica independiente. Esta demostración no determina derechos ni recomienda firmar, pagar o presentar un recurso.</p>
+<a href="https://github.com/elcomparemaquito/ley-chilena-lean" target="_blank" rel="noopener noreferrer">Consultar el proyecto y sus correcciones ↗</a></aside>
+</main>
+</body>
+</html>

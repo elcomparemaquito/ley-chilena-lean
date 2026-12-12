@@ -1,0 +1,44 @@
+{
+  "advertencia": "Huellas del inventario local. Un valor nulo señala una versión pendiente. Sin certificación de vigencia.",
+  "calendario": {
+    "LeyChilena/Kernel/FeriadosChileData.lean": "9f26fff94227d36f8069e5cd3ed88bd4a2877b04914cd7deeac3d20213d8fcaa",
+    "data/feriados_chile.json": "7a614057c0a7b2d293d7f5d4b7195d3da5914dad1fed75164c82f0fa56a82fa8",
+    "web/engine/feriados177.js": "f361db29a592b4658ddd1df5c3d375bf5003cb93682a591cc1c42aaae817ca8a"
+  },
+  "catalogoLocal": {
+    "ADM-59": {
+      "210676/1": "81c7a42d235596cda82b4127c4e8c5140d42bf0b585565dee51d5ce3c4a586f3",
+      "210676/25": "bc72f2556890ec59e2994f86550fd8d8ba2e2b0a646fe844667ebc2c6f05176e",
+      "210676/45": null,
+      "210676/46": "fc0c5480b035a9d54d0e6f888e1e16dc2a9fad2c1187230348526f50c51a8afd",
+      "210676/47": null,
+      "210676/59": "724ef592596b6e3b87062e21ed324fa9d989dc5d7002a8b0eba87c2f544b76df"
+    },
+    "CON-21": {
+      "1160403/20": "48eef4b2f97f6f366e04e6340b297883a2eec463ac68c4c9171adb91f7db64a3",
+      "1160403/21": "eb80d045828fe9000e373e45a81136f85d03871a4a1dcf615365429fa6f0ab5b",
+      "1170464/quinto transitorio": null,
+      "172986/48": "f2022a49d7b5c091f84076af04b6b96aea43a5ef005dd3dde7085110f4cd4167"
+    },
+    "LAB-177": {
+      "207436/177": "b0e49f0163c27cae7adb49ff184cfeb7045e318f1d3e0b3a5dd1c22db00e715f"
+    },
+    "LAB-AMT": {
+      "207436/162": "471ecc121fdb96c3657575e67f708ef774fc528c33620994defceb8597d94b35",
+      "207436/163": "0805fb81c652d737bb3e04a423496e3695172fac5f1394e2912f5911d47b4323",
+      "207436/168": "4b422c3bae785fc6df33b6da4b6b827a29d44278c9fbf27f7a5883ba9f7be1e9",
+      "207436/172": "0bfd48ccbf11e79951932a748acc76721acf9df4fa3086e6bfaf880c8a266d2f"
+    },
+    "TAX-123": {
+      "6374/10": "ce4e887cd39b1f09433e3f540c27f160615c905549cb2ab01b7f56668f10211d",
+      "6374/123 bis": "00994bc64e772c94149b97e5229b674616998c47e8d62865bd19a9488cb1a1cd",
+      "6374/124": "7d24b5d27a94a627c48cc6d2ff767bbea3f38b117b2897cf9d6ab6d9f2a5a0f3"
+    },
+    "TAX-52": {
+      "6368/52": "81469925e3a77f67385aee58eae4f0242561ef926b471c5618b37bd2852797ad"
+    }
+  },
+  "comparacion": "84ae01196c3ad085a60f22ff5de6949ae01c79f7cd274e3d242eefb748c90d0d",
+  "fecha": "2026-12-12",
+  "version": "0.2"
+}

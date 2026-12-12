@@ -47,10 +47,11 @@ jobs:
       - name: Run MCP server tests
         run: python3 -m unittest discover -s mcp/tests -v
 
-      - name: Assemble offline research preview and verify all web assets
+      - name: Assemble the research edition with synthetic examples only
         run: |
           git diff --exit-code -- web/engine/
-          python3 scripts/preview.py --site _site
+          python3 scripts/edicion.py
+          python3 -m zipfile -e output/edicion/laboratorio.zip _site
 
       - name: Setup GitHub Pages
         if: vars.PAGES_ENABLED == 'true'
@@ -68,14 +69,14 @@ jobs:
           mkdir -p dist-release
           lake build leychilena
           cp .lake/build/bin/leychilena dist-release/leychilena-linux-x64
-          cp .lake/preview/finiquito-investigacion.zip dist-release/
-          tar -czf dist-release/ley-chilena-web-${GITHUB_REF_NAME}.tar.gz -C web .
+          cp output/edicion/{laboratorio.zip,metodos.zip,SHA256SUMS} dist-release/
           tar -czf dist-release/ley-chilena-mcp-${GITHUB_REF_NAME}.tar.gz -C mcp .
 
-      - name: Publish GitHub Release
+      - name: Prepare draft for human review
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          draft: true
           generate_release_notes: true
           files: dist-release/*
 

@@ -1,6 +1,6 @@
 # Evaluación Técnica de Catala (`catala-lang.org`) para `ley-chilena-lean`
 
-> Estado del repositorio · La comparación automatizada actual ejecuta Lean y JavaScript. La compilación y ejecución de Catala requiere validación aparte.
+> Actualización del 12 de diciembre de 2026. La [edición 0.2](investigacion/v2/README.md) ejecuta los tres archivos con Catala 1.3.2. La comparación cubre 30 bases de la escala ordinaria y seis escenarios laborales. Las propuestas de integración que siguen son históricas. La vista web ejecuta su propio JavaScript.
 
 ## Resumen Ejecutivo
 

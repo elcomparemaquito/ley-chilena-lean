@@ -2,6 +2,14 @@
 
 **Versión de investigación.** Este repositorio combina reglas ejecutables en Lean 4, un catálogo de textos y herramientas de revisión en JavaScript. Cada demostración depende de la regla implementada y sus supuestos. Está pendiente una validación jurídica independiente.
 
+## Edición 0.2 · laboratorio sin conexión
+
+Abre [el laboratorio](web/estudio.html) y cambia el corte del 14 al 16 de marzo de 2026. El comprobante del día 13 pasa a estar disponible. Puedes revisar el cómputo, agregar un respaldo contradictorio y guardar un informe JSON. Hay seis preguntas de investigación sobre trabajo, procedimiento administrativo, consumo y tributación.
+
+La [guía de verificación y estado por pregunta](docs/investigacion/v2/README.md) acompaña al [artículo 0.2](docs/investigacion/v2/paper.md) y al [plan](docs/chilean-law-in-lean-4-plan.md). El paquete de demostración usa datos ficticios. El flujo PDF de desarrollo se conserva aparte. La revisión independiente y el permiso de publicación continúan pendientes.
+
+El [registro de la ejecución local](docs/investigacion/v2/ejecucion.md) indica las huellas de los paquetes, las pruebas realizadas y los controles pendientes. La [ficha de reproducción](docs/investigacion/v2/acta-tecnica.md) permite registrar una evaluación técnica independiente.
+
 ## Investigación sobre evidencia y plazos
 
 El [primer borrador del artículo](docs/investigacion/v1/paper.md) estudia qué puede concluirse con expedientes incompletos. Incluye un experimento de reposición administrativa en Lean, además del piloto laboral. La [guía de reproducción](docs/investigacion/v1/README.md) y el [protocolo para coordinar la revisión](docs/investigacion/v1/protocolo.md) distinguen los resultados técnicos de los 20 casos ficticios pendientes de dictamen.
@@ -51,7 +59,7 @@ Por ello, **cada salida de `ley-chilena-lean` en la CLI, en el servidor MCP y en
 3. **`cuestiones_criticas_walton`:** Lista accionable de preguntas fácticas, probatorias, constitucionales o de especialidad capaces de derrotar el cálculo en un juicio real.
 
 ### 4. Catala / Inria (Denis Merigoux et al. y Sarah Lawsky): *Literate Programming* y *Default Logic*
-Los archivos de `catala/` son especificaciones experimentales. El generador de JavaScript registra sus huellas. Las pruebas diferenciales ejecutan el CLI Lean y una implementación JavaScript escrita por separado. La ejecución independiente de Catala sigue pendiente.
+Los tres archivos de `catala/` se prueban con Catala 1.3.2. La [comparación reproducible](scripts/test_catala.py) cubre la escala ordinaria y seis escenarios de indemnizaciones. El navegador ejecuta JavaScript escrito por separado. El archivo de plazos de Catala solo clasifica días.
 
 ### 5. Fuentes Normativas Oficiales: BCN / Ley Chile y Contraste Histórico con `legalize-cl`
 - **Fuente primaria oficial en vivo — [Biblioteca del Congreso Nacional de Chile (BCN / Ley Chile)](https://www.bcn.cl/leychile):** Toda referencia normativa utiliza el identificador canónico `idNorma` de Ley Chile y su servicio XML oficial. Los `313` artículos Nivel B están sellados con hashes SHA-256 en `data/bcn_hashes.json` y comparados con XML de BCN en las ejecuciones en línea mediante `scripts/radar_diario_oficial.py` y `scripts/audit_drift.py --ci`.

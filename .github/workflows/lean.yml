@@ -9,6 +9,19 @@ on:
   workflow_call:
 
 jobs:
+  catala:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: Compare pinned Catala, Lean and JavaScript
+        shell: pwsh
+        run: |
+          ./scripts/catala_local.ps1
+          lake build leychilena
+          python -X utf8 scripts/test_catala.py --informe docs/investigacion/v2/comparacion.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git diff --exit-code -- docs/investigacion/v2/comparacion.json
   build:
     runs-on: ubuntu-latest
     steps:
@@ -29,6 +42,8 @@ jobs:
           python3 docs/austria/probes.py
           python3 scripts/test_fuentes.py
           python3 scripts/test_plazo177.py
+          python3 scripts/test_expediente.py
+          python3 scripts/test_cotejo.py
 
       - name: Verify prohibited commands in Lean modules
         run: |
@@ -64,6 +79,11 @@ jobs:
           git diff --exit-code -- web/engine/
           python3 scripts/preview.py
           python3 scripts/test_importacion_finiquito.py --paquete
+          python3 scripts/test_edicion.py
+          python3 scripts/edicion.py
+          python3 scripts/test_estudio.py --zip output/edicion/laboratorio.zip
+          python3 scripts/edicion.py --retirar ADM-59
+          python3 scripts/test_estudio.py --zip output/edicion/retiro.zip --retiro
 
       - name: Run Sprint 4 bill-linting, radar & sharded Lake gates
         run: |
